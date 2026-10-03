@@ -15,8 +15,10 @@ The website's individual pages, JavaScript, styles, fonts and pictures are all i
 
 ## What changed
 
-- `contact@calidry.care` and +91 73018 18183 retained; published service prices retained.
-- Wash & Fold express: 24 hours only, retaining the existing 2× price and phone-confirmation rule. Standard remains 1–2 days.
+- `contact@calidry.care` and +91 73018 18183 retained; standard service prices retained.
+- Wash & Fold express: **24 hours only, 50% extra**, now ₹157.50/kg from the unchanged ₹105/kg standard rate. Phone confirmation is required. Standard delivery remains 1–2 days. Other services retain their existing express surcharges.
+- Richer professional design across the homepage and inner pages: mint, lavender, warm amber and peach panels; layered service cards; a clear express price feature; improved keyboard focus contrast.
+- The source archive includes desktop and mobile design previews in `design-previews/`.
 - Pricing tabs now show only the selected service's express options. Darning has no express option.
 - WhatsApp review step accurately explains opening a draft and pressing Send in WhatsApp; improved phone validation and accessible field errors.
 - Policies no longer require a website account. Original substantive terms retained; browser session-storage description corrected. This is not a legal compliance certification.
@@ -28,15 +30,15 @@ The website's individual pages, JavaScript, styles, fonts and pictures are all i
 
 ## Verification and limits
 
-All 19 old exported pages matched the live site before changes. The updated source passed production build, TypeScript, lint and regression checks for metadata, one H1 per page, crawl files, internal assets/links, structured-data syntax, express eligibility, FAQ search, form validation and WhatsApp message encoding. Production dependency audit reported no known vulnerabilities at the check time.
+All 19 old exported pages matched the live site before changes. The updated source passed the Next.js webpack production build, TypeScript, lint and regression checks for metadata, one H1 per page, crawl files, internal assets/links, structured-data syntax, express eligibility, FAQ search, form validation and WhatsApp message encoding. Production dependency audit reported no known vulnerabilities at the check time.
 
-The browser blocked the local preview URL. **Updated desktop/mobile rendering and real-device Safari/Chrome behaviour still need visual checks after deployment.** Responsive CSS and contrast were checked in code, not certified on real devices. No real WhatsApp request was sent; no booking consent was accepted. Live DNS, mailbox delivery, Google Business Profile and Search Console were not modified.
+The updated static site passed 31 local Chromium layout checks: all 19 sitemap pages at 390px, plus Home, Prices, Pickup and Help at 320px, 768px and 1440px. No document overflow, clipped main-content elements, missing loaded images or browser errors were reported. Desktop and mobile screenshots were reviewed. The live booking selector was checked locally: Wash & Fold shows only 24 hours with +50%. **Actual iPhone Safari/Android device behaviour and the production deployment still need a final check after upload.** No real WhatsApp request was sent; no booking consent was accepted. Live DNS, mailbox delivery, Google Business Profile and Search Console were not modified.
 
 ## After deployment
 
 - Open Home, Prices, Wash & Fold, Dry Cleaning, Shoe Care, Help and Pickup on desktop and phone.
 - Check menu, price tabs, gallery controls, FAQ search (`payment`), page refresh and no horizontal scrolling.
-- In Prices, Wash & Fold must show **24-hour express only**; Darning must show no express option.
+- In Prices, Wash & Fold must show **24-hour express only, +50% (₹157.50/kg)**; Darning must show no express option.
 - Check the pickup form with your own details. Review the WhatsApp draft before sending any real request; make sure the phone destination is +91 73018 18183.
 - Check `/aboutus`, `/washandfold`, `/drycleaning`, `/shoecare`, `/sitemap.xml` and `/robots.txt`; an unknown page must show the genuine 404, not the homepage.
 - Inspect the three service URLs in Search Console and submit the sitemap after deployment. Ranking changes are not guaranteed or immediate.
