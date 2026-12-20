@@ -11,7 +11,7 @@ const icons=fs.readFileSync('src/icons.svg','utf8').replace('</defs>',`<symbol i
 const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
 const logo=`<a href="/" class="logo" aria-label="Calidry home"><img src="/media/calidry-logo.svg" width="144" height="59" alt="Calidry"></a>`;
 const badge=`<img class="symbol" src="/media/favicon.png" width="40" height="40" alt="">`;
-const wa=`<a class="chat" href="${C.whatsapp}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a>`;
+const wa=`<a class="chat" href="${C.whatsapp}" target="_blank" rel="noopener"><svg class="waMotion" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3.6 17.3A10 10 0 1 1 7 20.6L2 22Z" fill="#119553" stroke="#fff" stroke-width="1.85" paint-order="stroke"/><g clip-path="url(#calidryWaClip)" stroke="none"><path class="waFlow" fill="#25d366" d="M-2 13 Q4 8 10 13 T22 13 T34 13 T46 13 T58 13 V50 H-2 Z"/></g><path d="M7.35 6.6c-.76.9-1.2 1.87-.9 3.3.52 2.58 3.84 6.24 7.22 7.22 1.97.57 3.24.08 3.98-1.05.25-.55.35-1.2.27-1.48-.11-.29-2.34-1.37-2.73-1.43-.51-.13-.68.18-1.5 1.17-.2.24-.53.18-.94-.02-1.65-.81-2.55-1.64-3.41-3.03-.18-.31-.25-.57-.06-.8.42-.44.99-1.02.91-1.45-.16-.56-.93-2.34-1.14-2.6-.26-.34-1.39-.28-1.7.17Z" fill="white" stroke="none"/></svg>WhatsApp</a>`;
 const phone=`<a class="textlink" href="tel:+917301818183">${icon('phone')}${C.phone}</a>`;
 const priceLink='/pricesandservices/',howLink='/howwework/',bookingLink='/scheduleourservices/';
 const book=(opt='',title='Book a pickup')=>`<button type="button" class="btn gold" data-book="${opt}">${title}</button>`;
@@ -102,7 +102,7 @@ function page(slug,title,description,html,art='calidry-brand-sign'){
 <link rel="icon" href="/media/favicon.png" sizes="512x512"><link rel="icon" href="/media/icon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png"><link rel="preload" as="font" href="/media/round4.woff" type="font/woff" crossorigin><link rel="preload" as="font" href="/media/round7.woff" type="font/woff" crossorigin>
 ${slug?'':'<link rel="preload" as="font" href="/media/round6.woff" type="font/woff" crossorigin><script src="/visits.js"></script>'}<link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/request.css">${slug?'':'<link rel="stylesheet" href="/opening.css">'}
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
-<script src="/catalog.js" defer></script><script src="/app.js" defer></script></head>
+<script src="/catalog.js" defer></script><script src="/refs.js" defer></script><script src="/app.js" defer></script></head>
 <body data-page="${slug||'home'}" data-tab="${tab}" class="${slug?'inner':'front'}"><a class="skip" href="#main">Skip to content</a>${icons}${service?bar.replace('data-book=""','data-book="'+slug+'"'):bar}
 <main id="main">${html}</main>${footer}${service?dock.replace('data-book>','data-book="'+slug+'">'):dock}${menu}
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-head"><h2 id="sheetTitle"></h2><button data-close aria-label="Close">${icon('cross')}</button></div><div id="sheetBody"></div></dialog>
@@ -172,7 +172,7 @@ const rateSection=(i)=>{
 const rush='Call us before collection to confirm express service. Wash & Fold takes 24 hours for 50% extra. Steam Press takes 24 hours at twice the standard price. Other eligible services take 24 hours at twice the price or 48 hours for 50% extra. Express is unavailable for darning.';
 page('pricesandservices','Laundry Prices & Services in Kochi | Calidry','Compare Kochi laundry prices by kg, dry cleaning per garment and shoe laundry per pair. Estimate your total and check return times before pickup.',
 `<section class="wrap pad guide-layout pricing-layout"><div class="sticky-intro">${intro('Pricing','What’s in your bag?','Search by item or choose a service.')}${search('rateSearch','Search shirts, sarees, sneakers…')}<p class="sr-only" id="matchCount" role="status"></p></div>
-<div class="choice-list">${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
+<div class="choice-list"><div id="rushInfo" hidden><b>Need express service?</b><p>24-hour Wash &amp; Fold costs ₹157.50/kg. Other items have different rates. Call before pickup to confirm availability.</p><div class="inline-links"><a class="btn gold" href="tel:+917301818183">Check by phone</a><a class="textlink" href="/care/express-laundry-service-kochi/">Express prices</a></div></div>${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
 <section class="mint"><div class="wrap dual pad faq"><div><h2>No need to weigh it.</h2><p class="lead">We’ll check the items at collection and confirm the price. Pay by cash or UPI on delivery.</p></div><div>
 ${faq('How much is pickup?','Pickup and delivery are free within 10 km of Padivattom. We’ll confirm the distance for your address.')}
 ${faq('How much is express service?',rush+' '+phone)}
@@ -217,7 +217,9 @@ for(const [i,s] of S.entries()){
  return s.groups.length===1?table:`<details class="price-category"><summary>${g.title}${icon('chev')}</summary>${table}</details>`
  }).join('')+noteBlock(s,i)):noteBlock(s,i);
  const more=hasRate&&s.picks.length>1?'<a href="#options" class="textlink">See prices</a>':!hasRate?quote(s):'';
- const buttons=`<div class="quickfacts"><b>${s.example}</b>${days(s)}</div><div class="inline-links main-actions">${book(s.slug)}${more}</div>`;
+ const actions=hasRate?book(s.slug)+more:quote(s).replace('<a ','<a class="btn gold" ').replace('Send a photo','Ask for a photo quote')+'<button class="textlink" data-book="'+s.slug+'">Book a pickup</button>';
+ const serviceFact=s.slug==='washandfold'?'A 3 kg bag is about ₹315. We confirm the weight at pickup.':s.slug==='drycleaning'?'Pattu saree ₹396. Free pickup within 10 km of Padivattom.':isShoe?'':'Free pickup and delivery within 10 km of Padivattom.';
+ const buttons=`<div class="quickfacts"><b>${s.example}</b>${days(s)}</div><div class="inline-links main-actions">${actions}</div>${serviceFact?'<p class="serviceFact">'+serviceFact+'</p>':''}`;
  const careInfo=`<div class="care">${s.steps.map(t=>`<p>${icon('tick')}${t}</p>`).join('')}</div>`;
  const priced=`<div><h2>${isShoe?'Shoe cleaning prices':hasRate?'Prices':'How we quote'}</h2>${showPrice}${!hasRate?`<div class="inline-links">${quote(s)}</div>`:''}</div>`;
  const about=`<div><h2>What’s included</h2>${careInfo}</div>`;

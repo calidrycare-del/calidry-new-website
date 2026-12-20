@@ -22,7 +22,7 @@ The existing /shoecare address remains the main page for booking. The sneaker gu
 
 1. Confirm the footwear rates and 4–5 day standard turnaround with the Padivattom team. The live rate list was checked for this release. Confirm how the team handles a single pair, minimum orders and specialist materials before advertising any extra promise.
 2. Compare the preview with the existing site. Check the WhatsApp recipient and the selected service from the price list, article and mobile Book button. Attach photos manually in WhatsApp. Never send a test booking to customers.
-3. Check the 54 existing canonical URLs, the /shoe-care redirect and the homepage. Preserve existing site verification files, measurement tags and redirects. Use a private preview where possible. The noindex directive concerns search visibility only.
+3. Check the 64 canonical URLs, the /shoe-care redirect and the homepage. Preserve existing site verification files, measurement tags and redirects. Use a private preview where possible. The noindex directive concerns search visibility only.
 4. On production, check /robots.txt and /sitemap.xml and inspect /shoecare and /care/sneaker-cleaning-kochi in Search Console. Check video playback, form entry and the WhatsApp handoff on a real phone before the public release.
 
 ## Suggested Google Business Profile entries
@@ -94,6 +94,23 @@ Use this as an interview and photography plan. Localities are proposed story set
 | Vazhakkala | How do I prepare a bridal lehenga with detachable work? | Number the components and document existing damage |
 | Vennala | Can school whites be rescued after a monsoon commute? | A stain map and label-led cleaning decisions |
 | Vyttila | Can laundry be returned before my bus or train? | A reverse timeline and express call instructions |
+
+### New article index
+
+All ten articles are linked from /blog. Use Latest 10 to view this set together. Keep the service pages as the booking destinations. The Fort Kochi article directs readers to the original reporting.
+
+| Article | Interactive feature |
+|---|---|
+| [What does professional shoe cleaning in Kochi include?](https://www.calidry.care/blog/professional-shoe-cleaning-kochi) | Mixed-pair estimate |
+| [Sneaker cleaning or restoration in Kochi? How to decide](https://www.calidry.care/blog/sneaker-cleaning-vs-restoration-kochi) | Cleaning or repair decision |
+| [How much will it cost to clean the curtains in one room in Kochi?](https://www.calidry.care/blog/measure-curtains-cost-cleaning-kochi) | Curtain area and cost |
+| [After the wedding in Kochi, how do you clean and store a gown or lehenga?](https://www.calidry.care/blog/bridal-gown-lehenga-care-after-wedding-kochi) | Post-wedding timeline |
+| [Is a laundry subscription worth it for office clothes in Kakkanad?](https://www.calidry.care/blog/office-laundry-subscription-kakkanad) | Monthly office cost comparison |
+| [Leather handbag cleaning in Kochi after rain or colour transfer](https://www.calidry.care/blog/leather-handbag-cleaning-kochi-monsoon) | Finish-specific guidance |
+| [School uniform stains in Kochi — ink, curry and playground mud](https://www.calidry.care/blog/school-uniform-stain-removal-kochi) | First response by stain |
+| [Can I wash this duvet at home? A Kochi guide to bulky bedding](https://www.calidry.care/blog/weigh-blanket-duvet-cleaning-cost-kochi) | Dry-weight estimate |
+| [Wearing kasavu twice this Onam? A saree care plan for Kochi](https://www.calidry.care/blog/onam-kasavu-saree-care-sadya-stains-kochi) | Onam timing guide |
+| [A working day at Fort Kochi’s Dhobi Khana](https://www.calidry.care/blog/fort-kochi-dhobi-khana-laundry-workers) | Reporting archive |
 
 ### First topics to validate
 

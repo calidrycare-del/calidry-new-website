@@ -9,7 +9,7 @@ const lookKey='calidry-opening-v5',gap=30*60*1000;
 function getVisit(){
  const now=Date.now();
  // A direct link to the selected Sunday Breeze campaign lands there on arrival.
- const sunday=location.search==='?welcome=sunday-breeze';
+ const sunday=new URLSearchParams(location.search).get('welcome')==='sunday-breeze';
  try{
    const s=JSON.parse(sessionStorage.getItem(lookKey)||'null'),recent=JSON.parse(localStorage.getItem(lookKey)||'null');
    const nav=performance.getEntriesByType('navigation')[0]?.type;

@@ -11,7 +11,7 @@
  let visible=0;
  for(const a of g.querySelectorAll('.storyCard')){
  const text=norm(a.textContent+' '+a.dataset.terms);
- a.hidden=(filter!=='all'&&g.id!==filter)||!words.every(w=>text.includes(w));
+ a.hidden=(filter==='latest'?a.dataset.new!=='true':filter!=='all'&&g.id!==filter)||!words.every(w=>text.includes(w));
  if(!a.hidden)visible++;
  }
  g.hidden=!visible;count+=visible;
@@ -35,4 +35,43 @@ document.querySelectorAll('.quickQuote input').forEach(slider=>{
  slider.closest('section').querySelector('output').textContent=slider.value+' '+unit+' × ₹'+slider.dataset.rate+' = ₹'+new Intl.NumberFormat('en-IN',{minimumFractionDigits:Number.isInteger(slider.valueAsNumber*Number(slider.dataset.rate))?0:2}).format(slider.valueAsNumber*Number(slider.dataset.rate));
  };
  slider.addEventListener('input',render);render();
+});
+
+document.querySelectorAll('.fieldGuide[data-estimator]').forEach(block=>{
+ const mode=block.dataset.estimator,fields=Array.from(block.querySelectorAll('input'));
+ const output=block.querySelector('output');
+ const format=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
+ const money=n=>'₹'+format.format(n);
+ function update(){
+  const bad=fields.find(x=>!x.validity.valid);
+  if(bad){
+   output.textContent=bad.closest('label').textContent+' · '+bad.validationMessage;
+   return;
+  }
+  const q=fields.map(x=>x.valueAsNumber), rate=fields.map(x=>Number(x.dataset.unitPrice));
+  const total=q.reduce((s,x,k)=>s+x*rate[k],0);
+  let lines;
+  if(mode==='pairs'){
+   const num=q.reduce((a,b)=>a+b,0);
+   lines=[format.format(num)+(num===1?' pair':' pairs')+' · '+money(total)];
+  }else if(mode==='panels'){
+   const sqft=q[0]*q[1]*q[2]/144;
+   lines=[(sqft<0.01?'< 0.01':format.format(sqft))+' sq ft in total','Wash & Press · '+money(sqft*rate[0]),'Dry cleaning · '+money(sqft*rate[1])];
+  }else if(mode==='office'){
+   const press=q.reduce((s,x,k)=>s+x*Number(fields[k].dataset.press),0);
+   const gap=total-q[2];
+   lines=['Wash & Press · '+money(total),'Steam Press only · '+money(press),
+    gap===0?'Both Wash & Press options cost the same.':(gap>0?'Monthly quote':'Pay per item')+' saves '+money(Math.abs(gap))+' on Wash & Press.'];
+  }else if(mode==='bedding'){
+   lines=[format.format(q[0]+q[1])+' kg of bedding · '+money(q[0]*rate[0]+q[1]*rate[1]),'Sheets and covers · '+money(q[2]*rate[2]+q[3]*rate[3]),'Estimated total · '+money(total)];
+  }
+  output.textContent=lines.join('\n');
+ }
+ block.addEventListener('input',update);
+ block.addEventListener('change',update);
+ block.querySelector('[data-restore]').addEventListener('click',()=>{
+  fields.forEach(x=>x.value=x.defaultValue);
+  update();
+ });
+ update();
 });

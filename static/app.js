@@ -9,6 +9,17 @@ function set(storage,key,data){try{if(data==null)window[storage].removeItem(key)
 function track(event,props={}){(window.dataLayer=window.dataLayer||[]).push({event,...props})}
 const sheet=$('#sheet'),body=$('#sheetBody'),inline=$('#inlineBook'),page=document.body.dataset.page;
 const serviceContext=document.body.dataset.serviceContext||page;
+const urgentPage=!!document.querySelector('.expressCall');
+const specialistNames={
+ 'care/saree-dry-cleaning-kochi':'saree care',
+ 'care/wedding-dress-dry-cleaning-kochi':'wedding wear',
+ 'care/suit-blazer-cleaning-kochi':'suit or blazer care',
+ 'care/curtain-cleaning-kochi':'curtain cleaning',
+ 'care/blanket-duvet-cleaning-kochi':'blanket or duvet cleaning',
+ 'care/sneaker-cleaning-kochi':'sneaker cleaning',
+ 'care/handbag-luggage-cleaning-kochi':'bag or luggage care'
+};
+const specialty=specialistNames[page];
 function openPanel(title,contents){
  $('#sheetTitle').textContent=title;
  body.innerHTML=contents;
@@ -65,7 +76,7 @@ $$('details[data-stage]').forEach(d=>d.addEventListener('toggle',()=>{
  if(!d.open)return;
  const image=$('.journey img');image.src='/media/process-'+d.dataset.stage+'.webp';image.alt=d.querySelector('summary').textContent;
 }));
-function normalize(t){return t.trim().toLowerCase().replace(/[^a-z0-9\u0d00-\u0d7f]+/g,'').replace(/edapally/g,'edappally').replace(/vytilla/g,'vyttila').replace(/kakkanadu/g,'kakkanad').replace(/cochin/g,'kochi')}
+function normalize(t){return t.trim().toLowerCase().replace(/[^a-z0-9\u0d00-\u0d7f]+/g,'').replace(/കാക്കനാട്/g,'kakkanad').replace(/എടപ്പള്ളി/g,'edappally').replace(/കലൂർ/g,'kaloor').replace(/വൈറ്റില/g,'vyttila').replace(/പാടിവട്ടം/g,'padivattom').replace(/പാലാരിവട്ടം/g,'palarivattom').replace(/edapally/g,'edappally').replace(/vytilla/g,'vyttila').replace(/kakkanadu/g,'kakkanad').replace(/cochin/g,'kochi')}
 const serviceBySlug=slug=>S.find(s=>s.slug===slug);
 const areaKey='cd-locality';
 const isKnown=name=>typeof name==='string'&&areas.find(a=>normalize(a)===normalize(name));
@@ -73,6 +84,8 @@ const linkedArea=inline?new URLSearchParams(location.search).get('area'):null;
 let area=isKnown(linkedArea??get('sessionStorage',areaKey))||'';
 if(linkedArea!==null)set('sessionStorage',areaKey,area||null);
 function question(slug){
+ if(urgentPage)return 'Hi Calidry! I need express service. Can we check the return deadline by phone?';
+ if(specialty)return 'Hi Calidry! Could you help me with '+specialty+'?'+(area?' Pickup area: '+area+'.':'');
  const prompt={
   shoecare:'I’d like to have my shoes cleaned. Can I share a photo?',
   bagcare:'Can I send a photo of my bag for a cleaning quote?',
@@ -86,7 +99,7 @@ function question(slug){
  return `Hi Calidry! ${prompt[slug]||(serviceBySlug(slug)?`I have a question about ${serviceBySlug(slug).name}.`:'I’d like to ask about a laundry pickup.')}`;
 }
 function updateChat(){
- const scoped=currentRate()||serviceContext;
+ const scoped=$('#inlineBook #pickupService')?.value||currentRate()||serviceContext;
  $$('a.chat,a[href="'+C.whatsapp+'"]').forEach(link=>{
   link.dataset.enquiry='true';
  });
@@ -121,12 +134,14 @@ function rememberArea(name){
  set('sessionStorage',areaKey,area||null);
  if(area)track('pickup_area_selected',{listed:true});
 }
+let fromHero=false;
 function chooseArea(v){
  const field=$('#inlineBook #locality');
  if(field){
   field.value=isKnown(v)||'';
   field.dispatchEvent(new Event('input',{bubbles:true}));
  }else rememberArea(v);
+ if(fromHero&&area&&!field){fromHero=false;startBook('');return}
  closePanel();
 }
 function areaSearch(field){
@@ -138,6 +153,9 @@ function areaSearch(field){
   if(!btn.hidden)count++;
  });
  const missing=$('.new-place',root);
+ const park=/infopark|ഇൻഫോപാർക്ക്/.test(q);
+ if(park){$('p',missing).textContent='Infopark, Kakkanad · Share your phase and exact address with us so we can check coverage.'}
+ else $('p',missing).textContent='This area isn’t listed. Ask us to check your address.';
  missing.hidden=!!count||!q;
  if(!missing.hidden){
   const request='Hi Calidry! Could you check pickup availability in '+field.value.trim()+'?';
@@ -167,15 +185,44 @@ function formHtml(slug,locality=area){
  ${areas.map(a=>`<option value="${esc(a)}"${a===locality?' selected':''}>${esc(a)}</option>`).join('')}
  </select>${icon('chev')}</span></label>
  <p id="localHint" class="fine">Free within 10 km of Padivattom. <a href="${C.whatsapp}?text=${encodeURIComponent('Hi Calidry! My locality isn’t listed. Could you check if pickup is available at my address?')}" target="_blank" rel="noopener noreferrer" aria-label="Not listed? Check your area on WhatsApp">Not listed?</a></p>
- <label>Pickup date<input type="date" id="pickupDate" min="${kochiToday()}" max="9999-12-31" autocomplete="off" required></label>
+ <div class="date-pick"><div class="date-shortcuts"><button type="button" data-day="0" aria-pressed="false">Today</button><button type="button" data-day="1" aria-pressed="false">Tomorrow</button></div><label>Pickup date<input type="date" id="pickupDate" min="${kochiToday()}" max="9999-12-31" autocomplete="off" required></label></div>
+ <details class="quote-review" hidden><summary></summary><ul></ul><p>We’ll confirm weight and final charges at pickup.</p></details>
  <p class="error" id="pickup-error" role="alert" hidden></p>
  <button type="submit" class="btn gold">${icon('wa')} Continue to WhatsApp</button>
- <p class="footnote">Tap <b>Send</b> in WhatsApp to request pickup.</p>
+ <p class="footnote">Tap <b>Send</b> in WhatsApp. We’ll confirm the time.</p>
  <div data-handoff hidden><a target="_blank" rel="noopener noreferrer" class="textlink">Reopen WhatsApp</a></div></form>`;
+}
+function quoteFor(form){
+ const q=window.calidryQuote;
+ return q&&q.services===$('#pickupService',form).value?q:null;
+}
+function showQuote(form){
+ const q=quoteFor(form);
+ const review=$('.quote-review',form);
+ review.hidden=!q;
+ if(!q)return;
+ $('summary',review).textContent='Review estimate · '+q.total;
+ $('ul',review).replaceChildren(...q.lines.map(text=>{const line=document.createElement('li');line.textContent=text;return line}));
+}
+function quickDate(offset){
+ const time=Date.parse(kochiToday()+'T00:00:00Z')+86400000*offset;
+ return new Date(time).toISOString().slice(0,10);
+}
+function reflectDate(form){
+ const input=$('#pickupDate',form);
+ input.min=kochiToday();
+ $$('[data-day]',form).forEach(button=>button.setAttribute('aria-pressed',String(quickDate(Number(button.dataset.day))===input.value)));
+}
+function started(form){
+ if(form.dataset.started)return;
+ form.dataset.started='1';
+ const services=pickedServices($('#pickupService',form).value);
+ track('pickup_started',{page,service:services.length>1?'multiple':services[0]||'unspecified',services:services.join(',')});
 }
 function showForm(slug=''){
  if(inline){closePanel();inline.innerHTML=formHtml(slug)}
  else openPanel('Book a pickup',formHtml(slug));
+ const form=$('form.pickup');showQuote(form);reflectDate(form);
 }
 function startBook(key){
  // Row buttons are explicit. Generic Book buttons also carry the active estimate.
@@ -184,8 +231,11 @@ function startBook(key){
  if(inline){
   closePanel();inline.scrollIntoView({block:'start'});
  }else showForm(chosen);
- const services=pickedServices($('#pickupService').value);
- track('pickup_started',{page,service:services.length>1?'multiple':services[0]||'unspecified',services:services.join(',')});
+ started($('form.pickup'));
+}
+function showChoices(){
+ const options=[['washandfold','Everyday clothes','Wash & fold · ₹105/kg'],['washandpress','Wash and iron','Wash & press · ₹60/shirt'],['steampress','Iron clean clothes','Steam press · ₹28/shirt'],['drycleaning','Sarees, suits or gowns','Dry cleaning · priced by garment'],['shoecare','Shoes and sneakers','Shoe care · ₹480 for sneakers']];
+ openPanel('What do you need?', '<div class="chooseService">'+options.map(([slug,title,description])=>'<button type="button" data-book="'+slug+'"><strong>'+esc(title)+'</strong><small>'+esc(description)+'</small></button>').join('')+chat(question('services'),'Ask the team on WhatsApp')+'</div>');
 }
 function buildMessage(selected,place,date){
  const service=selected.map(k=>serviceBySlug(k).name).join(', ');
@@ -198,6 +248,7 @@ function clearDraft(form){
  fallback.hidden=true;
  $('a',fallback).removeAttribute('href');
 }
+const openedDrafts=new Set();
 function sendToWhatsApp(e){
  const form=e.target;
  const field=id=>$('#'+id,form);
@@ -221,17 +272,38 @@ function sendToWhatsApp(e){
  if(!date.validity.valid)return invalid('Choose today or a later date in Kochi.','pickupDate');
  error.hidden=true;
  const place=locality;
- const text=buildMessage(selected,place,date.value);
+ started(form);
+ const quote=quoteFor(form);
+ let message=buildMessage(selected,place,date.value);
+ if(specialty&&selected.includes(serviceContext)&&!quote)message+='\nItem: '+specialty;
+ if(quote){
+  const suffix='\nEstimate: '+quote.total+' (subject to weight and inspection)';
+  let detail=quote.lines.map(line=>'• '+line).join('\n');
+  if(encodeURIComponent(message+detail+suffix).length>1600){
+   const shown=[];for(const line of quote.lines){if(encodeURIComponent([...shown,line].join('\n')).length>1080)break;shown.push(line)}
+   detail=shown.join('\n')+'\nPlus '+(quote.lines.length-shown.length)+' additional item types. Please check the full list with me.';
+  }
+  message+='\n'+detail+suffix;
+ }
+ const text=window.CDReference?.draft(message,'pickup')||message;
  setArea(place);set('sessionStorage',areaKey,area);
  form.elements.namedItem('text').value=text;
  const fallback=$('[data-handoff]',form);
  $('a',fallback).href=C.whatsapp+'?text='+encodeURIComponent(text);
  fallback.hidden=false;
- track('whatsapp_pickup_draft_opened',{page,service_count:selected.length,services:selected.join(',')});
+ const draftRef=text.match(/\nRef: (CD-[A-HJ-NP-Z2-9]{8})$/)?.[1];
+ if(draftRef&&openedDrafts.has(draftRef))track('whatsapp_draft_reopened',{page});
+ else{
+  if(draftRef)openedDrafts.add(draftRef);
+  track('whatsapp_pickup_draft_opened',{page,service_count:selected.length,services:selected.join(',')});
+ }
 }
 function priceQuery(t){
  // Translate service search variants only when the user is searching for footwear.
  const query=t.toLowerCase().normalize('NFC')
+  .replace(/പട്ടുസാരി|പട്ട് സാരി/gu,' pattu saree ').replace(/സാരി/gu,' saree ')
+  .replace(/ഷർട്ട്/gu,' shirt ').replace(/വില|നിരക്ക്/gu,' ')
+  .replace(/\b(near me|kochi|cochin|ernakulam|prices?|rates?|costs?|charges?|fees?)\b/g,' ')
   .replace(/സ്നീക്ക(?:ർ|ര്|േഴ്സ്|റുകൾ)/gu,' sneaker ')
   .replace(/ഷൂ(?:സ്|സുകൾ)?/gu,' shoe ')
   .replace(/ലോൺഡ്രി|ലോണ്ട്രി|ലോൻഡ്രി|ലോണ്‍ഡ്രി|ക്ലീനിംഗ്|ക്ലീനിങ്|വാഷ്|വൃത്തിയാക്കൽ/gu,' cleaning ')
@@ -257,7 +329,10 @@ function currentRate(){
  return opened.length===1?opened[0].dataset.group:'';
 }
 function filterRates(){
- const q=priceQuery($('#rateSearch').value);
+ const raw=$('#rateSearch').value;
+ const rush=/\b(express|urgent|same[- ]?day|tomorrow|(24|48)\s*[- ]?\s*(hours?|hrs?|h))\b/i.test(raw);
+ $('#rushInfo').hidden=!rush;
+ const q=rush?[]:priceQuery(raw);
  const materialCheck=q.some(word=>['suede','leather'].includes(word))&&q.some(word=>['shoe','boot','sneaker','sandal'].includes(word));
  const matches=terms=>q.every(w=>normalize(terms).includes(w));
  let count=0;
@@ -283,13 +358,14 @@ function filterRates(){
    if(advice)advice.hidden=!assess;
   }
   d.hidden=!assess&&(rows.length?!$('.rate-row:not([hidden])',d):!matches(service.name+' '+service.tip+(service.slug==='darning'?' repair':'')));
+  if(rush)d.hidden=true;
   if(!d.hidden)count++;
   $('.price-sample',d).hidden=q.length>0;
   d.open=!!q.length&&!d.hidden;
   if(!q.length)d.setAttribute('name','price');
  });
- $('.nothing').hidden=!!count;
- $('#matchCount').textContent=q.length?`${count} matching service${count===1?'':'s'}`:'';
+ $('.nothing').hidden=!!count||rush;
+ $('#matchCount').textContent=rush?'Call to check express service.':q.length?`${count} matching service${count===1?'':'s'}`:'';
  updateChat();
 }
 for(const d of $$('.foldout')){
@@ -310,6 +386,9 @@ document.addEventListener('input',e=>{
  if(el.matches('[data-asearch]'))areaSearch(el);
  if(el.id==='locality')rememberArea(el.value);
  if(el.form?.classList.contains('pickup')){
+  started(el.form);
+  if(el.id==='pickupService'){showQuote(el.form);updateChat()}
+  if(el.id==='pickupDate')reflectDate(el.form);
   clearDraft(el.form);
   $('.error',el.form).hidden=true;
   $$('[aria-invalid]',el.form).forEach(f=>{f.removeAttribute('aria-invalid');f.removeAttribute('aria-errormessage')});
@@ -319,13 +398,23 @@ document.addEventListener('submit',e=>{if(e.target.matches('.pickup'))sendToWhat
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return;
  const d=el.dataset;
- if(el.href?.includes('wa.me/'))track('whatsapp_enquiry',{page,service:serviceBySlug(currentRate()||serviceContext)?.slug||'unspecified'});
+ if('day' in d){
+  const date=$('#pickupDate',el.form);
+  date.value=quickDate(Number(d.day));date.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ if(el.href?.startsWith(C.whatsapp)){
+  if(el.closest('[data-handoff]'))track('whatsapp_draft_reopened',{page});
+  else {
+   window.CDReference?.attach(el);
+   track('whatsapp_enquiry',{page,service:serviceBySlug($('#inlineBook #pickupService')?.value||currentRate()||serviceContext)?.slug||'unspecified'});
+  }
+ }
  if(el.href?.startsWith('tel:'))track('call_clicked',{page});
  if('menu' in d)openPanel('Menu',$('#navTemplate').innerHTML);
  if('close' in d)closePanel();
  if('review' in d)showReview(+d.review);
  if('expandPhoto' in d)expandPhoto(el);
- if('area' in d)openPanel('Choose pickup area',areaSelector());
+ if('area' in d){fromHero=!!el.closest('#home');openPanel('Choose pickup area',areaSelector())}
  if('place' in d)chooseArea(d.place);
  if('allareas' in d){el.dataset.expanded='true';areaSearch($('[data-asearch]',el.closest('.selector')))}
  if('bookArea' in d&&isKnown(d.bookArea)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
@@ -336,7 +425,9 @@ document.addEventListener('click',e=>{
  }
  if('book' in d){
   if(el.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;
-  e.preventDefault();startBook(d.book);
+  e.preventDefault();
+  if(d.book==='unsure')showChoices();
+  else startBook(d.book);
  }
 });
 const areaInput=$('#inlineArea [data-asearch]');
@@ -357,7 +448,7 @@ window.addEventListener('pageshow',e=>{
    const local=$('#locality',inline);
    local.value=area;
    clearDraft(local.form);
-   $('#pickupDate',inline).min=kochiToday();
+   reflectDate(local.form);updateChat();
   }
  }
 });

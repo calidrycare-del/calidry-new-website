@@ -1,0 +1,85 @@
+const chapter=(heading,...paragraphs)=>({heading,paragraphs});
+const source=(url,label)=>({url,label});
+module.exports=[
+{
+ slug:'office-laundry-subscription-kakkanad',title:'Is a laundry subscription worth it for office clothes in Kakkanad?',
+ description:'Compare a monthly quote with the cost of shirts and trousers for your actual office days, including hybrid weeks and trips away.',
+ service:'/washandpress',
+ sections:[
+ chapter('Count shirts before you count kilos',
+ 'Imagine a month with twelve days at Infopark. You wear a fresh shirt each day and rotate six pairs of trousers through the wash. A laundry plan advertised in kilograms looks convenient, but what you need on Monday is a shirt with a finished collar. Does the plan include pressing?',
+ 'Start by listing what actually left your wardrobe last month. Count the shirts and trousers you sent for washing, then note which pieces you washed yourself and only needed ironed. Leave weekend T-shirts off this list unless the plan covers those too. Now you have an order you can put to any provider.'),
+ chapter('The same eighteen pieces can produce two very different bills',
+ 'Calidry’s standard Wash & Press rate is ₹60 for a shirt and ₹60 for trousers. Twelve shirts cost ₹720 and six pairs of trousers cost ₹360, making ₹1,080 for the month.',
+ 'If you already wash and dry everything at home, Steam Press costs ₹28 per shirt and ₹26 per pair of trousers. The same list then costs ₹336 plus ₹156, or ₹492. The ₹588 difference is what you would spend to have the washing and drying done too. Compare it with your own time, water, power and drying space.',
+ 'A third option is to split the work. Wash & Press for the twelve shirts costs ₹720. Pressing alone for six clean pairs of trousers adds ₹156, bringing that combination to ₹876.'),
+ chapter('Test a monthly quote against a quiet month',
+ 'Take a hypothetical ₹900 subscription that covers all eighteen Wash & Press pieces and includes collection. This is a worked example. Calidry’s published rates are per item, and the example is not a Calidry subscription offer.',
+ 'At ₹60 per piece, fifteen washes and presses would tie that quote. Sending eighteen would save ₹180 on the hypothetical plan. Now take a week away and work from home a little more. Eight shirts and four pairs of trousers would cost ₹720 individually. With no rollover, the same subscription would cost ₹180 more.',
+ 'Check what counts as one piece. A provider might count trousers differently or charge extra for pressing. Add any collection fees and overages to the monthly quote before comparing.'),
+ chapter('Will the clean batch be back for the next shift?',
+ 'Wash & Press normally takes 2–3 days and Steam Press takes 48 hours. Count the outfits you will wear while the bag is away. If you only have three office shirts, handing over all three before two consecutive office days is a bigger problem than the price difference.',
+ 'Infopark lists two Kochi phases. If you want an office handover, ask whether the team can reach your building and whether reception permits it. Give the phase and entrance privately. For a return on your remote day, a home pickup in Kakkanad may work better. Free pickup and delivery depend on the exact address being within 10 km of Padivattom.'),
+ chapter('Ask for one normal month and one exception',
+ 'Send the provider a real count and a smaller one. Ask what each would cost, whether you can pause for a week, when unused credits expire and who pays for a missed collection.',
+ 'If you have just started a hybrid schedule, keep a four-week tally first. A short month, a week of client visits and a run of rainy days can change which part of the job you want to hand over.')
+ ],
+ qa:[['Can I compare a per-kg plan directly with a shirt rate?','Weigh the same dry pile, check the minimum charge and add any per-item finishing fees. Compare only after both quotes include the finish you want.'],['Should I count a shirt that I iron myself?','Leave it out of the paid pressing count. If the plan would take over that job, include it in a second scenario to see how much that convenience would cost.']],
+ check:['Count last month’s pieces','Confirm that pressing is included','Price a month with fewer office days'],
+ sources:[source('https://www.calidry.care/pricesandservices','Calidry · Shirt and trouser prices and standard times'),source('https://www.calidry.care/help','Calidry · Pickup terms'),source('https://infopark.in/about/overview','Infopark Kerala · Kochi campuses')]
+},
+{
+ slug:'leather-handbag-cleaning-kochi-monsoon',title:'Leather handbag cleaning in Kochi after rain or colour transfer',
+ description:'A water mark, a denim stain and a worn corner can look alike. Learn what to do first, which photos to send and how Calidry prices leather bags.',
+ service:'/bagcare',
+ sections:[
+ chapter('Where the mark sits is your first clue',
+ 'Take a light tan handbag out of its dust bag and turn it slowly towards a window. Is there a blue-grey patch only on the side that rests against your jeans? A dark crescent along the base where the bag sat on a wet car seat? Or a pale edge where you can see the grain has worn smooth?',
+ 'The first mark could be transferred dye, the second could be moisture, and the third could be loss of the original finish. A cleaner needs to distinguish them before choosing a treatment. Start with a photograph while you still remember what happened.'),
+ chapter('If the bag is wet now',
+ 'Take out your phone, paper receipts, keys and cosmetics. Check the ends of the zip and the inner pockets. A damp ticket or a leaking pen can leave a second mark while you are looking at the outside.',
+ 'For smooth leather, follow the maker’s instructions. Chanel’s care guidance recommends gently absorbing surface water with a soft, lint-free cloth. Use a clean white one and lift it straight off between touches. Rubbing a wet patch can disturb the finish.',
+ 'Let the bag dry naturally in shade with room for air to circulate. Keep it away from a hot hairdryer and bright window. If the lining is soaked, colour comes off on the cloth or the bag starts losing its shape, stop and contact the maker or a specialist.'),
+ chapter('A shiny surface and a soft nap need different decisions',
+ 'Patent leather has a glossy coating. Dye from a dark garment can migrate onto a pale patent bag. Take a picture of the boundary between the stain and the unaffected area. Keep the bag away from the suspected source and ask whether the dye has entered the finish.',
+ 'Suede feels soft because of its raised fibres. Coach notes that moisture can flatten that texture and leave water spots. Avoid a wet wipe or the conditioner you normally use on a smooth wallet. On a mixed bag, even a narrow suede strip can change how the adjoining panel should be treated.',
+ 'For a metallic corner that has lost its shine, ask whether the surface coating is missing. Cleaning can remove soil. Replacing worn colour or an edge coating is a separate restoration question.'),
+ chapter('What a leather bag estimate includes',
+ 'Calidry lists ₹500 for a small leather bag, ₹800 for medium and ₹1,020 for large. A small bag in the general category starts at ₹350, so select the leather category when asking about a leather handbag. Standard Bag Care takes 4–5 days.',
+ 'Send one full view, the marked panel, a close-up of the grain and any material label. Include dimensions and explain if the main concern is the lining, handle or outer finish. Ask the team to confirm the size band, suitability and any limitations before collection. Mention products already used, even if they appeared to do nothing.'),
+ chapter('Put it away without making a new mark',
+ 'Once it is completely dry, support the shape gently with clean, unprinted tissue if the maker allows. Move the chain so the links cannot press into a soft flap. A breathable dust bag and shelf space around the handles help keep the bag from rubbing against another item.',
+ 'Check the cupboard after prolonged rain. If its back panel feels damp, find a dry storage spot before returning the bag. An expensive clean cannot fix the source of moisture in the wardrobe.')
+ ],
+ qa:[['Can I use the same polish as my leather shoes?','Only use a product the bag maker approves for that finish. A tinted shoe product can alter the colour or transfer to clothing.'],['Will a professional clean remove a blue jeans mark?','That depends on the finish and how deeply the dye has travelled. Ask about a test on a discreet area and what result is realistic before authorising work.']],
+ check:['Empty every pocket','Photograph the mark and material label','Confirm the leather size band and care limits'],
+ sources:[source('https://services.chanel.com/media/files/en_US_Care_instructions_for_Bags.pdf','Chanel · Handbag care by leather finish (PDF)'),source('https://uk.coach.com/stories/guides/how-to-care-for-suede','Coach · Suede and moisture'),source('https://uk.coach.com/stories/guides/how-to-store-bags','Coach · Supporting the shape during storage'),source('https://www.calidry.care/bagcare','Calidry · Leather bag prices and assessment')]
+},
+{
+ slug:'school-uniform-stain-removal-kochi',title:'School uniform stains in Kochi — ink, curry and playground mud',
+ description:'Use the mark on a pocket, collar or hem to choose a first step. See when to wash, when to wait and what to do if the uniform is needed tomorrow.',
+ service:'/stainremoval',
+ sections:[
+ chapter('Three marks on one shirt',
+ 'A school shirt comes home with a ballpoint line on the pocket, a yellow dot below the collar and a brown splash near the hem. The obvious move is to soak the whole shirt. Look inside the pocket first. A leaking pen refill could turn one small mark into a much larger one.',
+ 'Remove pens, paper name slips and detachable badges. Read the sewn-in label before reaching for detergent. A white body can have a navy collar, coloured piping or an embroidered crest. A treatment that suits the cotton may change those details.',
+ 'For a washable uniform, lay the marked layer on a clean white towel so the front and back do not touch. If the label rules out washing, or you cannot tell what the trim is made of, ask for advice before wetting the fabric.'),
+ chapter('Pen ink on the pocket',
+ 'Find out whether the pen was a ballpoint, a washable school marker or a permanent marker. Keep the pen or take a photo of its name. The inks behave differently.',
+ 'Slide an absorbent white cloth into the pocket and gently blot fresh ink with another clean section. Move to a fresh spot on the backing cloth as it picks up colour. Stop if the mark spreads or the garment dye starts lifting. Avoid rubbing across the pocket seam.',
+ 'If the care label allows washing, use an ink treatment compatible with that fabric and ink type. Follow its instructions and test a hidden seam first. For a large leak, a printed badge or permanent ink, an early assessment is a reasonable next step.'),
+ chapter('Curry below the collar',
+ 'Use the edge of a spoon to lift food away without grinding it into the weave. A yellow curry spot can contain oil as well as turmeric. Once the solids are off, check for a wider translucent patch around the yellow centre.',
+ 'If the garment and detergent labels allow it, pretreat the mark with a suitable liquid laundry detergent for the stated time and wash as directed. Keep treatment off coloured embroidery where possible. Check both sides while the shirt is still damp.'),
+ chapter('Mud on the hem after games',
+ 'Ordinary playground mud is one occasion when a short wait helps. Let the clumps dry, lift away the loose dirt gently and shake it off away from clean washing. Open the folded hem and check behind the stitching.',
+ 'Rinse a washable hem from the back with cool water. Treat any remaining soil according to the product label. If the splash came from a road and leaves a greasy ring, mention that when asking for help. It may contain more than soil.'),
+ chapter('Before the iron comes out',
+ 'Inspect the dry or air-drying garment in good light before pressing. Heat can make some residual stains harder to remove. Check the collar fold and the inside of the pocket as well as the visible side.',
+ 'If you need the uniform for the next morning, set aside a spare early. Calidry’s specialist stain service normally takes 5–7 days and is priced after assessment. The service is chargeable even if a mark remains. Ask about the likely outcome before proceeding.',
+ 'Send a cropped photo of the stain and care label, leaving out the child’s name, school badge and ID. Include when it happened, what you used and whether the garment has already been ironed.')
+ ],
+ qa:[['Can I bleach a mostly white uniform?','Check the triangle symbol and the maker’s advice for the whole garment. A crossed-out triangle rules out bleaching. If the trim or badge instructions are uncertain, skip bleach.'],['What if I cannot identify the stain?','Photograph it, note the location and ask what happened that day. Avoid layering different removers on an unknown mark. Share what has already been tried with the cleaner.']],
+ check:['Empty the pockets and read the care tag','Check the crest and coloured trim','Inspect the mark again before ironing'],
+ sources:[source('https://www.ginetex.net/article/GB/care-symbols','GINETEX · Washing and bleaching symbols'),source('https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/ink-stains','Tide · Ink stains and blotting'),source('https://www.ariel.in/en-in/how-to-wash/stain-removal/how-to-remove-curry-stains-from-clothes','Ariel India · Turmeric and curry stains'),source('https://tide.com/en-us/how-to-wash-clothes/how-to-remove-stains/how-to-remove-mud-stains','Tide · Lifting mud before washing'),source('https://www.calidry.care/stainremoval','Calidry · Specialist treatment, timing and charges')]
+}];

@@ -25,13 +25,33 @@
    remove.onclick=()=>{items.delete(id);render();sel.focus()};
    li.append(name+' × '+quantity+(unit?' '+unit:'')+' · '+price(cents/100),remove);list.appendChild(li);
   }
-  // The request carries the service choices only. Pricing stays in the estimator.
+  // Keep the quote in memory and only reuse it for the matching services.
+  const lines=Array.from(items.values(),entry=>{
+   const suffix=entry.unit?' '+entry.unit:'';
+   return entry.name+' × '+entry.quantity+suffix+' — '+price(Math.round(entry.quantity*entry.rate*100)/100);
+  });
   const services=[...new Set([...items.values()].map(i=>i.service))];
-  book.dataset.book=services.join(',')||'unsure';
-  book.textContent=services.length?'Request a pickup':defaultLabel;
+  book.dataset.book=services.join(',');
+  window.calidryQuote=services.length?{lines,total:price(sum/100),services:services.join(',')}:null;
+  book.textContent=services.length?'Request pickup for these items':defaultLabel;
   byId('sum').textContent=price(sum/100);
  }
  sel.addEventListener('change',change);change();
+ document.querySelectorAll('.price-set .rate-row[data-rate]').forEach(row=>{
+  const button=document.createElement('button');
+  button.type='button';button.className='useRate';
+  button.textContent='Estimate';
+  const opt=sel.querySelector('option[value="'+row.dataset.rate+'"]');
+  if(!opt)return;
+  button.setAttribute('aria-label','Estimate '+opt.dataset.name);
+  button.addEventListener('click',()=>{
+   sel.value=row.dataset.rate;change();
+   document.querySelector('#estimate').scrollIntoView({block:'start'});
+   num.focus({preventScroll:true});num.select();
+  });
+  row.querySelector('dd').append(button);
+ });
+ 
  form.addEventListener('submit',e=>{
   e.preventDefault();
   if(!form.reportValidity()||!Number.isFinite(num.valueAsNumber))return;

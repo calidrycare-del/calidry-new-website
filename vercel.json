@@ -44,6 +44,16 @@
       "source": "/service-areas",
       "destination": "/serviceareas",
       "permanent": true
+    },
+    {
+      "source": "/schedule-our-services",
+      "destination": "/scheduleourservices",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/aboutus",
+      "permanent": true
     }
   ],
   "headers": [

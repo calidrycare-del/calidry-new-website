@@ -22,7 +22,7 @@ for(const file of pages){
   complete++;
   assert.equal((page.match(/<h1\b/g)||[]).length,1,file);
   assert.equal(page.includes('src="/visits.js"'),file==='index.html');
-  for(const mark of ['class="dock"','class="central" data-book','data-tab="pricesandservices"','id="sheet"','/media/calidry-logo.svg'])assert(page.includes(mark),file+' lacks '+mark);
+  for(const mark of ['class="dock"',(['care/express-laundry-service-kochi/index.html','blog/express-laundry-kochi/index.html'].includes(file)?'class="central expressCall"':'class="central" data-book'),'data-tab="pricesandservices"','id="sheet"','/media/calidry-logo.svg'])assert(page.includes(mark),file+' lacks '+mark);
   JSON.parse(page.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
  }
  for(const match of page.matchAll(/(?:href|src)="([^"]+)"/g))checkPath(match[1],file);
@@ -53,7 +53,7 @@ for(const s of S){
  const whole=new Map(getRows(table));
  for(const [k,v] of actual)assert.equal(whole.get(k),v,`${file} rate ${k}`);
 }
-assert.equal(complete,54);assert.equal(priced,81);assert.equal(assessment,2);
+assert.equal(complete,64);assert.equal(priced,81);assert.equal(assessment,2);
 const app=read('app.js');
 const block=(a,b)=>{const begin=app.indexOf(a),end=app.indexOf(b,begin);assert(begin>=0&&end>begin);return app.slice(begin,end)};
 assert(!/cart|data-pick=|subtotal|quantity|data-bag|draft-qa|test-receiver/i.test(app));
@@ -91,6 +91,7 @@ for(const id of ['bordeaux','navy','olive','truffle','bordeaux']){
 const campaignSession=store(), campaignLocal=store();
 const campaign=(search,type,referrer='')=>preview(campaignLocal,campaignSession,{getEntriesByType:()=>[{type}]},{referrer},{origin:'https://preview.example',search},{now:()=>now+=20000});
 assert.equal(campaign('?welcome=sunday-breeze','navigate'),'truffle');
+assert.equal(campaign('?utm_source=google&welcome=sunday-breeze&gclid=sample','navigate'),'truffle');
 assert.equal(campaign('','navigate','https://preview.example/pricesandservices/'),'truffle');
 assert.equal(campaign('','navigate'),'bordeaux');
 for(const file of ['opening.css','request.css'])for(const [,uri] of read(file).matchAll(/url\(["']?([^)'"]+)["']?\)/g))checkPath(uri,file);

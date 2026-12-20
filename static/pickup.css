@@ -1,0 +1,84 @@
+/* Preserve the original colour, spacing and booking controls. */
+.careTop .carePrice{font-size:clamp(1.15rem,1.6vw,1.48rem);font-weight:700;letter-spacing:-.025em;line-height:1.28}
+.careTime,.serviceFact{font-size:.96rem;color:var(--slate);margin-top:10px;line-height:1.45}
+.careSummary{margin-bottom:1.6rem}
+.careActions{display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center;margin-top:22px}
+.careActions .btn{min-height:51px}
+.charge,.quote-review{font-size:.95rem;color:var(--deep);padding:11px 14px;border-radius:11px;background:#eef7f3;line-height:1.45}
+.quote-review summary{font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.quote-review summary:after{content:"+";font-size:1.1rem}
+.quote-review[open] summary:after{content:"−"}
+.quote-review ul{padding-left:1.2em;margin:8px 0}
+.quote-review p{font-size:.88rem}
+.date-pick{position:relative;padding-top:6px}
+.date-pick label,.date-pick input{width:100%;display:block}
+.date-shortcuts{position:absolute;display:flex;align-items:center;gap:5px;right:0;top:-4px}
+.date-shortcuts button{border-radius:99px;background:#f1f4f9;font-size:.85rem;color:var(--navy);line-height:1;font-weight:600;padding:0 13px;min-height:32px}
+.date-shortcuts button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.chooseService{display:grid;gap:9px}
+.chooseService button{display:flex;flex-direction:column;padding:15px;border-radius:14px;background:var(--paper);text-align:left;gap:3px}
+.chooseService button:hover,.chooseService button:focus-visible,.useRate:hover{background:var(--mint)}
+.chooseService .textlink{margin:6px auto}
+#rushInfo{padding:18px;border-radius:18px;background:var(--mint)}
+#rushInfo p{margin-block:10px;font-size:.98rem}
+.useRate{padding:0 10px;min-height:37px;background:var(--paper);color:var(--navy);border-radius:11px;font-size:.85rem;font-weight:600;margin:2px 0 2px 12px}
+.ratebody .rate-row{padding-block:5px}
+.ratebody .rate-row dd{display:flex;align-items:center;justify-content:end;white-space:nowrap;text-align:right;margin:0}
+.cjcta{margin-top:8px}
+.cjcta button{width:100%}
+.careTop .btn,.main-actions .btn,.cjcta button{font-size:1.06rem}
+.expressCall span{background:var(--accent)}
+.expressCall span svg{width:26px;height:26px;stroke-width:2}
+@media(min-width:901px) and (max-width:1080px){
+ .navwrap{width:94%;gap:12px}
+ .navwrap .desktop{gap:13px;font-size:.95rem}
+ .navwrap .desktop .btn{padding-inline:15px}
+ .navwrap .logo img{width:116px}
+}
+@media(max-width:900px){
+ .wrap.careTop{padding-top:28px;gap:24px}
+ .careTop h1{font-size:clamp(2rem,8.5vw,2.85rem);margin:14px 0 20px}
+ .careActions{margin-top:18px}
+ .careActions .btn{min-height:48px;padding:12px 21px}
+ .quicklinks .textlink:last-child{display:inline-flex;margin-left:0}
+ nav.dock .expressCall{color:var(--navy)}
+ .pickup input[type=date],.pickup select,.search input,#cjcalc input,#cjcalc select{font-size:16px}
+ .pickup .footnote{font-size:.89rem}
+ #cjlines li{display:flex;align-items:center;justify-content:space-between}
+}
+@media(max-width:490px){
+ .careTop .carePrice{font-size:1.14rem}
+ .careTop .careTime{font-size:.92rem}
+ .careActions{gap:6px 13px}
+ .careActions .btn{font-size:1rem}
+ .careActions .textlink{min-height:40px}
+ .rate-row dt{overflow-wrap:anywhere}
+ .price-set .rate-row dd{font-size:.94rem}
+ .price-set .rate-row{gap:8px}
+ .useRate{margin-left:6px;padding:0 8px;font-size:.81rem}
+ .date-shortcuts button{padding-inline:10px;min-height:31px;font-size:.8rem}
+ .date-pick label{padding-top:0}
+ .serviceFact{font-size:.89rem;max-width:48ch}
+}
+@media(max-width:360px){
+ .date-shortcuts button{padding-inline:7px;font-size:.75rem}
+ .careActions .textlink{font-size:.93rem}
+ .pickup .quote-review{padding:9px 10px}
+}
+@media(max-height:490px) and (orientation:landscape){
+ .wrap.careTop{padding-block:14px}
+ .careTop h1{font-size:1.82rem;margin:6px 0 10px}
+ .careTop .carePrice{font-size:1rem}
+ .careTop .careTime{margin-top:5px;font-size:.9rem}
+ .careActions{margin-top:10px}
+ .careActions .btn{min-height:44px;font-size:.98rem;padding:9px 19px}
+ .careTop .cjcap{margin-bottom:0}
+}
+.cdChoice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:39;box-shadow:0 5px 20px #0002;padding:16px 20px;background:white;border:1px solid var(--line);border-radius:18px;width:min(620px,94vw);font-size:.92rem;color:var(--navy)}
+.cdChoice div{display:flex;gap:10px;align-items:center;margin-top:9px}
+.cdChoice button{border-radius:22px;background:var(--paper);padding:10px 15px;font-weight:700}
+.cdChoice a{text-decoration:underline;text-underline-offset:3px}
+.cdReset{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){.cdChoice{bottom:calc(var(--dock) + 5px);padding:14px 16px}}
+@media(max-height:480px){.cdChoice{max-height:54svh;overflow:auto}}
+.pickup .date-shortcuts{z-index:1}

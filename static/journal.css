@@ -133,3 +133,28 @@
 .quickQuote input{width:100%;display:block;min-height:44px;accent-color:var(--deep);padding:0}
 .quickQuote output{display:block;font-weight:bold;font-size:clamp(1.16rem,2vw,1.65rem)}
 .quickQuote small{display:block;margin:12px 0 18px}
+
+.storyBody .fieldGuide{background:var(--mint);border-radius:var(--round);padding:clamp(18px,3.4vw,38px);scroll-margin-top:95px}
+.storyBody .fieldGuide .fgcap{font-size:.83rem;text-transform:uppercase;letter-spacing:.08em;color:var(--darkmint);margin-bottom:10px;font-weight:700}
+.storyBody .fieldGuide h2{margin-bottom:.55em}
+.storyBody .fieldGuide>p:not(.fgcap){font-size:1.04rem;line-height:1.5}
+.fgFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;align-items:end}
+.fgFields label{display:grid;gap:6px;font-size:1rem;font-weight:700;line-height:1.25;min-width:0}
+.fgFields label:last-child:nth-child(odd){grid-column:1/-1}
+.fgFields input{width:100%;min-width:0;border:1px solid #94bcb4;border-radius:12px;color:var(--navy);background:white;font:inherit;font-size:1.125rem;line-height:1.25;padding:12px;min-height:48px}
+.fgFields input:focus-visible{outline:3px solid var(--darkmint);outline-offset:2px}
+.fgFields input:invalid{border-color:#97311c}
+.fieldGuide output{white-space:pre-line;display:block;line-height:1.6;font-weight:700;font-variant-numeric:tabular-nums;font-size:clamp(1.02rem,1.3vw,1.25rem);background:var(--navy);color:white;border-radius:15px;padding:16px 18px;margin:18px 0 14px}
+.fieldGuide small{font-size:.94rem;line-height:1.47;display:block}
+.fieldGuide [data-restore]{margin-top:7px;min-height:44px;font-size:1rem;text-align:left}
+.fieldGuide details{border-top:1px solid #b0d4ca}
+.fieldGuide details summary{line-height:1.3;padding-block:16px;gap:10px}
+.fieldGuide details p a,.storySteps>a{display:inline-block;margin:10px 0 4px;text-decoration:underline;text-underline-offset:4px}
+body[data-page^="blog"] .mininav,body[data-page^="post/"] .mininav{margin-right:0}
+.storyCredit{line-height:1.9;overflow-wrap:anywhere;font-size:.9rem}
+.storyCredit a{display:inline}
+@media(max-width:360px){.fgFields{gap:12px 8px}.fgFields input{padding-inline:9px}.fgFields label{font-size:.9rem}.fieldGuide output{padding:14px}}
+
+/* Keep the shoes in view when the portrait appears in a wide slot. */
+.storyCard img[src$="sneakers-micadew.jpg"],.readerHero img[src$="sneakers-micadew.jpg"]{object-position:50% 100%}
+.readerHero img[src$="sneakers-micadew.jpg"]{aspect-ratio:1.82}

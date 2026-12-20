@@ -96,7 +96,7 @@
  .heroControls .btn{font-size:1.08rem}
  #home:after{background:linear-gradient(180deg,#1309079e,transparent 19%,transparent 29%,#0d03093a 43%,#12060714 57%,transparent)}
 }
-@media(max-width:900px) and (min-aspect-ratio:1001/1000) and (max-height:600px){
+@media(min-aspect-ratio:1001/1000) and (max-height:600px){
  .heroPage{padding-block:61px calc(var(--dock) + 1px)}
  .heroIntro h1{font-size:clamp(1.45rem,7.2svh,2.55rem);line-height:1.02}
  .heroIntro p:not(.limits){margin:9px 0 12px;font-size:.91rem}
@@ -131,4 +131,11 @@
 @media(min-aspect-ratio:1001/1000) and (max-width:638px){
  .heroControls{width:76vw;max-width:384px}
  .heroIntro p:not(.limits){font-size:.86rem}
+}
+
+@media(min-width:901px) and (min-aspect-ratio:1001/1000) and (max-height:600px){
+ .heroPage{padding-block:90px 12px}
+ .heroControls{width:min(48vw,420px)}
+ .heroControls button{height:44px}
+ #home:after{background:linear-gradient(180deg,#090510d1,transparent 31%),linear-gradient(90deg,#10040870 0%,#10040847 40%,transparent 66%)}
 }

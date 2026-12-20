@@ -1,0 +1,90 @@
+[
+  {
+    "slug": "fort-kochi-dhobi-khana-laundry-workers",
+    "title": "A working day at Fort Kochi’s Dhobi Khana",
+    "description": "Why tuck a sheet between ropes? Why keep a damp sock by the ironing table? Fort Kochi’s laundry workers explain the decisions behind a finished bundle.",
+    "service": "/howwework",
+    "sections": [
+      {
+        "heading": "A sock beside the iron",
+        "paragraphs": [
+          "Sarojini kept a sock stuffed with damp scraps of cloth at her ironing station. When a crease resisted the iron, she rubbed the spot with the sock. The moisture went just where she needed it. She could press a shirt in under a minute. A mundu took her about twice as long.",
+          "Vibha Satish recorded those details in 2023 for the People’s Archive of Rural India (PARI). Her photographs and the interviews that follow, drawn from several years of reporting, offer a way into the working day at Dhobi Khana, the community laundry beside Veli Ground in Fort Kochi."
+        ]
+      },
+      {
+        "heading": "Who decides when the day begins?",
+        "paragraphs": [
+          "Kumaresan told Satish that he usually cycled to his thotti, or washing pen, at five in the morning. An urgent delivery could bring him in an hour earlier and keep him at work until eleven at night. The date promised to a customer could change both ends of his day.",
+          "In a 2024 interview with South First, Selvi described a different start. She got her children off to school before joining her husband Babu at the laundry. She valued the steadiness of the income, modest as it was."
+        ]
+      },
+      {
+        "heading": "One yard, many independent orders",
+        "paragraphs": [
+          "A photograph of row after row of white sheets can make the yard look like one large business. K. P. Rajan explained the arrangement to The New Indian Express in 2016. Workers paid a monthly fee for space and took responsibility for their own orders.",
+          "Take a hotel’s order for bed linen. Someone must win that work, agree when the sheets will be ready and make sure the right bundle goes back. Rajasekharan told South First in 2024 that the volume of work rose with the tourist season, when hotels and homestays sent larger loads."
+        ]
+      },
+      {
+        "heading": "Part of the work began yesterday",
+        "paragraphs": [
+          "A 2012 report in The New Indian Express describes workers filling the tanks at the washing pens the day before they needed the water. For a crisp finish on cotton, preparation could begin just as early. Rice soaked overnight went on to boil the next day to make starch.",
+          "Murugappan, interviewed by The News Minute in 2016, described how he chose which pieces could take a beating against stone. He reserved that treatment for tougher cloth. The decision about how much force a fabric could bear came before the first stroke."
+        ]
+      },
+      {
+        "heading": "The washing line does two jobs",
+        "paragraphs": [
+          "Look closely at the drying yard in Satish’s photographs. Bamboo poles support the lines. In one frame, Rajan slips an edge of fabric between the ropes. The ropes themselves grip the cloth, so there is no separate peg to fasten or collect.",
+          "Rain can multiply that labour. Kamalamma told The News Minute that a change in the weather meant taking the washing down, then hanging it all up again when the sky cleared. Even with dryers available, someone had to stay close enough to act.",
+          "There was a cost to using machinery, too. In 2012, The New Indian Express reported that workers logged the time they spent using an electric spinner. Those entries helped divide the electricity bill at the end of the month."
+        ]
+      },
+      {
+        "heading": "The person who holds the key",
+        "paragraphs": [
+          "For Masani, the job extended past the last fold. In her 2024 conversation with South First, she explained that each worker had a separate space to store finished clothes and held the key to it.",
+          "The key makes sense of the whole yard. Several people might share the equipment that helps a sheet dry. One person still has to answer the customer who comes back for it."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://wagtail.ruralindiaonline.org/en/articles/drying-out-fast-laundry-work-in-fort-kochi/",
+        "label": "Vibha Satish, People’s Archive of Rural India · Worker portraits and interviews, 2023"
+      },
+      {
+        "url": "https://thesouthfirst.com/kerala/ground-report-from-dutch-drills-to-rajnikanth-thrills-fort-kochis-dhoby-khana-has-seen-them-all/",
+        "label": "South First · Selvi, Rajasekharan and Masani on their work, 2024"
+      },
+      {
+        "url": "https://www.newindianexpress.com/cities/kochi/2016/Jun/30/laundering-citys-dirt-886518.html",
+        "label": "The New Indian Express · Independent orders and shared equipment, 2016"
+      },
+      {
+        "url": "https://www.newindianexpress.com/cities/kochi/2012/Feb/24/adding-a-sparkle-to-kochi-343066.html",
+        "label": "The New Indian Express · Starch preparation and the spinner log, 2012"
+      },
+      {
+        "url": "https://www.thenewsminute.com/kerala/kochis-historic-dhobi-khana-run-tamils-may-soon-be-hung-out-dry-44636",
+        "label": "The News Minute · Murugappan and Kamalamma on washing and the monsoon, 2016"
+      }
+    ],
+    "qa": [
+      [
+        "Where can I see photographs of the workers?",
+        "Open Vibha Satish’s PARI photo essay below. It shows Sarojini at the ironing table, Kumaresan at his washing pen and Rajan working with the drying ropes. The garment images on this page are illustrative."
+      ],
+      [
+        "Can I book a Dhobi Khana worker through Calidry?",
+        "Calidry’s pickup form goes to its own team in Padivattom. The workers featured in this account manage their own orders. Their interviews describe work at the time of reporting, so check arrangements directly with the workers."
+      ]
+    ],
+    "check": [
+      "Find the damp sock at Sarojini’s ironing station",
+      "Find the point where the ropes grip the cloth",
+      "Compare the charcoal and electric irons in the photo essay"
+    ]
+  }
+]

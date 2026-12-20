@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync('dist/'+f,'utf8');
 const live=process.env.CALIDRY_PRODUCTION==='1',host='https://www.calidry.care';
 const urls=Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
-assert.equal(urls.length,54);
+assert.equal(urls.length,64);
 assert.equal(new Set(urls).size,urls.length);
 const titles=new Set(),descriptions=new Set(),links={};
 for(const url of urls){
@@ -42,9 +42,9 @@ for(const {source,destination} of require('../vercel.json').redirects){
 }
 
 const posts=urls.filter(u=>/\/(blog|post)\//.test(u));
-assert.equal(posts.length,24);
+assert.equal(posts.length,34);
 const index=read('blog/index.html');
-assert.equal(index.split('class="storyCard"').length-1,24);
+assert.equal(index.split('class="storyCard"').length-1,34);
 for(const u of posts){
  const path=new URL(u).pathname;
  assert(index.includes('href="'+path+'"'));
@@ -54,4 +54,38 @@ for(const u of posts){
 }
 const directory=read('blog/kochi-laundry-pickup-areas/index.html');
 for(const area of require('./data.json').locations)assert(directory.includes('href="/scheduleourservices?area='+encodeURIComponent(area)+'"'));
-console.log('Verified 24 articles and 23 local pickup routes.');
+console.log('Verified 34 articles and 23 local pickup routes.');
+
+const added=require('./collection.cjs');
+assert.equal(added.length,10);
+assert.equal(index.split('data-new="true"').length-1,added.length);
+assert(index.includes('data-filter="latest"'));
+const indexLd=JSON.parse(index.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'].at(-1);
+assert.equal(indexLd.mainEntity.itemListElement.length,posts.length);
+let calculators=0;
+for(const a of added){
+ const url=host+'/blog/'+a.slug;
+ const post=read('blog/'+a.slug+'/index.html');
+ assert(indexLd.mainEntity.itemListElement.some(item=>item.url===url&&item.name===a.title));
+ assert.equal((post.match(/<h1[ >]/g)||[]).length,1);
+ assert.equal((post.match(/type="checkbox"/g)||[]).length,3);
+ assert(post.includes('id="try"')&&post.includes('href="#try"'));
+ assert(a.sources.length>=3&&a.qa.length===2);
+ for(const source of a.sources){
+  const dest=source.url.replace(host,'').replace(/\/$/,'').replaceAll('&','&amp;');
+  assert(post.includes('href="'+dest),source.url);
+ }
+ if(post.includes('data-estimator="')){
+   calculators++;
+   assert(post.includes('data-restore')&&post.includes('data-unit-price='));
+ }else assert(post.includes('data-guide')&&post.includes('<details name="guide"'));
+ for(const match of post.matchAll(/href="#([^"]+)"/g))assert(post.includes('id="'+match[1]+'"'),a.slug+' #'+match[1]);
+}
+assert.equal(calculators,4);
+console.log('Verified the latest ten entries, four calculators, six guides and linked references.');
+
+
+for(const f of Object.values(require('./photography.json'))){
+ assert(index.includes('/media/'+f.file)&&index.includes(f.terms)&&index.includes(f.source));
+ assert(fs.statSync('dist/media/'+f.file).size>0);
+}
