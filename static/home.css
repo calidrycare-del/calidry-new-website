@@ -610,7 +610,7 @@ input[type=checkbox]{margin:0;width:20px;height:20px;border-radius:4px}
  .dock>*{font-size:clamp(.75rem,3.42vw,.9rem);font-weight:400}
  .dock [aria-current],.dock .central{font-weight:600}
  .central span{width:57px;height:57px;bottom:35px;outline:4px solid #fffcf5;border:3px solid #ffd04c;background:#ffd04c}
- .central img{width:34px;height:auto;mix-blend-mode:multiply}
+ .central img{width:34px;height:auto;mix-blend-mode:normal}
  .central{padding-top:27px}
  .dock [aria-current]:after{bottom:6px}
  #sheet{border-radius:24px 24px 0 0}

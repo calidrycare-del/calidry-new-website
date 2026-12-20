@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="87 14 860 860" width="860" height="860">
+<defs><path id="edge" d="M116 686 Q116 667 129 640 L248 363 Q296 252 419 252 H444 L467 200 Q513 100 648 100 H707 C810 100 854 162 820 252 C911 255 940 323 902 409 L783 682 Q733 788 626 788 H398 Q361 788 336 779 Q312 788 283 788 H226 C154 788 116 752 116 686 Z"/><clipPath id="outline"><use xlink:href="#edge"/></clipPath></defs>
+<use xlink:href="#edge" stroke="white" stroke-width="42" fill="white" stroke-linejoin="round"/>
+<image xlink:href="original-mark.png" width="1012" height="890" clip-path="url(#outline)"/>
+</svg>

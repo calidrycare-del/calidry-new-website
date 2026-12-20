@@ -53,7 +53,7 @@ for(const s of S){
  const whole=new Map(getRows(table));
  for(const [k,v] of actual)assert.equal(whole.get(k),v,`${file} rate ${k}`);
 }
-assert.equal(complete,51);assert.equal(priced,81);assert.equal(assessment,2);
+assert.equal(complete,54);assert.equal(priced,81);assert.equal(assessment,2);
 const app=read('app.js');
 const block=(a,b)=>{const begin=app.indexOf(a),end=app.indexOf(b,begin);assert(begin>=0&&end>begin);return app.slice(begin,end)};
 assert(!/cart|data-pick=|subtotal|quantity|data-bag|draft-qa|test-receiver/i.test(app));

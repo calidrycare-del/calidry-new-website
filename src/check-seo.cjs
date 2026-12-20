@@ -3,7 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const read=f=>fs.readFileSync('dist/'+f,'utf8');
 const live=process.env.CALIDRY_PRODUCTION==='1',host='https://www.calidry.care';
 const urls=Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g),m=>m[1]);
-assert.equal(urls.length,51);
+assert.equal(urls.length,54);
 assert.equal(new Set(urls).size,urls.length);
 const titles=new Set(),descriptions=new Set(),links={};
 for(const url of urls){
@@ -40,3 +40,18 @@ for(const {source,destination} of require('../vercel.json').redirects){
  const alias=read(source.slice(1)+'/index.html');
  assert(alias.includes('location.search+location.hash')&&alias.includes('href="'+destination+'"')&&alias.includes('noindex'),source);
 }
+
+const posts=urls.filter(u=>/\/(blog|post)\//.test(u));
+assert.equal(posts.length,24);
+const index=read('blog/index.html');
+assert.equal(index.split('class="storyCard"').length-1,24);
+for(const u of posts){
+ const path=new URL(u).pathname;
+ assert(index.includes('href="'+path+'"'));
+ const post=read(path.slice(1)+'/index.html');
+ assert.equal(post.match(/class="storyPic"/g).length,2);
+ assert(post.includes('class="jump"')&&post.includes('class="askStory"')&&post.includes('class="storySteps"'));
+}
+const directory=read('blog/kochi-laundry-pickup-areas/index.html');
+for(const area of require('./data.json').locations)assert(directory.includes('href="/scheduleourservices?area='+encodeURIComponent(area)+'"'));
+console.log('Verified 24 articles and 23 local pickup routes.');

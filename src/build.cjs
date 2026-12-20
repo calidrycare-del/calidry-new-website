@@ -10,7 +10,7 @@ const icons=fs.readFileSync('src/icons.svg','utf8').replace('</defs>',`<symbol i
 <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol></defs>`);
 const icon=n=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`;
 const logo=`<a href="/" class="logo" aria-label="Calidry home"><img src="/media/calidry-logo.svg" width="144" height="59" alt="Calidry"></a>`;
-const badge=`<img class="symbol" src="/media/favicon.png" width="40" height="35" alt="">`;
+const badge=`<img class="symbol" src="/media/favicon.png" width="40" height="40" alt="">`;
 const wa=`<a class="chat" href="${C.whatsapp}" target="_blank" rel="noopener">${icon('wa')}WhatsApp</a>`;
 const phone=`<a class="textlink" href="tel:+917301818183">${icon('phone')}${C.phone}</a>`;
 const priceLink='/pricesandservices/',howLink='/howwework/',bookingLink='/scheduleourservices/';
@@ -78,10 +78,10 @@ const directory=`<div class="selector">
 const compact=S.map(({slug,name,tip,turnaround})=>({slug,name,tip,turnaround}));
 fs.writeFileSync('dist/catalog.js',`const catalog=${JSON.stringify({services:compact,locations,contact:C})};\n`);
 const footer=`<footer><div class="wrap footgrid"><div>${logo}<p>We do laundry, you do life!</p></div><div><strong>Visit Calidry</strong>${external(C.maps,address)}${phone}<a href="mailto:${C.email}">${C.email}</a></div>
-<div><strong>Explore</strong><a href="/aboutus/">About us</a><a href="/serviceareas/">Pickup areas</a><a href="/contact/">Contact us</a><a href="/blog/">Care journal</a></div>
+<div><strong>Explore</strong><a href="/aboutus/">About us</a><a href="/serviceareas/">Pickup areas</a><a href="/contact/">Contact us</a><a href="/blog/">Blog</a></div>
 <div><strong>Help</strong><a href="/help/">Questions</a><a href="/reviews/">Reviews</a><a href="${howLink}">How it works</a><a href="${priceLink}">Prices &amp; services</a></div><a class="btn gold" data-book="" href="${bookingLink}">Book a pickup</a></div>
 <div class="wrap copyright"><span>© Calidry, Kochi</span><a href="/privacypolicy/">Privacy</a><a href="/termsandconditions/">Terms</a>${external(C.instagram,'Instagram')}</div></footer>`;
-const menu=`<template id="navTemplate"><nav class="menulist" aria-label="Menu"><a href="${howLink}">How it works</a><a href="/serviceareas/">Pickup areas</a><a href="/blog/">Care journal</a><a href="/contact/">Contact us</a></nav></template>`;
+const menu=`<template id="navTemplate"><nav class="menulist" aria-label="Menu"><a href="${howLink}">How it works</a><a href="/serviceareas/">Pickup areas</a><a href="/blog/">Blog</a><a href="/contact/">Contact us</a></nav></template>`;
 const dock=`<nav class="dock" aria-label="Quick links"><a href="/" data-tab="home">${icon('homeicon')}Home</a><a href="/services/" data-tab="services">${icon('grid')}Services</a><button class="central" data-book><span>${badge}</span>Book</button><a href="${priceLink}" data-tab="pricesandservices">${icon('tag')}Pricing</a>${wa}</nav>`;
 let paths=[];
 function page(slug,title,description,html,art='calidry-brand-sign'){
@@ -92,14 +92,14 @@ function page(slug,title,description,html,art='calidry-brand-sign'){
  if(service)Object.assign(structured,{provider:{'@type':'DryCleaningOrLaundry',name:'Calidry',telephone:C.phone},areaServed:'Kochi',serviceType:service.name});
  const a=(url,t)=>`<a href="${url}"${url==='/'+slug+'/'?' aria-current="page"':''}>${t}</a>`;
  const bar=`<header id="bar"><div class="navwrap">${logo}<button class="local" data-area>${icon('pin')}<span data-loc>Kochi</span></button>
- <nav class="desktop" aria-label="Main">${a('/services/','Services')}${a(priceLink,'Pricing')}${a(howLink,'How it works')}${slug?'':a('#reviews','Reviews')}${wa}${book()}</nav>
+ <nav class="desktop" aria-label="Main">${a('/services/','Services')}${a(priceLink,'Pricing')}${a('/blog/','Blog')}${a(howLink,'How it works')}${slug?'':a('#reviews','Reviews')}${wa}${book()}</nav>
  <div class="mininav"><button data-menu aria-label="Menu">${icon('lines')}</button></div></div></header>`;
  const htmlFile=`<!doctype html><html lang="en-IN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="${slug?'#ffffff':'#480f1b'}"><title>${title}</title>
 <meta name="description" content="${description.replaceAll('"','&quot;')}"><meta name="robots" content="noindex,nofollow">
 <link rel="canonical" href="${base}"><meta property="og:title" content="${title}"><meta property="og:type" content="website"><meta property="og:image" content="https://www.calidry.care/media/${art}.webp">
-<link rel="icon" href="/media/favicon.png"><link rel="preload" as="font" href="/media/round4.woff" type="font/woff" crossorigin><link rel="preload" as="font" href="/media/round7.woff" type="font/woff" crossorigin>
+<link rel="icon" href="/media/favicon.png" sizes="512x512"><link rel="icon" href="/media/icon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png"><link rel="preload" as="font" href="/media/round4.woff" type="font/woff" crossorigin><link rel="preload" as="font" href="/media/round7.woff" type="font/woff" crossorigin>
 ${slug?'':'<link rel="preload" as="font" href="/media/round6.woff" type="font/woff" crossorigin><script src="/visits.js"></script>'}<link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/request.css">${slug?'':'<link rel="stylesheet" href="/opening.css">'}
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
 <script src="/catalog.js" defer></script><script src="/app.js" defer></script></head>
@@ -248,8 +248,8 @@ page('serviceareas','Pickup areas in Kochi | Calidry','Check laundry and shoe pi
 page('contact','Contact Calidry | Padivattom, Kochi','Call, visit or message Calidry for laundry pickup in Kochi.',`<section class="wrap pad dual contact"><div>${intro('Contact us','Let’s talk laundry.')}<p class="lead">${address}</p><div class="contacts">${external(C.maps,icon('pin')+'Get directions')}${phone}${ask()}<a href="mailto:${C.email}">${C.email}</a>${external(C.instagram,'Instagram')}</div>${book()}</div>${shop}</section>`);
 page('scheduleourservices','Request a laundry pickup in Kochi | Calidry','Request a pickup on WhatsApp with your service, locality and date. No upfront payment.',
  `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose your service, locality and date. We’ll confirm the pickup time on WhatsApp.')}${img('process-collect','Laundry ready for pickup','feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><a class="btn gold" target="_blank" rel="noopener" href="${C.pickupWhatsapp}">Request a pickup on WhatsApp</a></div></section>`);
-for(const [slug,title,key] of [['termsandconditions','Terms & Conditions','terms'],['privacypolicy','Privacy Policy','privacy'],['post/'+blogSlug,blogTitle,'blog']]){
- page(slug,title+' | Calidry',key==='blog'?'A Kerala monsoon guide to drying and storing shoes, checking damp soles and deciding when to use a shoe laundry in Kochi.':title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro(key==='blog'?'<a href="/blog/">Care journal</a> / Shoe care':'Calidry',title)}${key==='blog'?img('blog-shoe-story','A sneaker and a leather shoe on a bench beside a window','feature',true):''}${content[key]}${key==='blog'?`<div class="actions">${book('shoecare')}<a href="/shoecare/">Shoe laundry prices</a></div>`:''}</article>`);
+for(const [slug,title,key] of [['termsandconditions','Terms & Conditions','terms'],['privacypolicy','Privacy Policy','privacy']]){
+ page(slug,title+' | Calidry',key==='blog'?'A Kerala monsoon guide to drying and storing shoes, checking damp soles and deciding when to use a shoe laundry in Kochi.':title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro(key==='blog'?'<a href="/blog/">Blog</a> / Shoe care':'Calidry',title)}${key==='blog'?img('blog-shoe-story','A sneaker and a leather shoe on a bench beside a window','feature',true):''}${content[key]}${key==='blog'?`<div class="actions">${book('shoecare')}<a href="/shoecare/">Shoe laundry prices</a></div>`:''}</article>`);
 }
 // Mirror Vercel's permanent redirects on hosts that only serve static files.
 for(const {source,destination} of require('../vercel.json').redirects){

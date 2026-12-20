@@ -22,7 +22,7 @@ The existing /shoecare address remains the main page for booking. The sneaker gu
 
 1. Confirm the footwear rates and 4–5 day standard turnaround with the Padivattom team. The live rate list was checked for this release. Confirm how the team handles a single pair, minimum orders and specialist materials before advertising any extra promise.
 2. Compare the preview with the existing site. Check the WhatsApp recipient and the selected service from the price list, article and mobile Book button. Attach photos manually in WhatsApp. Never send a test booking to customers.
-3. Check the 51 existing canonical URLs, the /shoe-care redirect and the homepage. Preserve existing site verification files, measurement tags and redirects. Use a private preview where possible. The noindex directive concerns search visibility only.
+3. Check the 54 existing canonical URLs, the /shoe-care redirect and the homepage. Preserve existing site verification files, measurement tags and redirects. Use a private preview where possible. The noindex directive concerns search visibility only.
 4. On production, check /robots.txt and /sitemap.xml and inspect /shoecare and /care/sneaker-cleaning-kochi in Search Console. Check video playback, form entry and the WhatsApp handoff on a real phone before the public release.
 
 ## Suggested Google Business Profile entries
@@ -65,3 +65,51 @@ The template exposes pickup_started, whatsapp_enquiry and whatsapp_pickup_draft_
 - [Editing Business Profile services](https://support.google.com/business/answer/9455399?hl=en)
 - [Google guidance on doorway pages](https://developers.google.com/search/docs/essentials/spam-policies#doorway-abuse)
 - [Google guidance on noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+## The next 23 editorial briefs
+
+Use this as an interview and photography plan. Localities are proposed story settings. They do not represent measured demand, past bookings, historic claims or guaranteed coverage. Collect a real example with customer consent before naming the locality in a headline. Without that evidence, add the useful answer to the existing guide. Keep the address checker as the shared booking destination.
+
+| Area | Story question | What to show |
+| --- | --- | --- |
+| Arakkakadavu | Can a muddy trouser hem be cleaned after a rainy walk? | Same-light photos before and after inspection |
+| Bolgatty | How early should a guest send a suit before checkout? | A confirmed collection and return timeline |
+| Edappally | How much does it cost to clean two pairs of running shoes? | Inspect panels and compare cleanable dirt with wear |
+| Elamakkara | What actually fits in 3 kg of laundry? | Weigh and photograph one dry load |
+| Kacherypady | Is a shirt ready for pressing or does the collar need washing? | Two collar close-ups and prices |
+| Kadavanthra | How do I measure curtains for cleaning? | Measure two panels, identify lining and calculate area |
+| Kaloor | Can a sports jersey go through a hot wash? | Care label and printed number close-up |
+| Kakkanad | What does a week of office shirts cost near Infopark? | Five-shirt pressing and wash-and-press comparison |
+| Mamangalam | Can heavy bath towels share a load with workwear? | Compare two labels and drying times |
+| Marine Drive | Why are towels still damp in a covered balcony? | One rack before and after spacing changes |
+| MG Road | What should I ask about a jacket lining before dry cleaning? | Photograph seams, buttons and care symbols |
+| Pachalam | How do you pack clothes for pickup in heavy rain? | Reusable dry bag and item checklist |
+| Padamugal | Can flatmates split a pickup and keep bills separate? | Demonstrate the agreed bag and billing process |
+| Padivattom | What happens after a laundry bag arrives at the shop? | An original staff-led photo essay with no identifying labels |
+| Palarivattom | How can office reception accept a laundry return? | One handover checklist and backup plan |
+| Ravipuram | Can a silk blouse and cotton saree be cleaned together? | Compare construction and handling |
+| Thammanam | Is a tiny hole worth darning? | A repair close-up and quote example |
+| Thevara | How can hostel residents manage uniforms between classes? | A sample week with a spare outfit |
+| Thrikkakara | Is per-kg laundry affordable for a PG resident? | A weighed bag, exclusions and total |
+| Vaduthala | What does it cost to clean a duvet by weight? | Photograph the label and show actual dry weight |
+| Vazhakkala | How do I prepare a bridal lehenga with detachable work? | Number the components and document existing damage |
+| Vennala | Can school whites be rescued after a monsoon commute? | A stain map and label-led cleaning decisions |
+| Vyttila | Can laundry be returned before my bus or train? | A reverse timeline and express call instructions |
+
+### First topics to validate
+
+1. Shoe laundry in Kochi. Direct purchase searches to /shoecare. Use /blog/white-shoe-cleaning-kochi for care questions. Add an approved example of actual work and disclose limits.
+2. Kakkanad office shirts. Add a five-shirt example to the existing Infopark story. Confirm current rates before updating it.
+3. Curtain price per square foot. Extend the existing curtain guide with a real two-panel measurement and compare the two services if both are suitable.
+4. Wedding outfit cleaning prices. Collect an itemised example with no customer details and add it to the bridal guide.
+5. Kochi history. Follow the Dhobi Khana story with an original interview about pressing, water or drying yards. Obtain permission for quotations and photographs.
+
+Compare mobile search impressions, clicks and confirmed pickups per landing page over equal 28-day periods after indexing. Focus the next update on a high-impression query where the current answer is missing. Don’t treat a WhatsApp draft as a booking.
+
+### Research starting points
+
+- [Local store and service examples in Kakkanad](https://ucleanlaundry.com/stores/laundry-and-dry-cleaning-in-kochi-UC693)
+- [Shoe cleaning in Kakkanad](https://tumbledry.in/best-shoe-laundry-and-shoe-cleaning-in-kakkanad-kakkanad/)
+- [Google Search guidance on doorway pages](https://developers.google.com/search/docs/essentials/spam-policies#doorway-abuse)
+- [Dhobi Khana reporting](https://www.newindianexpress.com/cities/kochi/2019/Aug/20/fort-kochis-dhobi-khana-set-for-brighter-days-2021783.html)
+- [Calidry price list](https://www.calidry.care/pricesandservices)
+

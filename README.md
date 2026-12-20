@@ -1,6 +1,6 @@
 # Calidry · Kochi
 
-The static website contains 51 pages, including the care journal, pickup directory, service descriptions, shoe laundry guide and pricing estimator. The production domain is https://www.calidry.care. See KOCHI-SEO.md for the search and local business plan.
+The static website contains 54 pages, including the 24-article blog, pickup directory, service descriptions, shoe laundry guide and pricing estimator. The production domain is https://www.calidry.care. See KOCHI-SEO.md for the search and local business plan.
 
 ## Home and booking
 
@@ -40,3 +40,6 @@ Edit src/data.json for prices and services, src/journal.json for articles, src/d
 ## Pickup localities
 
 The single list in `src/data.json` drives the booking dropdown, searchable pickup areas and home picker. The pickup area selection lasts for the current tab session. Links such as `/scheduleourservices?area=Marine%20Drive&service=shoecare` preselect a listed locality and service. Unlisted locations can be checked on WhatsApp. Notes in `src/places.json` provide directions only and never add a new area to the service list. Free collection and delivery still depend on the exact address being within 10 km of Padivattom.
+
+## Blog and icon
+The original article stays at its /post URL. Its text comes from src/content.json. src/journal.json supplies the first twenty guides, src/extras.cjs contains three new features, and src/reader.cjs supplies each article’s picture choices, questions and checklist. The ordering in those files controls article associations in src/care.cjs. Keep the legacy post at index 20. src/brand.svg frames the original mark with a white outline. Its PNG and ICO exports are included in static.
