@@ -1,0 +1,789 @@
+{
+  "blogSlug": "post-shoe-cleaning-kochi-kerala-guide",
+  "blogTitle": "Shoe Care: How to Make Your Shoes Last Longer in Kerala’s Climate",
+  "contact": {
+    "phone": "+91 73018 18183",
+    "whatsapp": "https://wa.me/917301818183",
+    "pickupWhatsapp": "https://wa.me/917301818183?text=Hello%20Calidry!%20I%20would%20like%20to%20schedule%20a%20pickup.%20Please%20help%20me%20arrange%20the%20collection.",
+    "instagram": "https://www.instagram.com/calidry.care/",
+    "email": "contact@calidry.care",
+    "maps": "https://www.google.co.in/maps/place/CALIDRY+-+Laundry+%26+Dry+Cleaning+Service/@10.0094871,76.3171472,15z/data=!4m8!3m7!1s0x3b080dcc758a1165:0xee815fca9f5379b3!8m2!3d10.0094871!4d76.3171472!9m1!1b1!16s%2Fg%2F11rtvkjxh1?entry=ttu"
+  },
+  "faqs": [
+    {
+      "category": "Our care",
+      "q": "What can I send to Calidry?",
+      "a": "We offer dry cleaning, Wash & Fold, Wash & Press, steam pressing, home textile care, stain removal, bag care, shoe care and darning. Clothes, shoes and bags can be collected together."
+    },
+    {
+      "category": "Pickup & delivery",
+      "q": "How does pickup work?",
+      "a": "Choose your service, locality and pickup date. Tap Continue to WhatsApp, then Send. We’ll confirm your pickup time in the chat."
+    },
+    {
+      "category": "Pickup & delivery",
+      "q": "Where do you collect, and is pickup free?",
+      "a": "We provide free doorstep pickup and delivery within 10 km of Padivattom, Kochi. Select your locality in the pickup form. If you are unsure whether we cover your address, contact the team."
+    },
+    {
+      "category": "Pickup & delivery",
+      "q": "When will my items come back?",
+      "a": "Timing depends on the care: Wash & Fold takes 1–2 days; Wash & Press and Home Care take 2–3 days; Steam Press takes 48 hours; Dry Cleaning, Bag Care and Shoe Laundry take 4–5 days; Stain Removal takes 5–7 days depending on the stain; and Darning takes 7–8 days."
+    },
+    {
+      "category": "Pickup & delivery",
+      "q": "Do you offer express service?",
+      "a": "Yes, for eligible items and services. Wash & Fold offers 24-hour express only at 50% extra (1.5× the standard price). For other eligible services, 24-hour express is twice the standard price and 48-hour express adds 50%, where available. Availability depends on the service, item category and condition. Select the optional express add-on and call immediately: it is valid only after phone confirmation. Steam Press also offers 24-hour express only because its standard delivery is already 48 hours. Darning is not available as an express service."
+    },
+    {
+      "category": "Our care",
+      "q": "Should I sort my clothes first?",
+      "a": "No need. Our team sorts garments by colour, material and cleaning method. Please check your pockets and let us know about any stains or special care instructions."
+    },
+    {
+      "category": "Our care",
+      "q": "Will my clothes be washed with other customers’ clothes?",
+      "a": "For the 5–10 kg Wash & Fold service, your items are handled separately. Dry cleaning and Wash & Press items may be grouped with garments that require similar cleaning. Ask our team if you have a particular preference."
+    },
+    {
+      "category": "Our care",
+      "q": "What cleaning solutions do you use?",
+      "a": "We use premium, eco-friendly cleaning solutions selected for each fabric and its care label. Share detergent or fabric softener preferences with the team when you request pickup."
+    },
+    {
+      "category": "Payments",
+      "q": "How can I pay?",
+      "a": "We accept cash and UPI."
+    },
+    {
+      "category": "Our care",
+      "q": "Can you remove every stain?",
+      "a": "Complete stain removal is not guaranteed. Results depend on the fabric and the stain. Stain treatment is charged regardless of the outcome and is performed at the customer’s risk."
+    }
+  ],
+  "locations": [
+    "Arakkakadavu",
+    "Bolgatty",
+    "Edappally",
+    "Elamakkara",
+    "Kacherypady",
+    "Kadavanthra",
+    "Kaloor",
+    "Kakkanad",
+    "Mamangalam",
+    "Marine Drive",
+    "MG Road",
+    "Pachalam",
+    "Padamugal",
+    "Padivattom",
+    "Palarivattom",
+    "Ravipuram",
+    "Thammanam",
+    "Thevara",
+    "Thrikkakara",
+    "Vaduthala",
+    "Vazhakkala",
+    "Vennala",
+    "Vyttila"
+  ],
+  "nav": [
+    [
+      "Home",
+      "/"
+    ],
+    [
+      "About Us",
+      "/aboutus"
+    ],
+    [
+      "How We Work",
+      "/howwework"
+    ],
+    [
+      "Prices & Services",
+      "/pricesandservices"
+    ],
+    [
+      "Help",
+      "/help"
+    ]
+  ],
+  "reviews": [
+    {
+      "name": "Harshin Harshi",
+      "when": "2 weeks ago",
+      "text": "My shoes have never been so alive. They’ve done a great job and I’m totally satisfied.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/mNDpyFRibXiN9qMx5",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjW-SdTMdKPCr74lN67GunlwAPj0x5yy3jKZBjQ_tLnQ_O0wek9Y=w36-h36-p-rp-mo-br100",
+      "photos": [],
+      "service": "shoecare"
+    },
+    {
+      "name": "Prajitha Mohandas",
+      "when": "7 months ago",
+      "text": "Good customer service and excellent work",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/Xjh5ZhFoS1ja9q7v8",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLsLpUWfRQOstrY4Zko8640h1skd8qGVct1QgkAmplqFx07LA=w36-h36-p-rp-mo-br100",
+      "photos": [
+        {
+          "file": "calidry-prajitha-1.jpg",
+          "alt": "Clean white trousers folded and packed for return",
+          "w": 300,
+          "h": 450
+        },
+        {
+          "file": "calidry-prajitha-2.jpg",
+          "alt": "White trousers with the Calidry laundry bag",
+          "w": 300,
+          "h": 450
+        }
+      ]
+    },
+    {
+      "name": "behanan ben",
+      "when": "7 months ago",
+      "text": "Really impressed with the service. The clothes were cleaned neatly, delivered on time, and handled with care.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/AdEwKPXs296YgUVc8",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjWC0-xgCK6tYLe089kFEEOfAy9FbFogCY9elg2r-YKZLrpYUgJImg=w36-h36-p-rp-mo-br100",
+      "photos": [
+        {
+          "file": "calidry-behanan-1.jpg",
+          "alt": "Folded Kerala fabric with a gold border in its protective wrap",
+          "w": 600,
+          "h": 450
+        }
+      ],
+      "service": "washandfold"
+    },
+    {
+      "name": "Shamna J S",
+      "when": "8 months ago",
+      "text": "Cleanliness, perfection and timing. Customer handling is so good",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/TSrNyMvkbZHLFyW69",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjWxshOZcshST38CAxTtgEsF6NgBcjGZ4CkCO8mIRMTzU-nuZNMD=w36-h36-p-rp-mo-br100",
+      "photos": []
+    },
+    {
+      "name": "Rajesh kumar",
+      "when": "8 months ago",
+      "text": "Their quality of wash and dry cleaning is top-notch, delivering my clothes fresh, perfectly cleaned, and well-packaged.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/SPLN5b7KDnkHX4Dz6",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjX7bCy2uSNbA5d2B-U1lSIlq7dkdeGDLX3xXqfRhRo0DK6VIo-k=w36-h36-p-rp-mo-br100",
+      "photos": [],
+      "service": "drycleaning"
+    },
+    {
+      "name": "Johns Abraham",
+      "when": "8 months ago",
+      "text": "The staff is polite, professional, and always ready to assist.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/hwwPeNekyG62iwKZ7",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocJLlWNxhfWgrziJtQJzvjrg1jLJm3aplw7B9dVpiBHbwgHzFw=w36-h36-p-rp-mo-br100",
+      "photos": []
+    },
+    {
+      "name": "Niju Vijayan",
+      "when": "8 months ago",
+      "text": "Superb experience 🎉🎉",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/Uxq8kaiHQyWaTp3U7",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjUubPReQNm0-pz7wSuzGN5klO317mOv8BvvukrGvoF557C5kTMW=w36-h36-p-rp-mo-ba12-br100",
+      "photos": []
+    },
+    {
+      "name": "Ankit Sharma",
+      "when": "10 months ago",
+      "text": "Good service & pleasant behaviour.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/C4ajniYtYm4RBgXf7",
+      "avatar": "https://lh3.googleusercontent.com/a-/ALV-UjWe7zpAT3sGbxMpARfMcLfbW8oMUbs9pwUUHiC8v8FVgf1YpV2p=w36-h36-p-rp-mo-ba12-br100",
+      "photos": []
+    },
+    {
+      "name": "Unni Neelakandan",
+      "when": "a year ago",
+      "text": "Unbelievably graceful and quick was their response.",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/WWDnm5oFB1sUtT2JA",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocJP6bO4U9-PJpeKQnbQGUGdnTckZWkrD_w4rnKYe-eEHCCDCg=w36-h36-p-rp-mo-ba12-br100",
+      "photos": [],
+      "service": "homecare"
+    },
+    {
+      "name": "Faathimaa Nazeer",
+      "when": "a year ago",
+      "text": "I'm beyond satisfied with the service I received!",
+      "stars": 5,
+      "url": "https://maps.app.goo.gl/36gnv1g37hKVagne6",
+      "avatar": "https://lh3.googleusercontent.com/a/ACg8ocLJP9825UxP8KBxqSEFK581awB03tGmCOlQy7H7DGV9rY_cNw=w36-h36-p-rp-mo-br100",
+      "photos": [],
+      "service": "stainremoval"
+    }
+  ],
+  "services": [
+    {
+      "slug": "washandfold",
+      "name": "Wash & Fold",
+      "short": "A fresh start for your everyday laundry.",
+      "description": "We pick up your everyday laundry, wash it with care and return it neatly folded. Your preferences matter, right down to fabric softener and matching your socks.",
+      "price": "105",
+      "unit": "per kg",
+      "turnaround": "1–2 days",
+      "icon": "layers",
+      "groups": [
+        {
+          "title": "Everyday laundry",
+          "rows": [
+            [
+              "Wash & Fold",
+              "105 / kg"
+            ]
+          ]
+        }
+      ],
+      "note": "Suitable for casual wear, sportswear, towels, socks and home wear. We do not accept undergarments in a regular Wash & Fold load. If urgent, ask before collection: separate washing may be available at an additional ₹30 per piece.",
+      "steps": [
+        "We check pockets and inspect your laundry before washing.",
+        "Lights and darks are separated and washed in cold water to help preserve colour.",
+        "Tell us your detergent and softener preferences when requesting collection.",
+        "Everything is expertly folded and socks are paired, ready for your wardrobe."
+      ]
+    },
+    {
+      "slug": "drycleaning",
+      "name": "Dry Cleaning",
+      "short": "Special care for your favourite pieces.",
+      "description": "From everyday shirts to occasion wear, each garment gets the treatment its fabric needs. We collect, carefully clean, press and return your pieces ready to wear.",
+      "price": "40",
+      "unit": "per item, from",
+      "turnaround": "4–5 days",
+      "icon": "shirt",
+      "groups": [
+        {
+          "title": "Tops",
+          "rows": [
+            [
+              "Shirt",
+              "90"
+            ],
+            [
+              "T-Shirt",
+              "78"
+            ],
+            [
+              "Blouse",
+              "102"
+            ]
+          ]
+        },
+        {
+          "title": "Bottoms",
+          "rows": [
+            [
+              "Shorts",
+              "84"
+            ],
+            [
+              "Pants",
+              "90"
+            ],
+            [
+              "Skirt",
+              "168"
+            ],
+            [
+              "Jeans",
+              "96"
+            ],
+            [
+              "Pyjama Pant",
+              "108"
+            ]
+          ]
+        },
+        {
+          "title": "Outerwear",
+          "rows": [
+            [
+              "Pullover",
+              "216"
+            ],
+            [
+              "Sweater",
+              "200"
+            ],
+            [
+              "Jacket",
+              "300"
+            ],
+            [
+              "Winter Jacket",
+              "450"
+            ],
+            [
+              "Winter Overcoat",
+              "850"
+            ]
+          ]
+        },
+        {
+          "title": "Formals",
+          "rows": [
+            [
+              "Coat",
+              "450"
+            ],
+            [
+              "Overcoat",
+              "850"
+            ],
+            [
+              "Suit · 2 pieces",
+              "450"
+            ],
+            [
+              "Waistcoat",
+              "247"
+            ],
+            [
+              "Tie",
+              "72"
+            ],
+            [
+              "Vest",
+              "40"
+            ]
+          ]
+        },
+        {
+          "title": "Traditional & occasion wear",
+          "rows": [
+            [
+              "Kurta",
+              "114"
+            ],
+            [
+              "Dhoti",
+              "102"
+            ],
+            [
+              "Saree",
+              "330"
+            ],
+            [
+              "Saree Pattu",
+              "396"
+            ],
+            [
+              "Sherwani",
+              "900"
+            ],
+            [
+              "Loha",
+              "250"
+            ],
+            [
+              "Gown",
+              "900"
+            ],
+            [
+              "Lehenga",
+              "1020"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "We inspect each garment and identify marks and stains.",
+        "Our stain specialists choose a treatment suited to the fabric and its care label.",
+        "Each piece is carefully pressed, folded or hung and packed in protective garment bags."
+      ]
+    },
+    {
+      "slug": "steampress",
+      "name": "Steam Press",
+      "short": "The finishing touch, beautifully done.",
+      "description": "Already clean? Let us take care of the creases. We use 100% steam rather than hot plates, giving your garments a crisp finish with care for their colour and texture.",
+      "price": "22",
+      "unit": "per item, from",
+      "turnaround": "48 hours",
+      "icon": "wind",
+      "groups": [
+        {
+          "title": "Tops",
+          "rows": [
+            [
+              "Shirt",
+              "28"
+            ],
+            [
+              "T-Shirt",
+              "24"
+            ],
+            [
+              "Top",
+              "28"
+            ],
+            [
+              "Blouse",
+              "22"
+            ]
+          ]
+        },
+        {
+          "title": "Bottoms",
+          "rows": [
+            [
+              "Pants",
+              "26"
+            ],
+            [
+              "Dhotis",
+              "36"
+            ],
+            [
+              "Bottoms",
+              "24"
+            ],
+            [
+              "Shorts",
+              "22"
+            ]
+          ]
+        },
+        {
+          "title": "Traditional & occasion wear",
+          "rows": [
+            [
+              "Shawl",
+              "24"
+            ],
+            [
+              "Saree",
+              "108"
+            ],
+            [
+              "Blazer",
+              "155"
+            ],
+            [
+              "Sherwani",
+              "300"
+            ],
+            [
+              "Lehenga",
+              "280"
+            ],
+            [
+              "Gown",
+              "380"
+            ]
+          ]
+        },
+        {
+          "title": "Rolling",
+          "rows": [
+            [
+              "Saree · Roll Press",
+              "350"
+            ],
+            [
+              "Saree · Polish & Roll Press",
+              "480"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "Send your already-clean garments.",
+        "We give each item a careful steam finish.",
+        "Your pieces are neatly packed and returned to your door."
+      ]
+    },
+    {
+      "slug": "shoecare",
+      "name": "Shoe Laundry",
+      "short": "Good shoes deserve another outing.",
+      "description": "A careful hand clean, matched to your shoes. From canvas sneakers to leather favourites, we look after the material, structure and finish so your next step feels fresher.",
+      "price": "350",
+      "unit": "per pair, from",
+      "turnaround": "4–5 days",
+      "icon": "shoe",
+      "groups": [
+        {
+          "title": "Footwear",
+          "rows": [
+            [
+              "High Boots",
+              "880"
+            ],
+            [
+              "Formal Shoes",
+              "580"
+            ],
+            [
+              "Sneakers",
+              "480"
+            ],
+            [
+              "Sandals",
+              "350"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "We inspect the shoes and identify leather, suede, canvas, mesh or synthetic material.",
+        "Sneakers are hand-cleaned with treatments matched to their material.",
+        "Leather receives gentle specialist care using a cleaning solution imported from Germany.",
+        "Shoes are air-dried in shade and packed for delivery."
+      ]
+    },
+    {
+      "slug": "washandpress",
+      "name": "Wash & Press",
+      "short": "Clean, crisp and ready for the day.",
+      "description": "Everyday laundry with a polished finish. We wash according to the fabric, then use steam pressing to care for its colour and texture. Your clothes arrive folded or on hangers.",
+      "price": "48",
+      "unit": "per item, from",
+      "turnaround": "2–3 days",
+      "icon": "wash",
+      "groups": [
+        {
+          "title": "Tops",
+          "rows": [
+            [
+              "Shirt",
+              "60"
+            ],
+            [
+              "T-Shirt",
+              "54"
+            ],
+            [
+              "Top",
+              "78"
+            ],
+            [
+              "Blouse",
+              "54"
+            ],
+            [
+              "Pullover",
+              "108"
+            ]
+          ]
+        },
+        {
+          "title": "Bottoms",
+          "rows": [
+            [
+              "Shorts",
+              "48"
+            ],
+            [
+              "Pants",
+              "60"
+            ],
+            [
+              "Jeans",
+              "66"
+            ],
+            [
+              "Dhoti",
+              "78"
+            ],
+            [
+              "Kurta",
+              "78"
+            ],
+            [
+              "Bottom",
+              "66"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "A careful garment and pocket check comes first.",
+        "We separate lights and darks, then wash in cold water with your preferences in mind.",
+        "Steam pressing, folding or hanging gives every item its final finish."
+      ]
+    },
+    {
+      "slug": "homecare",
+      "name": "Home Care",
+      "short": "Fresh comfort, in every corner.",
+      "description": "Bring a little freshness home. We care for curtains, blankets, cushions, duvets, towels, bathrobes, tablecloths and floor mats, with cleaning suited to each piece.",
+      "price": "35",
+      "unit": "per item, from",
+      "turnaround": "2–3 days",
+      "icon": "bed",
+      "groups": [
+        {
+          "title": "Dry cleaning",
+          "rows": [
+            [
+              "Bed Sheet · Double",
+              "114"
+            ],
+            [
+              "Pillow Cover",
+              "55"
+            ],
+            [
+              "Towel",
+              "72"
+            ],
+            [
+              "Duvet",
+              "195 / kg"
+            ],
+            [
+              "Blanket",
+              "195 / kg"
+            ],
+            [
+              "Table Cloth",
+              "102"
+            ],
+            [
+              "Stuffed Toy",
+              "180 / kg"
+            ],
+            [
+              "Curtain",
+              "5 / sq ft"
+            ]
+          ]
+        },
+        {
+          "title": "Wash & Press",
+          "rows": [
+            [
+              "Bed Sheet · Double",
+              "78"
+            ],
+            [
+              "Pillow Cover",
+              "35"
+            ],
+            [
+              "Towel",
+              "48"
+            ],
+            [
+              "Table Cloth",
+              "60"
+            ],
+            [
+              "Curtain",
+              "4 / sq ft"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "Tell us which home textiles need a refresh.",
+        "We assess the material and choose the appropriate cleaning method.",
+        "Your items return clean, refreshed and ready for home."
+      ]
+    },
+    {
+      "slug": "stainremoval",
+      "name": "Stain Removal",
+      "short": "A little expert attention goes a long way.",
+      "description": "Different stains call for different treatments. Our team assesses the stain and fabric, then selects a specialist method to give your garment the best chance of recovery.",
+      "price": "Quote",
+      "unit": "after assessment",
+      "turnaround": "5–7 days, depending on the stain",
+      "icon": "sparkles",
+      "groups": [],
+      "note": "Complete stain removal cannot be guaranteed. Up to 90% may be removed depending on the fabric and stain. Treatment is undertaken at the customer’s risk and is chargeable regardless of the outcome.",
+      "steps": [
+        "Show us the stain and tell us what caused it, if you know.",
+        "We assess the fabric and treatment required, then provide a quote.",
+        "Specialist treatment is chosen for the individual stain."
+      ]
+    },
+    {
+      "slug": "bagcare",
+      "name": "Bag Care",
+      "short": "Keep your everyday companions looking good.",
+      "description": "From handbags to suitcases, we clean with care for the material, shape and finish. Leather pieces receive specialist, gentle waterless care using a cleaning solution imported from Germany.",
+      "price": "350",
+      "unit": "per item, from",
+      "turnaround": "4–5 days",
+      "icon": "bag",
+      "groups": [
+        {
+          "title": "Bags",
+          "columns": [
+            "Small",
+            "Medium",
+            "Large"
+          ],
+          "rows": [
+            [
+              "Bag",
+              "350",
+              "450",
+              "650"
+            ],
+            [
+              "Trolley",
+              "500",
+              "650",
+              "850"
+            ],
+            [
+              "Leather Bag",
+              "500",
+              "800",
+              "1020"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "We identify the material and assess the condition of your bag.",
+        "Fabric, canvas, nylon and synthetic pieces receive a thorough, gentle clean.",
+        "Leather bags are treated with specialist Seitz leather-cleaning solution to refresh their finish."
+      ]
+    },
+    {
+      "slug": "darning",
+      "name": "Darning",
+      "short": "A thoughtful repair. A longer story.",
+      "description": "Small holes, tears and frayed areas do not always mean goodbye. Our darning service repairs fabric with careful craftsmanship, helping you keep the clothes you love.",
+      "price": "Quote",
+      "unit": "after assessment",
+      "turnaround": "7–8 days",
+      "icon": "scissors",
+      "groups": [],
+      "note": "Each repair is assessed individually. Pricing depends on the size and extent of the tear. Repairs may not be completely invisible.",
+      "steps": [
+        "Show us the hole, tear or frayed fabric.",
+        "We assess the repair and provide a tailored quote.",
+        "Your garment is repaired with care and returned to you."
+      ]
+    }
+  ],
+  "undergarmentPolicy": "Undergarments are excluded from our regular services, including dry cleaning. For an urgent request, separate washing under Wash & Fold may be available at an additional ₹30 per piece. Contact our team before collection to confirm.",
+  "googleSnapshot": {
+    "date": "2026-12-20",
+    "label": "20 December 2026",
+    "rating": "4.5",
+    "count": 211
+  },
+  "storefront": {
+    "url": "https://maps.app.goo.gl/KPFXjzZxx8mPXVFe7",
+    "credit": "thomas thumpassery",
+    "file": "calidry-padivattom-storefront.jpg"
+  }
+}

@@ -1,18 +1,18 @@
-import AdmZip from 'adm-zip';
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
-import { resolve, sep } from 'node:path';
-
-const archive=resolve('calidry-static-site.zip');
-const output=resolve('dist');
-if(!existsSync(archive))throw new Error('calidry-static-site.zip is missing. Keep the inner ZIP compressed.');
-const zip=new AdmZip(archive);
-for(const entry of zip.getEntries()){
-  const destination=resolve(output,entry.entryName);
-  if(entry.entryName.includes('\\')||entry.entryName.startsWith('/')||!destination.startsWith(output+sep))throw new Error('Unsafe archive path: '+entry.entryName);
+import fs from 'node:fs';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+if (!fs.existsSync('src/journal.json')||!fs.existsSync('static/media/truffle-wide.mp4'))throw Error('Incomplete Calidry upload');
+if(fs.existsSync('dist')) {
+ if(!fs.existsSync('dist/catalog.js'))throw Error('Build in a clean copy of the project');
+ fs.rmSync('dist',{recursive:true,force:true});
 }
-if(!zip.getEntry('index.html')||!zip.getEntry('404.html')||!zip.getEntry('sitemap.xml'))throw new Error('Incomplete static-site archive.');
-// Only this project's generated dist folder is replaced; no source files are removed.
-rmSync(output,{recursive:true,force:true});
-mkdirSync(output,{recursive:true});
-zip.extractAllTo(output,true);
-console.log('Calidry website extracted and ready in dist/.');
+fs.cpSync('static','dist',{recursive:true});
+// Local builds produce a deployable export. Keep hosted previews out of Search.
+if (process.env.VERCEL_ENV) {
+ process.env.CALIDRY_PRODUCTION=process.env.VERCEL_ENV==='production'?'1':'0';
+} else {
+ process.env.CALIDRY_PRODUCTION ??= process.env.VERCEL?'0':'1';
+}
+require('../src/build.cjs');
+require('../src/check.cjs');
+require('../src/check-seo.cjs');

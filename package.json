@@ -1,11 +1,8 @@
 {
   "name": "calidry-vercel-compact",
+  "version": "3.1.0",
   "private": true,
-  "version": "1.0.0",
   "scripts": {
     "build": "node scripts/unpack.mjs"
-  },
-  "dependencies": {
-    "adm-zip": "0.6.1"
   }
 }

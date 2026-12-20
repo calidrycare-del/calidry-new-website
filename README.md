@@ -1,50 +1,42 @@
-# Calidry website update — 3 October 2026
+# Calidry · Kochi
 
-This is the updated upload package, not confirmation that the live website has changed.
+The static website contains 51 pages, including the care journal, pickup directory, service descriptions, shoe laundry guide and pricing estimator. The production domain is https://www.calidry.care. See KOCHI-SEO.md for the search and local business plan.
 
-## Upload only 8 files
+## Home and booking
 
-1. Keep a backup of the current GitHub repository before replacing files.
-2. Extract the OUTER `Calidry-Vercel-Upload-Under-100-Files.zip` once.
-3. Upload its contents to the root of `calidrycare-del/calidry-new-website`, retaining the `scripts` folder. Replace same-named files; do not delete unrelated repository files.
-4. **Do not extract `calidry-static-site.zip` or `calidry-source.zip` for upload.** Keeping these inner archives compressed is how this stays below 100 uploaded files.
-5. Use Vercel Framework Preset **Other**, Build Command `npm run build`, Output Directory `dist`, and the repository root as Root Directory. Leave the existing domain connection in place. If dashboard overrides disagree, correct those overrides before deploying.
-6. Commit the uploaded changes to trigger the existing Vercel integration, or redeploy that commit in the existing project. Check for **Ready** before testing.
+The first visit shows a warm white shirt on burgundy. Subsequent visits cycle through the rain, the olive linen scene and Sunday Breeze. Reloads and internal links keep the current scene within a 30-minute session. The direct link /?welcome=sunday-breeze opens the folded shirts. If browser storage is unavailable, the standard entrance uses burgundy.
 
-The website's individual pages, JavaScript, styles, fonts and pictures are all inside the static-site archive. Vercel expands them at build time. `calidry-source.zip` contains the editable project for future changes; it is not extracted into the public website.
+Only the selected portrait or landscape artwork loads. The silent eight-second film stops off screen. Visitors who prefer reduced motion, use a supported data-saver setting or have autoplay blocked can use the page with a still image. The original Calidry logo accompanies Kochi Round, adapted from DM Sans to approximate the lettering on the printed card. Font credits and licence are in static/media.
 
-## What changed
+The price calculator estimates standard charges. Book carries the chosen services into a request. The form asks for service, locality and pickup date. The minimum date is today in Kochi. A service selected on another page or a group of services from the price estimator can fill the first field. Customers tap Continue to WhatsApp, review their message and tap Send. The team arranges the exact time and address in the chat. The team confirms pickup and the final price. There is no checkout, payment processing, automatic sending or separate order database.
 
-- `contact@calidry.care` and +91 73018 18183 retained; standard service prices retained.
-- Wash & Fold express: **24 hours only, 50% extra**, now ₹157.50/kg from the unchanged ₹105/kg standard rate. Phone confirmation is required. Standard delivery remains 1–2 days. Other services retain their existing express surcharges.
-- Richer professional design across the homepage and inner pages: mint, lavender, warm amber and peach panels; layered service cards; a clear express price feature; improved keyboard focus contrast.
-- The source archive includes desktop and mobile design previews in `design-previews/`.
-- Pricing tabs now show only the selected service's express options. Darning has no express option.
-- WhatsApp review step accurately explains opening a draft and pressing Send in WhatsApp; improved phone validation and accessible field errors.
-- Policies no longer require a website account. Original substantive terms retained; browser session-storage description corrected. This is not a legal compliance certification.
-- Public-domain sharing images and structured-data images; all 19 existing sitemap routes retained.
-- Improved laundry, dry-cleaning and shoe-care pages for Kochi/Ernakulam with useful questions, prices, pickup coverage and related links, without fabricated locations or reviews.
-- Shoe-care article revised to remove unsupported guarantees and add manufacturer guidance.
-- Higher-contrast form text and placeholders; visible Pause/Play motion controls; existing mobile-safe input sizes retained.
-- Compatible Next.js build update; clean URLs retained, legacy `/faq` redirects to `/help`.
+## Build and test
 
-## Verification and limits
+Use Node 22 or 24 at the extracted project root. There are no external dependencies. The build recreates dist from static and src. Keep manual changes in the source files.
 
-All 19 old exported pages matched the live site before changes. The updated source passed the Next.js webpack production build, TypeScript, lint and regression checks for metadata, one H1 per page, crawl files, internal assets/links, structured-data syntax, express eligibility, FAQ search, form validation and WhatsApp message encoding. Production dependency audit reported no known vulnerabilities at the check time.
+- Run `CALIDRY_PRODUCTION=0 npm run build` for a private test version.
+- Run `CALIDRY_PRODUCTION=1 npm run build` for an indexable export. Outside Vercel a plain build defaults to production.
+- On Vercel, set the framework to Other. The build command is `npm run build` and the output directory is `dist`. Keep Vercel system environment variables available. Only VERCEL_ENV=production creates an indexable Vercel build.
+- Serve dist from the web root. Opening a file directly will break absolute asset paths. Use HTTPS for the deployed website.
+- The build tests site links, prices, request text, the visit sequence, structured data, canonical URLs and redirects. Only canonical pages appear in the sitemap. Vercel handles permanent redirects and static fallback pages cover the same eight paths on other hosts.
 
-The updated static site passed 31 local Chromium layout checks: all 19 sitemap pages at 390px, plus Home, Prices, Pickup and Help at 320px, 768px and 1440px. No document overflow, clipped main-content elements, missing loaded images or browser errors were reported. Desktop and mobile screenshots were reviewed. The live booking selector was checked locally: Wash & Fold shows only 24 hours with +50%. **Actual iPhone Safari/Android device behaviour and the production deployment still need a final check after upload.** No real WhatsApp request was sent; no booking consent was accepted. Live DNS, mailbox delivery, Google Business Profile and Search Console were not modified.
+## Release
 
-## After deployment
+1. Check the production branch for independent edits, verification files and existing tracking tags. Keep a previous deployment available for rollback.
+2. Inspect a Vercel preview on a real iPhone and Android device. Check video playback, screen rotation, the onscreen keyboard and the destination of a draft request. Confirm the WhatsApp number, service prices, review excerpts and collection terms with the shop.
+3. On the public domain, verify the pricing and shoe care redirects, robots.txt and sitemap.xml. Submit https://www.calidry.care/sitemap.xml in Search Console after launch. Do not submit a private preview.
+4. The site exposes pickup_started, whatsapp_pickup_draft_opened, whatsapp_enquiry, call_clicked and estimate_item_added in the data layer. No new tracking tags have been installed. Measure confirmed pickups separately from draft openings.
 
-- Open Home, Prices, Wash & Fold, Dry Cleaning, Shoe Care, Help and Pickup on desktop and phone.
-- Check menu, price tabs, gallery controls, FAQ search (`payment`), page refresh and no horizontal scrolling.
-- In Prices, Wash & Fold must show **24-hour express only, +50% (₹157.50/kg)**; Darning must show no express option.
-- Check the pickup form with your own details. Review the WhatsApp draft before sending any real request; make sure the phone destination is +91 73018 18183.
-- Check `/aboutus`, `/washandfold`, `/drycleaning`, `/shoecare`, `/sitemap.xml` and `/robots.txt`; an unknown page must show the genuine 404, not the homepage.
-- Inspect the three service URLs in Search Console and submit the sitemap after deployment. Ranking changes are not guaranteed or immediate.
+## Google Maps photographs and reviews
 
-## Details still needed from the owner
+The homepage, About and Reviews pages use selected excerpts from the ten most recent five-star written reviews found on Google Maps on 20 December 2026. Each name and excerpt links to the original review. Google showed 4.5 stars and 211 reviews across all ratings when checked. The rating and review ages are dated snapshots. Refresh them in src/data.json when new reviews arrive. The site does not request API credentials or run background synchronisation.
 
-Opening/holiday hours; express collection cutoff and when the 24-hour clock starts; any minimum order/weight and tax treatment; actual mailbox provider. Do not guess these or reset DNS. Missing MX from the prior audit remains a separate delivery concern even though the written email address is correct.
+Public author icons load from Google, falling back to initials if an image is unavailable. The original shop photograph by thomas thumpassery is linked at https://maps.app.goo.gl/KPFXjzZxx8mPXVFe7. The three garment photos are credited to Prajitha Mohandas and behanan ben through their linked reviews. Before public promotion, confirm reuse permissions for third-party content and retain the attributions.
 
-See `SEO-NEXT-STEPS.md` for the local growth plan.
+## Content updates
+
+Edit src/data.json for prices and services, src/journal.json for articles, src/decisions.json for care guides and src/places.json for pickup notes. Adjust any worked examples and specialist tables when prices change. Run the build again after each change.
+
+## Pickup localities
+
+The single list in `src/data.json` drives the booking dropdown, searchable pickup areas and home picker. The pickup area selection lasts for the current tab session. Links such as `/scheduleourservices?area=Marine%20Drive&service=shoecare` preselect a listed locality and service. Unlisted locations can be checked on WhatsApp. Notes in `src/places.json` provide directions only and never add a new area to the service list. Free collection and delivery still depend on the exact address being within 10 km of Padivattom.

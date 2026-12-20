@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Padivattom",
+    "tip": "Our shop is on Civil Line Road. If you would like collection at home, send your own gate pin so we can tell it apart from the shop location.",
+    "example": "Hi Calidry, can you collect five clean shirts for steam pressing from [house name, lane and pin], Padivattom? I’m home [preferred time]. Please confirm the pickup and return time.",
+    "source": "https://www.calidry.care/"
+  },
+  {
+    "name": "Edappally",
+    "tip": "If you usually give directions from LuLu Mall, add the name of your apartment tower and the entrance visitors should use. A pin at your gate helps us check coverage.",
+    "example": "Hi, I have about 4 kg for Wash & Fold in Edappally. Can you confirm free pickup at [building, tower, flat and gate pin]? Please call on arrival so I can meet you downstairs.",
+    "source": "https://kochi.lulumall.in/our-contacts/"
+  },
+  {
+    "name": "Vennala",
+    "tip": "For homes near Vennala Government Higher Secondary School, add the lane and house name to your directions. Mention any separate side entrance.",
+    "example": "Could you collect two pairs of muddy sneakers from [house name, lane and pin], Vennala? The entrance is [gate detail]. I can send photos of both pairs for a quote.",
+    "source": "https://sametham.kite.kerala.gov.in/publicView/schools/26066"
+  },
+  {
+    "name": "Kaloor",
+    "tip": "Near Jawaharlal Nehru Stadium, share the street where your building opens. If access changes on an event day, suggest another time you’ll be home.",
+    "example": "Hi, I need a two-piece suit dry cleaned by [date]. Can you collect from [building, street and pin], Kaloor? If access is restricted, I’m also available [alternative time].",
+    "source": "https://gcda.kerala.gov.in/adminpanel/upload/tenders/NOTICE_INVITING_EOI_REVISED1.pdf#page=5"
+  },
+  {
+    "name": "Palarivattom",
+    "tip": "For an office along Palarivattom–Edappally Road, include the building name and floor. Check whether reception can accept the return before requesting that arrangement.",
+    "example": "Hi, can you pick up three shirts and two trousers for Wash & Press at [office, floor and pin], Palarivattom? I’ll meet you in the lobby. Could you confirm a return time while I’m at work?",
+    "source": "https://www.keralatourism.org/hotels/the-renai-cochin/2161"
+  },
+  {
+    "name": "Kakkanad",
+    "tip": "If Civil Station is your nearest landmark, add your residential building and block. For a gated complex, tell us how to request entry once the pickup is confirmed.",
+    "example": "Hi Calidry, I have a pattu saree and blouse for dry cleaning at [flat, block, building and gate pin], Kakkanad. Can you check coverage and let me know when to arrange visitor entry?",
+    "source": "https://ernakulam.nic.in/en/divisions/collectorate/"
+  },
+  {
+    "name": "Infopark",
+    "tip": "Infopark has two phases. Share the exact address of your nearby home or accessible office so we can check distance and access before agreeing to a collection.",
+    "example": "I work near Infopark Phase [1 or 2] and would like Wash & Fold pickup at my home at [full address and pin]. Is it within 10 km of your store? I’m available around my shift on [day and time].",
+    "source": "https://infopark.in/download_files/documents/Citizen%27s%20Charter_3725.pdf#page=3"
+  },
+  {
+    "name": "Kadavanthra",
+    "tip": "Even if your home is close to the GCDA office, we need your building pin to confirm the 10 km limit. For bulky items, mention how many pieces you plan to send.",
+    "example": "Can you check whether [building, street and pin], Kadavanthra, qualifies for free pickup? I have [number] curtains measuring [size]. Please confirm how to prepare them and the estimated cost.",
+    "source": "https://gcda.kerala.gov.in/adminpanel/upload/tenders/NOTICE_INVITING_EOI_REVISED1.pdf#page=20"
+  },
+  {
+    "name": "Vyttila",
+    "tip": "If you’re travelling via Vyttila Mobility Hub, give us your home address and the day you leave. Allow time to receive your clothes at home before your trip.",
+    "example": "I’m leaving Kochi on [date] and need my clothes back by [date and time]. Can you collect [items] from [home address and pin], Vyttila, and confirm whether standard timing will work?",
+    "source": "https://www.vyttilamobilityhub.com/uploads/docs/15607338560814.PDF#page=1"
+  },
+  {
+    "name": "Thrikkakara",
+    "tip": "For a shared flat or PG near CUSAT’s Thrikkakara campus, include your accommodation name and approved visitor entrance. Keep each resident’s bag clearly identified.",
+    "example": "Hi, I’m staying at [PG name, street and pin], Thrikkakara. Can you check pickup at our visitor entrance? Two of us have separate laundry bags. Should we book individual orders?",
+    "source": "https://cusat.ac.in/main-campus.php"
+  }
+]
