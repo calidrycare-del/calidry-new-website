@@ -3,6 +3,8 @@
   "version": "3.1.0",
   "private": true,
   "scripts": {
-    "build": "node scripts/unpack.mjs"
+    "build": "node scripts/unpack.mjs",
+    "vercel-build": "npm run build",
+    "test:publication": "node scripts/test-publication.cjs"
   }
 }

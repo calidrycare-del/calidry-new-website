@@ -1,6 +1,16 @@
 # Calidry · Kochi
 
-The static website contains 64 pages, including the 34-article blog, pickup directory, service descriptions, shoe laundry guide and pricing estimator. The production domain is https://www.calidry.care. See KOCHI-SEO.md for the search and local business plan.
+The full website contains 64 pages, including 34 blog articles, a pickup directory, service descriptions, a shoe laundry guide and a pricing estimator. The production domain is [www.calidry.care](https://www.calidry.care). See [KOCHI-SEO.md](KOCHI-SEO.md) for the search and local business plan.
+
+## Compact upload
+
+Upload the extracted project with the media-packs folder intact. The existing npm run build command restores the original images and videos in dist/media. To replace a photo, add its file under static/media at the same relative path.
+
+## This edition
+
+This is the full Vercel source package. It preserves the 34 original article addresses and includes 136 distinct, credited photographs. The site has not been deployed by preparing this ZIP. In the full preview, all 34 articles are available. On Vercel production, the 24 existing articles remain visible without invented dates. The next ten open at 8 am IST every three days, beginning 22 December 2026 or the next available 8 am slot for a later first build. See [the calendar](PUBLICATION.md) before redeploying. Uploading only a local static export would display every article together.
+
+The layout checks covered phone, tablet and desktop sizes. Search, article checklists, interactive guides and calculators were exercised in preview. A second full browser sweep after fixing the navigation margin and reserving space for images was blocked by the browser's frame restrictions. The revised Fort Kochi article was checked directly. The build tests validate the photo files and their dimensions on all articles. The publication schedule was tested locally. Live hosting and Google indexing have not been verified for this package.
 
 ## Home and booking
 
@@ -12,13 +22,19 @@ The price calculator estimates standard charges. Booking carries the selected it
 
 ## Build and test
 
-Use Node 22 or 24 at the extracted project root. There are no external dependencies. The build recreates dist from static and src. Keep manual changes in the source files.
+Use Node 22 or 24 from the extracted project root. No external dependencies are required. The build recreates `dist`, so edit the source files.
 
-- Run `CALIDRY_PRODUCTION=0 npm run build` for a private test version.
-- Run `CALIDRY_PRODUCTION=1 npm run build` for an indexable export. Outside Vercel a plain build defaults to production.
-- On Vercel, set the framework to Other. The build command is `npm run build` and the output directory is `dist`. Keep Vercel system environment variables available. Only VERCEL_ENV=production creates an indexable Vercel build.
-- Serve dist from the web root. Opening a file directly will break absolute asset paths. Use HTTPS for the deployed website.
-- The build tests site links, prices, request text, the visit sequence, structured data, canonical URLs and redirects. Only canonical pages appear in the sitemap. Vercel handles permanent redirects and static fallback pages cover the same ten paths on other hosts.
+- For local review, run `CALIDRY_PRODUCTION=0 npm run build` and then `npm run test:publication`. The first command builds all 34 articles with indexing disabled. The second checks the release schedule. Serve `dist` from the web root so absolute asset paths resolve.
+- A plain local `npm run build` creates an indexable static export. Uploading just `dist` makes all 34 articles public immediately and omits the server functions.
+- For scheduled publishing on Vercel, deploy the **full project** with the Other preset, build command `npm run build`, output directory `dist` and Vercel system environment variables enabled. Keep preview links private. Previews show all articles with indexing disabled.
+
+The build checks links, prices, booking drafts, visit sequence, structured data, canonical URLs and redirects. Vercel handles ten permanent redirects. Other hosts have static fallback pages for the same paths.
+
+## Publication dates
+
+Vercel production keeps all 24 existing articles available. Their original publication dates were unverified, so the site leaves those dates blank. The ten new articles appear one at a time at 8 am IST every three days, starting 22 December 2026 or the next available morning for a later first build. The Blog, related links and sitemap update automatically.
+
+**Before another deployment**, save the first release date from the initial production build log as `CALIDRY_FIRST_PUBLISH` in Vercel’s production environment. Keep that YYYY-MM-DD value unchanged so published articles stay available. See [PUBLICATION.md](PUBLICATION.md) for the calendar and checks.
 
 ## Release
 
@@ -31,20 +47,22 @@ Use Node 22 or 24 at the extracted project root. There are no external dependenc
 
 The homepage, About and Reviews pages use selected excerpts from the ten most recent five-star written reviews found on Google Maps on 20 December 2026. Each name and excerpt links to the original review. Google showed 4.5 stars and 211 reviews across all ratings when checked. The rating and review ages are dated snapshots. Refresh them in src/data.json when new reviews arrive. The site does not request API credentials or run background synchronisation.
 
-Public author icons load from Google, falling back to initials if an image is unavailable. The original shop photograph by thomas thumpassery is linked at https://maps.app.goo.gl/KPFXjzZxx8mPXVFe7. The three garment photos are credited to Prajitha Mohandas and behanan ben through their linked reviews. Before public promotion, confirm reuse permissions for third-party content and retain the attributions.
+Public author icons load from Google, falling back to initials if an image is unavailable. The site uses a retouched version of [thomas thumpassery’s original Padivattom shop photograph](https://maps.app.goo.gl/KPFXjzZxx8mPXVFe7). The three garment photos are credited to Prajitha Mohandas and behanan ben through their linked reviews. Before public promotion, confirm reuse permissions for third-party content and retain the attributions.
 
 ## Content updates
 
-Edit src/data.json for prices and services, src/journal.json for articles, src/decisions.json for care guides and src/places.json for pickup notes. Adjust any worked examples and specialist tables when prices change. Run the build again after each change.
+Edit `src/data.json` for prices and services, `src/journal.json` for the 34 articles and their research links, `src/decisions.json` for care guides and `src/places.json` for pickup notes. Adjust any worked examples and specialist tables when prices change. Run the build again after each change.
 
 ## Pickup localities
 
 The single list in `src/data.json` drives the booking dropdown, searchable pickup areas and home picker. The pickup area selection lasts for the current tab session. Links such as `/scheduleourservices?area=Marine%20Drive&service=shoecare` preselect a listed locality and service. Unlisted locations can be checked on WhatsApp. Notes in `src/places.json` provide directions only and never add a new area to the service list. Free collection and delivery still depend on the exact address being within 10 km of Padivattom.
 
-## Blog and icon
+## Blog photography, tools and icon
 
-The original article stays at its /post URL. Its text comes from src/content.json. src/journal.json supplies the first twenty guides, src/extras.cjs contains three further articles, and src/reader.cjs supplies those 24 articles’ picture choices, questions and checklist. The ordering in those files controls article associations in src/care.cjs. Keep the legacy post at index 20. src/brand.svg frames the original mark with a white outline. Its PNG and ICO exports are included in static.
+Each article has its own cover photograph and three photographs in the body. All 136 photographs are bundled locally. [PHOTOGRAPHS.md](PHOTOGRAPHS.md) and `src/photography.json` list the credits and sources. When replacing an image, update its alternative text, source and licence together. Keep the visible attribution links.
 
-The Latest 10 filter uses the records in src/collection.cjs. These connect the new article texts, search terms, service links and reading suggestions. Four estimators in src/features.cjs read rates from src/data.json at build time. Six other articles use expandable guides. Edit the prose examples separately if rates change. The monthly quote is a user-editable comparison example. Calidry does not advertise that subscription on these pages.
+Preserve the article order and existing slugs, including the original shoe guide at its `/post/` address. The article order controls related links. The release calendar in `src/publication.json` uses slugs.
 
-Each of the new posts contains a cover and two inline visuals. Four cover photos from Wikimedia Commons are bundled as downloaded JPEGs in static/media, with credits and licensing in src/photography.json. Keep the licence and attribution links on the Blog and the articles. The Fort Kochi piece draws from published reporting and links to the original photo essay. The two contemporary images in the body are marked as illustrations.
+The ten new articles include four estimators and six expandable guides. The estimators in `src/features.cjs` use the service catalogue at build time. The monthly quote is an editable comparison example. Calidry does not advertise a subscription on these pages.
+
+The original brand mark has a white outline in `src/brand.svg`. Its PNG and ICO exports are included in `static`.

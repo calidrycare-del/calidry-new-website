@@ -102,7 +102,7 @@ function page(slug,title,description,html,art='calidry-brand-sign'){
 <link rel="icon" href="/media/favicon.png" sizes="512x512"><link rel="icon" href="/media/icon-48.png" sizes="48x48"><link rel="apple-touch-icon" href="/media/apple-touch-icon.png"><link rel="preload" as="font" href="/media/round4.woff" type="font/woff" crossorigin><link rel="preload" as="font" href="/media/round7.woff" type="font/woff" crossorigin>
 ${slug?'':'<link rel="preload" as="font" href="/media/round6.woff" type="font/woff" crossorigin><script src="/visits.js"></script>'}<link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/request.css">${slug?'':'<link rel="stylesheet" href="/opening.css">'}
 <script type="application/ld+json">${JSON.stringify(structured)}</script>
-<script src="/catalog.js" defer></script><script src="/refs.js" defer></script><script src="/app.js" defer></script></head>
+<script src="/catalog.js" defer></script><script src="/refs.js" defer></script><script src="/app.js" defer></script><script src="/washer.js" defer></script></head>
 <body data-page="${slug||'home'}" data-tab="${tab}" class="${slug?'inner':'front'}"><a class="skip" href="#main">Skip to content</a>${icons}${service?bar.replace('data-book=""','data-book="'+slug+'"'):bar}
 <main id="main">${html}</main>${footer}${service?dock.replace('data-book>','data-book="'+slug+'">'):dock}${menu}
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="sheet-head"><h2 id="sheetTitle"></h2><button data-close aria-label="Close">${icon('cross')}</button></div><div id="sheetBody"></div></dialog>
@@ -251,7 +251,7 @@ page('contact','Contact Calidry | Padivattom, Kochi','Call, visit or message Cal
 page('scheduleourservices','Request a laundry pickup in Kochi | Calidry','Request a pickup on WhatsApp with your service, locality and date. No upfront payment.',
  `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose your service, locality and date. We’ll confirm the pickup time on WhatsApp.')}${img('process-collect','Laundry ready for pickup','feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><a class="btn gold" target="_blank" rel="noopener" href="${C.pickupWhatsapp}">Request a pickup on WhatsApp</a></div></section>`);
 for(const [slug,title,key] of [['termsandconditions','Terms & Conditions','terms'],['privacypolicy','Privacy Policy','privacy']]){
- page(slug,title+' | Calidry',key==='blog'?'A Kerala monsoon guide to drying and storing shoes, checking damp soles and deciding when to use a shoe laundry in Kochi.':title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro(key==='blog'?'<a href="/blog/">Blog</a> / Shoe care':'Calidry',title)}${key==='blog'?img('blog-shoe-story','A sneaker and a leather shoe on a bench beside a window','feature',true):''}${content[key]}${key==='blog'?`<div class="actions">${book('shoecare')}<a href="/shoecare/">Shoe laundry prices</a></div>`:''}</article>`);
+ page(slug,title+' | Calidry',title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro('Calidry',title)}${content[key]}</article>`);
 }
 // Mirror Vercel's permanent redirects on hosts that only serve static files.
 for(const {source,destination} of require('../vercel.json').redirects){

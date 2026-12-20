@@ -49,7 +49,7 @@ for(const u of posts){
  const path=new URL(u).pathname;
  assert(index.includes('href="'+path+'"'));
  const post=read(path.slice(1)+'/index.html');
- assert.equal(post.match(/class="storyPic"/g).length,2);
+ assert.equal(post.match(/class="storyPic"/g).length,3);
  assert(post.includes('class="jump"')&&post.includes('class="askStory"')&&post.includes('class="storySteps"'));
 }
 const directory=read('blog/kochi-laundry-pickup-areas/index.html');
@@ -85,7 +85,42 @@ assert.equal(calculators,4);
 console.log('Verified the latest ten entries, four calculators, six guides and linked references.');
 
 
-for(const f of Object.values(require('./photography.json'))){
- assert(index.includes('/media/'+f.file)&&index.includes(f.terms)&&index.includes(f.source));
- assert(fs.statSync('dist/media/'+f.file).size>0);
+const pictures=require('./photography.json');
+const originalImages=new Set();
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;');
+for(const [i,a] of require('./journal.json').entries()){
+ const path=(i===20?'post/':'blog/')+a.slug;
+ const html=read(path+'/index.html');
+ assert.equal(new Set(a.gallery).size,4);
+ assert(html.includes('<title>'+a.seoTitle+'</title>'));
+ assert.equal((html.match(/<h1[ >]/g)||[]).length,1);
+ assert.equal((html.match(/<img src="\/media\/blog\//g)||[]).length,4);
+ for(const n of a.gallery){
+  const f=pictures[n];
+  assert(html.includes('/media/'+f.file)&&html.includes(escape(f.source))&&html.includes(f.terms)&&html.includes(escape(f.alt)),n);
+  assert(f.width>0&&f.height>0&&fs.statSync('dist/media/'+f.file).size>0);
+  if(f.thumb)assert(fs.statSync('dist/media/'+f.thumb).size>0);
+  originalImages.add(f.source);
+ }
+ const cover=pictures[a.gallery[0]];
+ assert(index.includes('/media/'+cover.file)&&index.includes(escape(cover.source)));
+ assert(html.includes('property="og:image" content="'+host+'/media/'+cover.file+'"'));
+ assert(!html.includes('Reviewed 20 Dec'));
 }
+assert.equal(originalImages.size,136);
+console.log('Verified 136 distinct, credited article photographs, thumbnails and sharing images.');
+
+for (const a of require('./journal.json')) {
+ for(const [at,id] of a.gallery.entries()){
+  const f=pictures[id];
+  assert(f.width>0&&f.height>0&&f.alt&&f.license&&f.source&&f.credit);
+  if(!at)continue;
+  assert(f.caption);
+  const html=read((a.blog?'post/':'blog/')+a.slug+'/index.html');
+  const frame=Math.min(f.width,Math.round(560*f.width/f.height));
+  const mobile=Math.min(f.width,Math.round(440*f.width/f.height));
+  assert(html.includes('--ratio:'+f.width+'/'+f.height+';--frame:'+frame+'px;--mobile:'+mobile+'px'),id);
+  assert(frame>0&&mobile>0);
+ }
+}
+console.log('Verified fixed aspect ratios for all 102 in-article photos.');

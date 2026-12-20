@@ -8,14 +8,13 @@ const toLocal=s=>s.startsWith(domain)?s.slice(domain.length).replace(/\/?$/,'/')
 const anchor=(url,label)=>`<a href="${escape(toLocal(url))}">${escape(label)}</a>`;
 const sections=rows=>rows.map(row=>`<section><h2>${escape(row.heading)}</h2>${row.paragraphs.map(p=>`<p>${escape(p)}</p>`).join('')}</section>`).join('');
 const ld=data=>`<script type="application/ld+json">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>`;
-const imageNames=['pickup-folded-shirt','process-check','process-collect','service-drycleaning','service-washandpress','service-washandfold','service-steampress','service-homecare','process-return','process-clean','service-washandpress','service-washandfold','care-closeup','service-drycleaning','process-clean','service-stainremoval','care-closeup','process-check','service-drycleaning','service-shoecare'];
 const topics=[['costs','Prices & services',0,6],['city','Life in Kochi',6,11],['rainy-days','Monsoon care',11,16],['special','Silk & occasion wear',16,19],['shoes','Shoes & bags',19,21],['house','Home & family',-1,-1]];
 const matches=[[4,9,5],[2,4,6],[6,7,10],[16,17,18],[3,5,10],[0,8,9],[2,8,10],[11,12,13],[0,6,7],[0,5,7],[3,4,6],[7,12,13],[11,13,14],[11,12,17],[12,15,16],[11,14,19],[17,18,14],[16,18,13],[3,16,17],[15,20,11],[19,15,13]];
 const routes={drycleaning:[3,17,18],washandfold:[0,11,12],washandpress:[4,6,14],steampress:[4,9,10],homecare:[7,9,13],shoecare:[19,20,22],bagcare:[13,15,10],stainremoval:[15,14,16],darning:[16,17,1],pricesandservices:[0,3,9],howwework:[2,6,10],serviceareas:[6,7,8],help:[1,4,10],services:[4,0,1],'':[21,22,23]};
 const specialLinks=[[0,6],[6],[6],[0,1,2],[2,6],[],[6],[3,4],[],[4],[6],[4],[],[0,2],[0],[5],[0],[0],[1],[5],[5]];
 module.exports=({page,paths,book,S,C,blogSlug,blogTitle,entries})=>{
 const production=process.env.CALIDRY_PRODUCTION==='1';
-const posts=[...articles,{slug:blogSlug,title:blogTitle,description:'Cleaning, drying and storing your favourite pairs in Kerala’s climate.',service:'/shoecare',category:'Shoe care'},...require('./extras.cjs'),...collection];
+const posts=articles;
 const postPath=i=>(i===20?'post/':'blog/')+posts[i].slug;
 const guidePath=i=>'care/'+decisions[i].slug;
 const toGuide=i=>anchor('/'+guidePath(i)+'/',decisions[i].title);
@@ -49,27 +48,23 @@ const hero=(tag,a,photo,i)=>{
  </div>${pic(photo,'eager',photo==='service-shoecare'?'White trainer and a soft shoe brush':'')}</header>`;
 };
 const calc=`<section class="cjestimate" id="estimate"><div><p class="cjcap">Standard rates</p><h2>Estimate your laundry bill</h2><p>Add items by service. We’ll confirm the weight, care method and final price at pickup. Express fees and individually quoted work are excluded.</p></div><div><form id="cjcalc"><label>Service and item<select id="cjitem">${S.map((s,i)=>s.groups.length?`<optgroup label="${escape(s.name)}">${entries.filter(e=>e.service===i&&e.rate).map(e=>`<option value="${e.key}" data-rate="${e.rate}" data-unit="${e.unit}" data-service="${s.slug}" data-name="${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)}">${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)} · ₹${e.rate}${e.unit?' / '+e.unit:''}</option>`).join('')}</optgroup>`:'').join('')}</select></label><div class="cjqty"><label><span id="cjunit">Weight in kg</span><input id="cjnum" type="number" value="1" min="0.01" step="0.01" max="99999" required></label><button class="btn gold" type="submit">Add item</button></div></form><ul id="cjlines"></ul><p class="cjtotal" aria-live="polite">Estimate <output id="cjsum">₹0</output></p><div class="cjcta">${book('')}</div><noscript>Use the price list above to add up your items.</noscript></div></section>`;
-const {photos,alt,notes:priorNotes}=require('./reader.cjs');
-const notes=priorNotes.concat(collection.map(a=>[a.pictures.join(' '),...a.qa.flat(),a.check.join(',')]));
-const {locations,storefront,reviews:customerPhotos}=require('./data.json');
-const {blog:oldShoe}=require('./content.json');
+const {locations}=require('./data.json');
 const esc=escape;
-const pictures=i=>notes[i][0].split(' ').map(Number);
-const fileName=n=>photos[n]+(photos[n].includes('.')?'':'.webp');
-const visual=(n,priority=false)=>`<img src="/media/${fileName(n)}" alt="${esc(alt[n])}" loading="${priority?'eager':'lazy'}" decoding="async">`;
-const credit=n=>{
- let owner=n===20?storefront:customerPhotos.find(r=>r.photos.some(p=>p.file===photos[n]));
- return owner?`<small>${anchor(owner.url,'Photo by '+(owner.name||owner.credit))}</small>`:''
+const photograph=(n,priority=false,card=false)=>{
+ const f=archive[n],sizes=card?'(max-width: 740px) 92vw, (max-width: 1050px) 44vw, 390px':priority?'(max-width: 740px) 92vw, 600px':'(max-width: 740px) 92vw, 760px';
+ const responsive=f.thumb?` srcset="/media/${f.thumb} 560w, /media/${f.file} ${f.width}w" sizes="${sizes}"`:'';
+ return `<img src="/media/${f.file}"${responsive} width="${f.width}" height="${f.height}" alt="${esc(f.alt)}" loading="${priority?'eager':'lazy'}"${priority?' fetchpriority="high"':''} decoding="async">`;
 };
-// The four credited Commons photographs are bundled unchanged.
-const lensCredit=f=>anchor(f.source,f.alt+' · '+f.credit)+' · '+anchor(f.terms,f.license);
-const cover=(i,n,full=false)=>{
- const f=archive[i];
- const image=f?`<img src="/media/${f.file}" loading="${full?'eager':'lazy'}" decoding="async" alt="${esc(f.alt)}">`:visual(n,full);
- return full?`<figure>${image}${f?`<small>${lensCredit(f)}</small>`:credit(n)}</figure>`:image;
+const lensCredit=f=>anchor(f.source,f.credit)+' · '+anchor(f.terms,f.license)+' · Resized';
+const cover=(i,n,full=false)=>full?`<figure>${photograph(n,true)}<figcaption><small>Photo by ${lensCredit(archive[n])}</small></figcaption></figure>`:photograph(n,false,true);
+const figure=n=>{
+ const f=archive[n];
+ return `<figure class="storyPic" style="--ratio:${f.width}/${f.height};--frame:${Math.min(f.width,Math.round(560*f.width/f.height))}px;--mobile:${Math.min(f.width,Math.round(440*f.width/f.height))}px">${photograph(n)}<figcaption>${esc(f.caption||f.alt)}<small>Photo by ${lensCredit(f)}</small></figcaption></figure>`;
 };
-const figure=(n,i)=>`<figure class="storyPic">${visual(n)}<figcaption>${esc(alt[n])}${(i===21||i===33)?' · Contemporary illustration':''}${credit(n)}</figcaption></figure>`;
-const mins=i=>Math.max(2,Math.ceil(((i===20?oldShoe:posts[i].sections.flatMap(x=>x.paragraphs).join(' '))+' '+notes[i].join(' ')).split(/\s+/).length/205));
+const mins=i=>{
+ const a=posts[i],words=(a.blog?.replace(/<[^>]+>/g,' ')||a.sections.flatMap(x=>x.paragraphs).join(' '))+' '+a.qa.flat().join(' ');
+ return Math.max(2,Math.ceil(words.trim().split(/\s+/).length/205));
+};
 const groupLabel=i=>group(i)[1];
 const btn=(val,name)=>`<button type="button" data-filter="${val}" aria-pressed="${val==='all'}">${esc(name)}</button>`;
 const local=()=>`<section class="towns" id="neighbourhoods"><h2>Find your pickup area</h2><p>Free pickup and return depend on the exact address being within 10 km of Padivattom. Select your locality for handover tips and a prefilled request.</p><div>${locations.map(n=>`<details><summary>${n}</summary><p>${esc(places.find(a=>a.name===n)?.tip||tips[n])}</p>${areaRequest(n)}</details>`).join('')}</div><p>Near Infopark or outside this list? ${anchor('/serviceareas/','Check your address with Calidry')}</p></section>`;
@@ -88,12 +83,12 @@ Thammanam:'Include the lane name and a gate pin. For a hosted stay, arrange coll
 Thevara:'For a hostel or college residence, confirm the approved meeting point and visiting hours. Label bags separately for different residents.',
 Vaduthala:'Share the approach road and house name, especially for a collection inside a lane. Agree where to meet if access is limited.',
 Vazhakkala:'The spelling Vazakkala may appear on your address. Choose Vazhakkala here and add the apartment block and gate pin in WhatsApp.'};
-const card=i=>`<a class="storyCard" data-new="${!!posts[i].mode}" data-terms="${posts[i].terms?esc(posts[i].terms):i===23?locations.join(' '):i===22?'shoe cleaning shoe laundry trainers':i===21?'dhobi khana fort kochi veli ground':''}" data-kind="${group(i)[0]}" href="/${postPath(i)}/"><div>${cover(i,pictures(i)[0])}</div><div><small>${posts[i].mode?'New · ':''}${esc(groupLabel(i))} · ${mins(i)} min read</small><h3>${esc(posts[i].title)}</h3><p>${esc(posts[i].description)}</p></div></a>`;
+const card=i=>`<a class="storyCard" data-new="${!!posts[i].mode}" data-terms="${esc([posts[i].terms,posts[i].query,posts[i].seoTitle,i===23?locations.join(' '):i===22?'shoe cleaning shoe laundry trainers':i===21?'dhobi khana fort kochi veli ground':''].join(' '))}" data-kind="${group(i)[0]}" href="/${postPath(i)}/"><div>${cover(i,posts[i].gallery[0])}</div><div><small>${posts[i].mode?'New · ':''}${esc(groupLabel(i))} · ${mins(i)} min read</small><h3>${esc(posts[i].title)}</h3><p>${esc(posts[i].description)}</p></div></a>`;
 const journal=`<div class="wrap stories"><header><p class="cjcap">Calidry · Kochi</p><h1>Laundry &amp; Fabric Care Blog</h1><p>From the city’s washing yards to the clothes on your balcony.</p></header>
-<a class="storyLead" href="/${postPath(24)}/">${visual(0,true)}<div><small>Featured · Shoe care · ${mins(24)} min read</small><h2>${esc(posts[24].title)}</h2><p>${esc(posts[24].description)}</p><b>Read the story ↗</b></div></a>
+<a class="storyLead" href="/${postPath(24)}/">${photograph(posts[24].gallery[0],true)}<div><small>Featured · Shoe care · ${mins(24)} min read</small><h2>${esc(posts[24].title)}</h2><p>${esc(posts[24].description)}</p><b>Read the story ↗</b></div></a>
 <section class="explore"><h2>Explore the blog</h2><label>Search by topic or pickup area<input type="search" id="storySearch" placeholder="Try sneakers, kasavu or Kaloor"></label><div class="chips">${btn('all','All')+btn('latest','Latest 10')+topics.map(([id,name])=>btn(id,name)).join('')}</div><p id="totalPosts" role="status">${posts.length} articles</p><button type="button" id="clearPosts" hidden>Clear search and filters</button></section>
 <div class="storiesGrid">${topics.map(([id,name])=>`<section id="${id}"><h2>${esc(name)}</h2><div>${[...posts.keys()].reverse().map(i=>group(i)[0]===id?card(i):'').join('')}</div></section>`).join('')}</div>
-<p class="storyCredit">Photography credits · ${[17,18,20].map(credit).join(' · ')}<br>${Object.values(archive).map(lensCredit).join('<br>')}</p>
+<details class="storyCredit"><summary>Cover photography</summary><p>These photographs illustrate the articles. They include locations and workshops outside Kochi. Each article credits the photographers whose work appears inside.</p><ul>${posts.map((p,i)=>{const f=archive[p.gallery[0]];return `<li data-cover="/${postPath(i)}">${esc(f.alt)} · ${lensCredit(f)}</li>`}).join("")}</ul></details>
 <a class="textlink" href="/blog/kochi-laundry-pickup-areas/#neighbourhoods">Explore all 23 pickup areas</a></div>`;
 page('blog','Laundry & Fabric Care Blog in Kochi | Calidry','Find laundry rates, pickup areas, local history and practical advice for Kochi’s monsoon, white sneakers, Kerala silk and everyday clothes.',journal,'service-steampress');
 const estimate=i=>{
@@ -105,19 +100,19 @@ const estimate=i=>{
 
 const metadata={};
 posts.forEach((a,i)=>{
- const slug=postPath(i),[topic,name]=group(i),[h,one,two]=pictures(i);
- const [_,q1,a1,q2,a2,list]=notes[i];
- const blocks=i===20?oldShoe.split(/(?=<h2>)/).map((s,j)=>({name:s.match(/<h2>(.*?)<\/h2>/)?.[1]||'Start here',body:s.replace(/<h2>.*?<\/h2>/,'')})):a.sections.map(x=>({name:x.heading,body:x.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}));
- const refs=i===20?[{url:'https://www.nike.com/nz/a/how-to-clean-shoes',label:'Nike · Cleaning by material'},{url:domain+'/shoecare',label:'Calidry · Shoe laundry'}]:a.sources;
- const tools=`<section class="storySteps"><h2>${i===21||i===33?'Reading trail':'Your checklist'}</h2>${i===33?anchor(a.sources[0].url,'Open Vibha Satish’s photo essay ↗'):''}${(a.check||list.split(',')).map(s=>`<label><input type="checkbox">${esc(s)}</label>`).join('')}<output aria-live="polite">0 of 3 complete</output></section>`;
+ const slug=postPath(i),[topic,name]=group(i),[h,...inline]=a.gallery;
+ const [[q1,a1],[q2,a2]]=a.qa;
+ const blocks=i===20?a.blog.split(/(?=<h2>)/).map((s,j)=>({name:s.match(/<h2>(.*?)<\/h2>/)?.[1]||'Start here',body:s.replace(/<h2>.*?<\/h2>/,'')})):a.sections.map(x=>({name:x.heading,body:x.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}));
+ const refs=a.sources;
+ const tools=`<section class="storySteps"><h2>${i===21||i===33?'Reading trail':'Your checklist'}</h2>${i===33?anchor(a.sources[0].url,'Open Vibha Satish’s photo essay ↗'):''}${a.check.map(s=>`<label><input type="checkbox">${esc(s)}</label>`).join('')}<output aria-live="polite">0 of 3 complete</output></section>`;
  const faq=`<section class="askStory" id="questions"><h2>Reader questions</h2>${[[q1,a1],[q2,a2]].map(([q,r])=>`<details><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}</section>`;
  const toc=`<nav class="jump" aria-label="In this article"><b>In this article</b>${blocks.map((b,k)=>anchor('#part-'+k,b.name)+(a.mode&&k===0?anchor('#try',({pairs:'Estimate your footwear order',panels:'Measure your curtains',office:'Compare your monthly costs',bedding:'Calculate a bedding estimate',workers:'Explore four reports'})[a.mode]||'Try the quick guide'):'')).join('')}${anchor('#questions','Reader questions')}</nav>`;
- const content=blocks.map((b,k)=>`<section id="part-${k}"><h2>${esc(b.name)}</h2>${b.body}</section>${k===0?feature(a,esc):''}${k===0?figure(one,i):k===blocks.length-2?figure(two,i):''}${k===0&&i===23?local():''}${k===1?tools:''}${k===0?estimate(i):''}`).join('');
- const body=`<header class="wrap cjhero readerHero"><div><p class="cjcap">${anchor('/blog/','Blog')} / ${anchor('/blog/#'+topic,name)}</p><h1>${esc(a.title)}</h1><p>${esc(a.description)}</p><small>Calidry · ${mins(i)} min read · Reviewed 20 Dec 2026</small></div>${cover(i,h,true)}</header>
+ const content=blocks.map((b,k)=>`<section id="part-${k}"><h2>${esc(b.name)}</h2>${b.body}</section>${k===0?feature(a,esc):''}${a.positions.includes(k)?figure(inline[a.positions.indexOf(k)]):''}${k===0&&i===23?local():''}${k===1?tools:''}${k===0?estimate(i):''}`).join('');
+ const body=`<header class="wrap cjhero readerHero"><div><p class="cjcap">${anchor('/blog/','Blog')} / ${anchor('/blog/#'+topic,name)}</p><h1>${esc(a.title)}</h1><p>${esc(a.description)}</p><small>Calidry · ${mins(i)} min read</small></div>${cover(i,h,true)}</header>
  <div class="wrap cjbody storyBody"><article>${toc}${content}${faq}<div class="cjrefs"><h2>Further reading</h2>${refs.map(s=>anchor(s.url,s.label)).join('')}</div></article>
  <div>${i===33?`<aside class="cjbook"><h2>Inside the washing yard</h2><p>The workers in this story run their businesses independently of Calidry. See their work in Vibha Satish’s photographs for the People’s Archive of Rural India.</p><div>${anchor(a.sources[0].url,'Read the photo essay ↗')}</div></aside>`:booking(a.service,i===10)}<nav class="readerLinks">${anchor('/pricesandservices/#estimate','Calculate your laundry bill')}${anchor('/blog/kochi-laundry-pickup-areas/#neighbourhoods','Find your pickup area')}${anchor('/blog/','Browse all articles')}</nav></div></div>`+related(matches[i],specialLinks[i]);
- page(slug,a.title+' | Calidry',a.description,body,photos[h].endsWith('.jpg')?'process-collect':photos[h]);
- metadata[slug]={title:a.title,article:true,photo:photos[h].endsWith('.jpg')?'process-collect':photos[h],context:a.service,lead:archive[i]?.file||fileName(h),section:name};
+ page(slug,a.seoTitle,a.description,body,'process-collect');
+ metadata[slug]={title:a.title,article:true,photo:'process-collect',context:a.service,lead:archive[h].file,section:name};
 });
 decisions.forEach((a,i)=>{
  const slug=guidePath(i),photo=i===6?'process-return':'service-'+a.service.slice(1);
@@ -142,8 +137,8 @@ for(const slug of new Set(paths)){
  const file='dist/'+(slug?slug+'/':'')+'index.html',m=metadata[slug]||{},url=domain+'/'+slug;
  let html=fs.readFileSync(file,'utf8');
  const orig=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1]);
- const stem=m.photo||(slug==='blog'?'blog-shoe-card':S.find(x=>x.slug===slug)?'service-'+slug:'');
- const image=m.lead?domain+'/media/'+m.lead:stem?domain+'/media/'+stem+'.webp':store.image;
+ const stem=m.photo||(S.find(x=>x.slug===slug)?'service-'+slug:'');
+ const image=slug==='blog'?domain+'/media/'+archive[posts[24].gallery[0]].file:m.lead?domain+'/media/'+m.lead:stem?domain+'/media/'+stem+'.webp':store.image;
  const graph=[store];
  const type=m.article?'BlogPosting':m.service?'Service':slug==='blog'?'CollectionPage':orig['@type'];
  const node={'@type':type,'@id':url+'#page',name:m.title||orig.name,url,description:orig.description,image};
@@ -157,7 +152,7 @@ for(const slug of new Set(paths)){
    url:url+'#options',seller:{'@id':store['@id']}
   }));
  }
- if(m.article)Object.assign(node,{headline:m.title,articleSection:m.section,dateModified:'2026-12-20',mainEntityOfPage:url,author:{'@id':store['@id']},publisher:{'@id':store['@id']},inLanguage:'en-IN'});
+ if(m.article)Object.assign(node,{headline:m.title,articleSection:m.section,mainEntityOfPage:url,author:{'@id':store['@id']},publisher:{'@id':store['@id']},inLanguage:'en-IN'});
  if(slug==='blog')node.mainEntity={'@type':'ItemList',itemListElement:posts.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.title,url:domain+'/'+postPath(i)}))};
  if(slug){
   const crumbs=[['Home',domain+'/']];

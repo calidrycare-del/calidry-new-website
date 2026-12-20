@@ -75,5 +75,152 @@
       ]
     }
   ],
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/editorial?editionPath=home"
+    },
+    {
+      "source": "/bagcare",
+      "destination": "/api/editorial?editionPath=bagcare"
+    },
+    {
+      "source": "/blog",
+      "destination": "/api/editorial?editionPath=blog"
+    },
+    {
+      "source": "/drycleaning",
+      "destination": "/api/editorial?editionPath=drycleaning"
+    },
+    {
+      "source": "/homecare",
+      "destination": "/api/editorial?editionPath=homecare"
+    },
+    {
+      "source": "/shoecare",
+      "destination": "/api/editorial?editionPath=shoecare"
+    },
+    {
+      "source": "/stainremoval",
+      "destination": "/api/editorial?editionPath=stainremoval"
+    },
+    {
+      "source": "/washandpress",
+      "destination": "/api/editorial?editionPath=washandpress"
+    },
+    {
+      "source": "/blog/apartment-laundry-kochi-small-balcony",
+      "destination": "/api/editorial?editionPath=blog/apartment-laundry-kochi-small-balcony"
+    },
+    {
+      "source": "/blog/bridal-gown-lehenga-care-after-wedding-kochi",
+      "destination": "/api/editorial?editionPath=blog/bridal-gown-lehenga-care-after-wedding-kochi"
+    },
+    {
+      "source": "/blog/can-you-machine-wash-sneakers",
+      "destination": "/api/editorial?editionPath=blog/can-you-machine-wash-sneakers"
+    },
+    {
+      "source": "/blog/fort-kochi-dhobi-khana-laundry-workers",
+      "destination": "/api/editorial?editionPath=blog/fort-kochi-dhobi-khana-laundry-workers"
+    },
+    {
+      "source": "/blog/history-laundry-kochi-dhobi-khana",
+      "destination": "/api/editorial?editionPath=blog/history-laundry-kochi-dhobi-khana"
+    },
+    {
+      "source": "/blog/kerala-kasavu-saree-mundu-care",
+      "destination": "/api/editorial?editionPath=blog/kerala-kasavu-saree-mundu-care"
+    },
+    {
+      "source": "/blog/laundry-pickup-kakkanad-infopark",
+      "destination": "/api/editorial?editionPath=blog/laundry-pickup-kakkanad-infopark"
+    },
+    {
+      "source": "/blog/leather-handbag-cleaning-kochi-monsoon",
+      "destination": "/api/editorial?editionPath=blog/leather-handbag-cleaning-kochi-monsoon"
+    },
+    {
+      "source": "/blog/measure-curtains-cost-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=blog/measure-curtains-cost-cleaning-kochi"
+    },
+    {
+      "source": "/blog/monthly-family-laundry-cost-kochi",
+      "destination": "/api/editorial?editionPath=blog/monthly-family-laundry-cost-kochi"
+    },
+    {
+      "source": "/blog/office-laundry-subscription-kakkanad",
+      "destination": "/api/editorial?editionPath=blog/office-laundry-subscription-kakkanad"
+    },
+    {
+      "source": "/blog/onam-kasavu-saree-care-sadya-stains-kochi",
+      "destination": "/api/editorial?editionPath=blog/onam-kasavu-saree-care-sadya-stains-kochi"
+    },
+    {
+      "source": "/blog/prevent-mould-on-clothes-kerala",
+      "destination": "/api/editorial?editionPath=blog/prevent-mould-on-clothes-kerala"
+    },
+    {
+      "source": "/blog/professional-shoe-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=blog/professional-shoe-cleaning-kochi"
+    },
+    {
+      "source": "/blog/remove-mud-rain-stains-clothes",
+      "destination": "/api/editorial?editionPath=blog/remove-mud-rain-stains-clothes"
+    },
+    {
+      "source": "/blog/school-uniform-stain-removal-kochi",
+      "destination": "/api/editorial?editionPath=blog/school-uniform-stain-removal-kochi"
+    },
+    {
+      "source": "/blog/sneaker-cleaning-vs-restoration-kochi",
+      "destination": "/api/editorial?editionPath=blog/sneaker-cleaning-vs-restoration-kochi"
+    },
+    {
+      "source": "/blog/wedding-gown-lehenga-dry-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=blog/wedding-gown-lehenga-dry-cleaning-kochi"
+    },
+    {
+      "source": "/blog/weigh-blanket-duvet-cleaning-cost-kochi",
+      "destination": "/api/editorial?editionPath=blog/weigh-blanket-duvet-cleaning-cost-kochi"
+    },
+    {
+      "source": "/blog/white-shoe-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=blog/white-shoe-cleaning-kochi"
+    },
+    {
+      "source": "/care/blanket-duvet-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/blanket-duvet-cleaning-kochi"
+    },
+    {
+      "source": "/care/curtain-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/curtain-cleaning-kochi"
+    },
+    {
+      "source": "/care/handbag-luggage-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/handbag-luggage-cleaning-kochi"
+    },
+    {
+      "source": "/care/saree-dry-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/saree-dry-cleaning-kochi"
+    },
+    {
+      "source": "/care/sneaker-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/sneaker-cleaning-kochi"
+    },
+    {
+      "source": "/care/wedding-dress-dry-cleaning-kochi",
+      "destination": "/api/editorial?editionPath=care/wedding-dress-dry-cleaning-kochi"
+    },
+    {
+      "source": "/sitemap.xml",
+      "destination": "/api/editorial?editionPath=sitemap.xml"
+    }
+  ],
+  "functions": {
+    "api/editorial.js": {
+      "includeFiles": "api/_publication/edition.json"
+    }
+  }
 }

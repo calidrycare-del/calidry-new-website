@@ -150,7 +150,7 @@
 .fieldGuide details{border-top:1px solid #b0d4ca}
 .fieldGuide details summary{line-height:1.3;padding-block:16px;gap:10px}
 .fieldGuide details p a,.storySteps>a{display:inline-block;margin:10px 0 4px;text-decoration:underline;text-underline-offset:4px}
-body[data-page^="blog"] .mininav,body[data-page^="post/"] .mininav{margin-right:0}
+#bar .mininav{margin-right:0}
 .storyCredit{line-height:1.9;overflow-wrap:anywhere;font-size:.9rem}
 .storyCredit a{display:inline}
 @media(max-width:360px){.fgFields{gap:12px 8px}.fgFields input{padding-inline:9px}.fgFields label{font-size:.9rem}.fieldGuide output{padding:14px}}
@@ -158,3 +158,21 @@ body[data-page^="blog"] .mininav,body[data-page^="post/"] .mininav{margin-right:
 /* Keep the shoes in view when the portrait appears in a wide slot. */
 .storyCard img[src$="sneakers-micadew.jpg"],.readerHero img[src$="sneakers-micadew.jpg"]{object-position:50% 100%}
 .readerHero img[src$="sneakers-micadew.jpg"]{aspect-ratio:1.82}
+/* The complete photograph is visible inside the article, including vertical details. */
+.readerHero figure,.storyPic{margin-inline:0}
+.storyPic img{aspect-ratio:var(--ratio);display:block;width:min(100%,var(--frame));height:auto;max-height:none;margin-inline:auto;border-radius:16px}
+.storyPic{width:min(100%,max(var(--frame),420px));max-width:100%;margin-inline:auto}
+.storyPic figcaption{line-height:1.55;max-width:65ch}
+.storyPic small,.readerHero figure small{font-size:.82rem;font-weight:500;line-height:1.65;overflow-wrap:anywhere}
+.storyPic a,.readerHero figure a,.storyCredit a{color:var(--darkmint);text-underline-offset:3px}
+.storyCredit summary{cursor:pointer;font-weight:700;color:var(--darkmint)}
+.storyCredit ul{padding-inline-start:1.3em}
+.storyCredit li{margin-top:10px}
+.storyCredit[open] p{margin-top:12px}
+.storyCard img[src*=bag-of-clean-laundry],.readerHero img[src*=bag-of-clean-laundry]{object-position:50% 91%}
+.storyCard img[src*=red-velvet-lehenga],.readerHero img[src*=red-velvet-lehenga]{object-position:50% 59%}
+.storyCard img[src*=kerala-saree-and],.readerHero img[src*=kerala-saree-and]{object-position:50% 20%}
+.readerHero h1,.storyCard h3,.storyLead h2,.storyBody h2{overflow-wrap:anywhere;text-wrap:pretty}
+.readerHero h1{line-height:1.06}
+.readerHero img[src*=bag-of-clean-laundry],.readerHero img[src*=two-heavily],.readerHero img[src*=red-velvet],.readerHero img[src*=kerala-saree-and]{aspect-ratio:1/1}
+@media(max-width:740px){.storyPic img{width:min(100%,var(--mobile))}.storyPic figcaption{font-size:.9rem}.readerHero figure{margin-top:8px}}
