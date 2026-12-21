@@ -236,7 +236,8 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
   '#pickupDate':{value:'2099-01-01',validity:{valid:true}},
   '#pickupTerms':{checked:false,closest:()=>({after(){}}),focus(){},scrollIntoView(){},setAttribute(){}},
   '.error':{hidden:true},'[data-handoff]':{hidden:true},a:{removeAttribute(){delete this.href}}};
- const draft={value:''},pickup={elements:{namedItem:()=>draft}};
+ const draft={value:''},pickup={dataset:{},elements:{namedItem:()=>draft}};
+ let testQuote=null;
  const mockWindow={};
  require('node:vm').runInNewContext(read('refs.js'),{
   window:mockWindow,document:{},location:{search:''},URLSearchParams,URL,
@@ -244,7 +245,7 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
  });
  const send=new Function('S','C','areas','$','window','started','quoteFor','specialty','setArea','set','areaKey','area','track','page',
   serviceFns+block('function kochiToday(','function formHtml(')+block('function buildMessage(','function priceQuery(')+'return sendToWhatsApp')
- (S,catalog.contact,eligible,key=>fields[key],mockWindow,()=>{},()=>null,'',()=>{},()=>{},'area','',()=>{}, 'booking');
+ (S,catalog.contact,eligible,key=>fields[key],mockWindow,()=>{},()=>testQuote,'',()=>{},()=>{},'area','',()=>{}, 'booking');
  let blocked=false;
  const event={target:pickup,preventDefault(){blocked=true}};
  send(event);
@@ -261,5 +262,48 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
  fields['#pickupTerms'].checked=false;
  send(event);
  assert(blocked&&!draft.value&&fields['[data-handoff]'].hidden&&!fields.a.href);
+ // Verify all speed combinations, phone confirmation, overrides and mixed estimates.
+ const helpers=new Function('S',serviceFns+block('function kochiToday(','function formHtml(')+'return {speedOptions,returnDate}')(S);
+ const expected={
+  washandfold:[105,null,210],steampress:[28,null,56],shoecare:[480,720,960],
+  drycleaning:[90,135,180],washandpress:[60,90,120],homecare:[114,171,228],
+  bagcare:[350,525,700],stainremoval:[null,null,null],darning:[null,null,null]
+ };
+ for(const s of S){
+  const choices=helpers.speedOptions([s.slug],null);
+  assert.deepEqual(choices.map(o=>o.allowed?o.cost:null),expected[s.slug].map(n=>n?'₹'+n:null));
+  assert.deepEqual(choices.map(o=>o.allowed),[true,!!expected[s.slug][1],!!expected[s.slug][2]]);
+ }
+ assert.match(helpers.returnDate('2026-12-31',[1,1]),/1 Jan,? 2027/);
+ assert.match(helpers.returnDate('2028-02-28',[1,1]),/29 Feb/);
+ assert.deepEqual(helpers.speedOptions(['washandfold','drycleaning'],{paise:30000}).map(o=>o.allowed?o.cost:null),['₹300',null,'₹600']);
+ assert.deepEqual(helpers.speedOptions(['shoecare','drycleaning'],{paise:57000})[1].cost,'₹855');
+ assert.deepEqual(helpers.speedOptions(['shoecare','darning'],null).map(o=>o.allowed),[true,false,false]);
+ assert.equal(helpers.speedOptions(['washandfold','darning'],null)[0].time,'7–8 days');
+ assert.equal((form.match(/class="tier"/g)||[]).length,3);
+ assert(form.includes('href="tel:+917301818183"')&&form.includes('id="confirmed" autocomplete="off"'));
+ fields['#pickupTerms'].checked=true;
+ fields['#confirmed']={...fields['#pickupTerms'],checked:false};
+ Object.assign(fields['#pickupService'],fields['#confirmed']);
+ pickup.dataset.speed='1';
+ blocked=false;send(event);
+ assert(blocked&&!draft.value&&fields['.error'].textContent.includes('available'));
+ pickup.dataset.speed='2';
+ blocked=false;send(event);
+ assert(blocked&&!draft.value&&fields['.error'].textContent.includes('Call'));
+ fields['#confirmed'].checked=true;
+ blocked=false;send(event);
+ assert(!blocked&&draft.value.includes('Priority · 24 hours')&&draft.value.includes('₹210/kg')&&/Estimated return: .*2 Jan/.test(draft.value));
+ assert.match(draft.value,/\nRef: CD-[A-HJ-NP-Z2-9]{8}$/);
+ fields['#confirmed'].checked=false;
+ blocked=false;send(event);
+ assert(blocked&&!draft.value&&!fields.a.href);
+ fields['#pickupService'].value='drycleaning';
+ pickup.dataset.speed='1';
+ fields['#confirmed'].checked=true;
+ testQuote={paise:9000,lines:['Shirt — ₹90']};
+ blocked=false;send(event);
+ assert(!blocked&&draft.value.includes('Express (+50%) — ₹45')&&draft.value.includes('Estimate: ₹135'));
+ console.log('Return options, date boundaries, confirmations, fees and mixed estimates verified.');
  console.log('Pickup terms, draft references, repeat requests and withdrawal verified.');
 }

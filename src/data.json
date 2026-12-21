@@ -18,7 +18,7 @@
     {
       "category": "Pickup & delivery",
       "q": "How does pickup work?",
-      "a": "Choose your service, locality and pickup date. Tap Continue to WhatsApp, then Send. We’ll confirm your pickup time in the chat."
+      "a": "Choose a service, return speed, pickup area and date. For Express or Priority, call to agree on the timing and price, then tick the confirmation box. Tap Continue to WhatsApp, review the request and press Send. We’ll confirm your pickup time in the chat."
     },
     {
       "category": "Pickup & delivery",
@@ -28,12 +28,12 @@
     {
       "category": "Pickup & delivery",
       "q": "When will my items come back?",
-      "a": "Timing depends on the care: Wash & Fold takes 1–2 days; Wash & Press and Home Care take 2–3 days; Steam Press takes 48 hours; Dry Cleaning, Bag Care and Shoe Laundry take 4–5 days; Stain Removal takes 5–7 days depending on the stain; and Darning takes 7–8 days."
+      "a": "Standard return times start at pickup. Allow 48 hours for Wash & Fold or Steam Press, 2–3 days for Wash & Press or Home Care, and 4–5 days for Dry Cleaning, Bag Care or Shoe Laundry. Stain Removal takes 5–7 days depending on the stain. Darning takes 7–8 days."
     },
     {
       "category": "Pickup & delivery",
       "q": "Do you offer express service?",
-      "a": "Yes, for eligible items and services. Wash & Fold offers 24-hour express only at 50% extra (1.5× the standard price). For other eligible services, 24-hour express is twice the standard price and 48-hour express adds 50%, where available. Availability depends on the service, item category and condition. Select the optional express add-on and call immediately: it is valid only after phone confirmation. Steam Press also offers 24-hour express only because its standard delivery is already 48 hours. Darning is not available as an express service."
+      "a": "Express takes 48 hours and costs 50% extra. Priority takes 24 hours and costs twice the standard price. Call before pickup to confirm the items, price and return time. Wash & Fold and Steam Press take 48 hours as standard, so only Priority is available as an upgrade. Stain Removal and Darning offer Standard only."
     },
     {
       "category": "Our care",
@@ -233,7 +233,7 @@
       "description": "We pick up your everyday laundry, wash it with care and return it neatly folded. Your preferences matter, right down to fabric softener and matching your socks.",
       "price": "105",
       "unit": "per kg",
-      "turnaround": "1–2 days",
+      "turnaround": "48 hours",
       "icon": "layers",
       "groups": [
         {

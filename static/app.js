@@ -84,7 +84,7 @@ const linkedArea=inline?new URLSearchParams(location.search).get('area'):null;
 let area=isKnown(linkedArea??get('sessionStorage',areaKey))||'';
 if(linkedArea!==null)set('sessionStorage',areaKey,area||null);
 function question(slug){
- if(urgentPage)return 'Hi Calidry! I need express service. Can we check the return deadline by phone?';
+ if(urgentPage)return 'Hi Calidry! I need a faster return. Can we check the return deadline by phone?';
  if(specialty)return 'Hi Calidry! Could you help me with '+specialty+'?'+(area?' Pickup area: '+area+'.':'');
  const prompt={
   shoecare:'I’d like to have my shoes cleaned. Can I share a photo?',
@@ -172,6 +172,56 @@ function kochiToday(){
 }
 // Keep an explicit opt-out when the pickup dialog is reopened on this page.
 let pickupTermsChecked=true;
+// The three options share one set of rules for the cards, estimate and WhatsApp draft.
+const speeds=[
+ {name:'Standard',hours:0,factor:1,charge:'Standard rate'},
+ {name:'Express',hours:48,factor:1.5,charge:'50% extra'},
+ {name:'Priority',hours:24,factor:2,charge:'2× standard rate'}
+];
+function speedMarkup(){
+ const wave='<svg viewBox="0 0 200 130" preserveAspectRatio="none"><path d="M0 8Q25 -3 50 8T100 8T150 8T200 8V150H0Z"/></svg>';
+ const art=['<use href="#clock"/>','<path d="M1 12H8 M4 7H8M4 17H8M11 6L16 12 11 18M17 6L22 12 17 18"/>','<path stroke="none" fill="currentColor" d="M11 1H21L15 10H22L7 24L10 14H3Z"/>'];
+ return `<div id="speedgroup" role="group" aria-labelledby="titleSpeed" aria-describedby="policy">
+ <div class="speedtop"><b id="titleSpeed">Return after pickup</b><small id="example"></small></div>
+ <div class="tiers">${speeds.map(({name},i)=>`<button type="button" class="tier" data-speed="${i}" aria-pressed="false" aria-describedby="example">
+ <span class="liquid" aria-hidden="true">${wave+wave}<i></i><i></i><i></i></span><span class="dot">${icon('tick')}</span>
+ <span class="glyph"><svg aria-hidden="true" viewBox="0 0 24 24">${art[i]}</svg></span>
+ <b>${name}</b><span class="time"></span><strong></strong></button>`).join('')}</div>
+ <p id="policy" aria-live="polite"></p></div>`;
+}
+function speedOptions(selected,quote){
+ const services=selected.map(serviceBySlug);
+ // A joint return needs enough time for the slowest service. Apply upgrades only to eligible groups.
+ const range=[0,1].map(i=>Math.max(...services.map(s=>s.days[i])));
+ const standard=range[0]===range[1]?range[1]*24+' hours':range.join('–')+' days';
+ const base=quote?quote.paise:services.length===1&&services[0].rate?services[0].rate*100:null;
+ const price=paise=>'₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});
+ return speeds.map(({name,hours,factor,charge})=>{
+  const allowed=!hours||services.every(s=>s.times.includes(hours));
+  const total=base===null?null:Math.round(base*factor);
+  const cost=total===null?null:price(total);
+  const fee=hours&&quote?name+' (+'+Math.round((factor-1)*100)+'%) — '+price(total-base):'';
+  const days=hours?[hours/24,hours/24]:range;
+  return {name,hours,charge,allowed,cost,fee,days,time:hours?hours+' hours':standard};
+ });
+}
+function returnDate(date,days){
+ // Treat the chosen Kochi day as a calendar date, regardless of the visitor's device zone.
+ const format=n=>{
+  const d=new Date(Date.parse(date+'T00:00:00Z')+n*86400000);
+  return d.toLocaleDateString('en-IN',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short',
+   ...(d.getUTCFullYear()!==Number(date.slice(0,4))?{year:'numeric'}:{})});
+ };
+ return [...new Set(days)].map(format).join(' – ');
+}
+function policyText(selected,options,mode){
+ const mixed=selected.length>1;
+ if(!options[2].allowed)return mixed?'This combination is available at Standard speed only.':'We’ll quote a price after checking your item.';
+ if(mode===2)return 'Priority costs twice the standard price.';
+ if(!options[1].allowed)return mixed?'For these items together, choose Standard or Priority.':'48 hours is the standard return time.';
+ if(options[0].days[0]===2)return mode===1?'50% extra for a 48-hour return agreed by phone.':'Standard takes about 2–3 days. Call to agree a 48-hour Express return.';
+ return mode===1?'Express costs 50% extra.':'Faster returns require a call.';
+}
 function formHtml(slug,locality=area){
  const picked=pickedServices(slug);
  // Keep a multi-service estimate together, while allowing a single replacement.
@@ -182,13 +232,18 @@ function formHtml(slug,locality=area){
  <option value="" disabled ${picked.length?'':'selected'}>Choose a service</option>${group}
  ${S.map(s=>`<option value="${s.slug}" ${picked.length===1&&picked[0]===s.slug?'selected':''}>${esc(s.name)}</option>`).join('')}
  </select>${icon('chev')}</span></label>
- <label>Pickup locality<span class="select"><select id="locality" required autocomplete="off" aria-describedby="localHint">
+ ${speedMarkup()}
+ <label>Pickup area<span class="select"><select id="locality" required autocomplete="off" aria-describedby="localHint">
  <option value="" disabled ${locality?'':'selected'}>Choose your locality</option>
  ${areas.map(a=>`<option value="${esc(a)}"${a===locality?' selected':''}>${esc(a)}</option>`).join('')}
  </select>${icon('chev')}</span></label>
  <p id="localHint" class="fine">Free within 10 km of Padivattom. <a href="${C.whatsapp}?text=${encodeURIComponent('Hi Calidry! My locality isn’t listed. Could you check if pickup is available at my address?')}" target="_blank" rel="noopener noreferrer" aria-label="Not listed? Check your area on WhatsApp">Not listed?</a></p>
  <div class="date-pick"><div class="date-shortcuts"><button type="button" data-day="0" aria-pressed="false">Today</button><button type="button" data-day="1" aria-pressed="false">Tomorrow</button></div><label>Pickup date<input type="date" id="pickupDate" min="${kochiToday()}" max="9999-12-31" autocomplete="off" required></label></div>
+ <p id="returnEstimate" role="status"></p>
  <details class="quote-review" hidden><summary></summary><ul></ul><p>We’ll confirm weight and final charges at pickup.</p></details>
+ <div id="callPanel" hidden>
+ <div class="verifytop"><b id="callTitle"></b><a id="call" href="tel:${C.phone.replace(/\s/g,'')}" aria-label="Call Calidry at ${C.phone}">${icon('phone')}Call Calidry</a></div>
+ <label class="phone-confirm"><input type="checkbox" id="confirmed" autocomplete="off"><span id="confirmCopy"></span></label></div>
  <label class="pickup-consent"><input type="checkbox" id="pickupTerms" required${pickupTermsChecked?' checked':''} autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label>
  <p class="error" id="pickup-error" role="alert" hidden></p>
  <button type="submit" class="btn gold"${pickupTermsChecked?'':' disabled'}>${icon('wa')} Continue to WhatsApp</button>
@@ -199,13 +254,64 @@ function quoteFor(form){
  const q=window.calidryQuote;
  return q&&q.services===$('#pickupService',form).value?q:null;
 }
-function showQuote(form){
- const q=quoteFor(form);
+function refreshPickup(form){
+ const field=id=>$('#'+id,form);
+ const selected=pickedServices(field('pickupService').value);
+ const quote=quoteFor(form);
+ const options=selected.length?speedOptions(selected,quote):[];
+ const mode=Number(form.dataset.speed||0),choice=options[mode];
+ const date=field('pickupDate'),confirm=field('confirmed'),panel=field('callPanel');
+ const paid=!!choice?.hours;
+ field('example').textContent=quote?'Your estimate':selected.length===1?serviceBySlug(selected[0]).example:'';
+ field('policy').textContent=choice?policyText(selected,options,mode):'Choose a service to see prices and return times.';
+ $$('.tier',form).forEach((card,i)=>{
+  const o=options[i],active=!!o&&mode===i;
+  card.disabled=!o?.allowed;
+  card.setAttribute('aria-pressed',String(active));
+  card.classList.toggle('confirmed',active&&(!paid||confirm.checked));
+  $('.time',card).textContent=o?.allowed?o.time:'';
+  const cost=$('strong',card);
+  cost.textContent=!o?['Regular','48 hours','24 hours'][i]:!o.allowed?'Unavailable':o.cost||(selected.length>1?'Varies':'By quote');
+  cost.classList.toggle('quote',!o?.cost);
+  cost.classList.toggle('long-rate',!!o?.allowed&&cost.textContent.length>7);
+  cost.classList.toggle('very-long',!!o?.allowed&&cost.textContent.length>10);
+ });
+ field('returnEstimate').textContent=choice&&date.value&&date.validity.valid?'Est. return · '+returnDate(date.value,choice.days):'';
+ panel.hidden=!paid;
+ panel.dataset.tier=String(mode);
+ confirm.required=paid;
+ if(!paid)confirm.checked=false;
+ panel.classList.toggle('done',confirm.checked);
+ if(paid){
+  field('callTitle').textContent='Confirm '+choice.name;
+  field('confirmCopy').textContent='I confirmed the '+choice.hours+'‑hour return and price by phone.';
+ }
+ $('button[type="submit"]',form).disabled=!field('pickupTerms').checked||(paid&&!confirm.checked);
  const review=$('.quote-review',form);
- review.hidden=!q;
- if(!q)return;
- $('summary',review).textContent='Review estimate · '+q.total;
- $('ul',review).replaceChildren(...q.lines.map(text=>{const line=document.createElement('li');line.textContent=text;return line}));
+ review.hidden=!quote;
+ if(!quote)return;
+ $('summary',review).textContent='Review estimate · '+choice.cost;
+ const rows=choice.fee?[...quote.lines,choice.fee]:quote.lines;
+ $('ul',review).replaceChildren(...rows.map(text=>{const line=document.createElement('li');line.textContent=text;return line}));
+}
+function pickupChanged(form,field){
+ const confirmed=$('#confirmed',form);
+ if(field.id==='pickupService'){
+  form.dataset.speed='0';
+  confirmed.checked=false;
+  updateChat();
+ }
+ if(field.id==='pickupTerms')pickupTermsChecked=field.checked;
+ if(field.id==='pickupDate'||field.id==='locality'){
+  if(field.dataset.previous&&field.dataset.previous!==field.value)confirmed.checked=false;
+  field.dataset.previous=field.value;
+  if(field.id==='pickupDate')reflectDate(form);
+ }
+ started(form);
+ clearDraft(form);
+ $('.error',form).hidden=true;
+ $$('[aria-invalid]',form).forEach(f=>{f.removeAttribute('aria-invalid');f.removeAttribute('aria-errormessage')});
+ refreshPickup(form);
 }
 function quickDate(offset){
  const time=Date.parse(kochiToday()+'T00:00:00Z')+86400000*offset;
@@ -225,7 +331,9 @@ function started(form){
 function showForm(slug=''){
  if(inline){closePanel();inline.innerHTML=formHtml(slug)}
  else openPanel('Book a pickup',formHtml(slug));
- const form=$('form.pickup');showQuote(form);reflectDate(form);
+ const form=$('form.pickup');reflectDate(form);
+ $('#locality',form).dataset.previous=$('#locality',form).value;
+ refreshPickup(form);
 }
 function startBook(key){
  // Row buttons are explicit. Generic Book buttons also carry the active estimate.
@@ -273,18 +381,27 @@ function sendToWhatsApp(e){
  date.min=kochiToday();
  if(!date.value)return invalid('Choose a pickup date.','pickupDate');
  if(!date.validity.valid)return invalid('Choose today or a later date in Kochi.','pickupDate');
+ const mode=Number(form.dataset.speed||0);
+ const quote=quoteFor(form);
+ const choice=speedOptions(selected,quote)[mode];
+ if(!choice?.allowed)return invalid('Choose an available return option.','pickupService');
+ if(choice.hours&&!field('confirmed').checked)return invalid('Call to confirm the price and return time, then tick the box.','confirmed');
  if(!field('pickupTerms').checked)return invalid('Please agree to the Terms and Conditions to continue.','pickupTerms');
  error.hidden=true;
  const place=locality;
  started(form);
- const quote=quoteFor(form);
  let message=buildMessage(selected,place,date.value);
+ message+='\nReturn: '+choice.name+' · '+choice.time+' after pickup';
+ message+='\nEstimated return: '+returnDate(date.value,choice.days);
+ if(selected.length===1&&selected[0]==='washandfold')message+='\nRate: ₹'+serviceBySlug(selected[0]).rate*speeds[mode].factor+'/kg';
+ else if(!quote)message+='\nPrice: '+(selected.some(k=>serviceBySlug(k).rate===null)?'After inspection':choice.charge);
+ if(choice.hours)message+='\nPrice and return time confirmed by phone.';
  if(specialty&&selected.includes(serviceContext)&&!quote)message+='\nItem: '+specialty;
  if(quote){
-  const suffix='\nEstimate: '+quote.total+' (subject to weight and inspection)';
+  const suffix=(choice.fee?'\n'+choice.fee:'')+'\nEstimate: '+choice.cost+' (subject to weight and inspection)';
   let detail=quote.lines.map(line=>'• '+line).join('\n');
   if(encodeURIComponent(message+detail+suffix).length>1600){
-   const shown=[];for(const line of quote.lines){if(encodeURIComponent([...shown,line].join('\n')).length>1080)break;shown.push(line)}
+   const shown=[];for(const line of quote.lines){if(encodeURIComponent([...shown,line].join('\n')).length>900)break;shown.push(line)}
    detail=shown.join('\n')+'\nPlus '+(quote.lines.length-shown.length)+' additional item types. Please check the full list with me.';
   }
   message+='\n'+detail+suffix;
@@ -334,7 +451,7 @@ function currentRate(){
 }
 function filterRates(){
  const raw=$('#rateSearch').value;
- const rush=/\b(express|urgent|same[- ]?day|tomorrow|(24|48)\s*[- ]?\s*(hours?|hrs?|h))\b/i.test(raw);
+ const rush=/\b(express|priority|urgent|same[- ]?day|tomorrow|(24|48)\s*[- ]?\s*(hours?|hrs?|h))\b/i.test(raw);
  $('#rushInfo').hidden=!rush;
  const q=rush?[]:priceQuery(raw);
  const materialCheck=q.some(word=>['suede','leather'].includes(word))&&q.some(word=>['shoe','boot','sneaker','sandal'].includes(word));
@@ -369,7 +486,7 @@ function filterRates(){
   if(!q.length)d.setAttribute('name','price');
  });
  $('.nothing').hidden=!!count||rush;
- $('#matchCount').textContent=rush?'Call to check express service.':q.length?`${count} matching service${count===1?'':'s'}`:'';
+ $('#matchCount').textContent=rush?'Call to check Express or Priority.':q.length?`${count} matching service${count===1?'':'s'}`:'';
  updateChat();
 }
 for(const d of $$('.foldout')){
@@ -389,34 +506,43 @@ document.addEventListener('input',e=>{
  if(el.id==='rateSearch')filterRates();
  if(el.matches('[data-asearch]'))areaSearch(el);
  if(el.id==='locality')rememberArea(el.value);
- if(el.form?.classList.contains('pickup')){
-  started(el.form);
-  if(el.id==='pickupService'){showQuote(el.form);updateChat()}
-  if(el.id==='pickupDate')reflectDate(el.form);
-  if(el.id==='pickupTerms'){
-   pickupTermsChecked=el.checked;
-   $('button[type="submit"]',el.form).disabled=!el.checked;
-  }
-  clearDraft(el.form);
-  $('.error',el.form).hidden=true;
-  $$('[aria-invalid]',el.form).forEach(f=>{f.removeAttribute('aria-invalid');f.removeAttribute('aria-errormessage')});
- }
+ if(el.form?.classList.contains('pickup'))pickupChanged(el.form,el);
 });
 window.addEventListener('pageshow',()=>{
  const consent=$('form.pickup #pickupTerms');
  if(consent){
   pickupTermsChecked=consent.checked;
-  $('button[type="submit"]',consent.form).disabled=!consent.checked;
-  if(!consent.checked)clearDraft(consent.form);
+  reflectDate(consent.form);
+  refreshPickup(consent.form);
+  clearDraft(consent.form);
  }
 });
 document.addEventListener('submit',e=>{if(e.target.matches('.pickup'))sendToWhatsApp(e)});
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return;
  const d=el.dataset;
+ if('speed' in d&&el.form){
+  if(!el.disabled&&d.speed!==(el.form.dataset.speed||'0')){
+   el.form.dataset.speed=d.speed;
+   $('#confirmed',el.form).checked=false;
+   pickupChanged(el.form,el);
+  }
+  return;
+ }
  if('day' in d){
   const date=$('#pickupDate',el.form);
   date.value=quickDate(Number(d.day));date.dispatchEvent(new Event('input',{bubbles:true}));
+ }
+ // On the booking page, keep the dock action in sync with the active request.
+ if(inline&&el.matches('nav.dock .chat')&&$('#pickupService',inline)?.value){
+  e.preventDefault();
+  const form=$('form.pickup',inline),submit=$('button[type="submit"]',form);
+  if(submit.disabled){
+   const target=$('#pickupTerms',form).checked?$('#confirmed',form):$('#pickupTerms',form);
+   target.focus({preventScroll:true});
+   target.scrollIntoView({block:'center'});
+  }else form.requestSubmit(submit);
+  return;
  }
  if(el.href?.startsWith(C.whatsapp)){
   if(el.closest('[data-handoff]'))track('whatsapp_draft_reopened',{page});
@@ -463,8 +589,10 @@ window.addEventListener('pageshow',e=>{
   if(inline){
    const local=$('#locality',inline);
    local.value=area;
+   if(local.dataset.previous!==local.value)$('#confirmed',local.form).checked=false;
+   local.dataset.previous=local.value;
    clearDraft(local.form);
-   reflectDate(local.form);updateChat();
+   reflectDate(local.form);refreshPickup(local.form);updateChat();
   }
  }
 });

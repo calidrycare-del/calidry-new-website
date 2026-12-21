@@ -39,16 +39,16 @@ const hero=(tag,a,photo,i)=>{
  const prices=[
   'Saree ₹330 · Pattu ₹396', 'Gown ₹900 · Lehenga ₹1,020', 'Two-piece suit ₹450',
   'Wash &amp; Press ₹4/sq ft · Dry clean ₹5/sq ft', 'Blankets and duvets ₹195/kg', 'Sneakers ₹480 per pair',
-  '24-hour Wash &amp; Fold ₹157.50/kg', 'Small bag ₹350 · Small leather bag ₹500'
+  'Priority Wash &amp; Fold · 24 hours · ₹210/kg', 'Small bag ₹350 · Small leather bag ₹500'
  ];
  const main=i===6?'<a class="btn gold" href="tel:+917301818183">Call to check availability</a>':book(item.slug,'Request '+labels[i]+' pickup');
  const extra=i===5?'<a class="textlink" href="'+photoUrl+'" target="_blank" rel="noopener">Send a photo</a>':'';
- const info=i===6?'Call before pickup to confirm the return time.':item.turnaround+' · Free pickup within 10 km of Padivattom';
+ const info=i===6?'Call to confirm the price and return time before booking.':item.turnaround+' · Free pickup within 10 km of Padivattom';
  return `<header class="wrap cjhero careTop"><div><p class="cjcap">${tag}</p><h1>${escape(a.title)}</h1>
  <div class="carePrice">${prices[i]}</div><div class="careTime">${info}</div><div class="careActions">${main}${extra}</div>
  </div>${pic(photo,'eager',photoAlt[photo])}</header>`;
 };
-const calc=`<section class="cjestimate" id="estimate"><div><p class="cjcap">Standard rates</p><h2>Estimate your laundry bill</h2><p>Add items by service. We’ll confirm the weight, care method and final price at pickup. Express fees and individually quoted work are excluded.</p></div><div><form id="cjcalc"><label>Service and item<select id="cjitem">${S.map((s,i)=>s.groups.length?`<optgroup label="${escape(s.name)}">${entries.filter(e=>e.service===i&&e.rate).map(e=>`<option value="${e.key}" data-rate="${e.rate}" data-unit="${e.unit}" data-service="${s.slug}" data-name="${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)}">${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)} · ₹${e.rate}${e.unit?' / '+e.unit:''}</option>`).join('')}</optgroup>`:'').join('')}</select></label><div class="cjqty"><label><span id="cjunit">Weight in kg</span><input id="cjnum" type="number" value="1" min="0.01" step="0.01" max="99999" required></label><button class="btn gold" type="submit">Add item</button></div></form><ul id="cjlines"></ul><p class="cjtotal" aria-live="polite">Estimate <output id="cjsum">₹0</output></p><div class="cjcta">${book('')}</div><noscript>Use the price list above to add up your items.</noscript></div></section>`;
+const calc=`<section class="cjestimate" id="estimate"><div><p class="cjcap">Standard rates</p><h2>Estimate your laundry bill</h2><p>Add items by service. We’ll confirm the weight, care method and final price at pickup. You can check Express and Priority prices when you book. Items that need a quote are excluded.</p></div><div><form id="cjcalc"><label>Service and item<select id="cjitem">${S.map((s,i)=>s.groups.length?`<optgroup label="${escape(s.name)}">${entries.filter(e=>e.service===i&&e.rate).map(e=>`<option value="${e.key}" data-rate="${e.rate}" data-unit="${e.unit}" data-service="${s.slug}" data-name="${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)}">${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)} · ₹${e.rate}${e.unit?' / '+e.unit:''}</option>`).join('')}</optgroup>`:'').join('')}</select></label><div class="cjqty"><label><span id="cjunit">Weight in kg</span><input id="cjnum" type="number" value="1" min="0.01" step="0.01" max="99999" required></label><button class="btn gold" type="submit">Add item</button></div></form><ul id="cjlines"></ul><p class="cjtotal" aria-live="polite">Estimate <output id="cjsum">₹0</output></p><div class="cjcta">${book('')}</div><noscript>Use the price list above to add up your items.</noscript></div></section>`;
 const {locations}=require('./data.json');
 const esc=escape;
 const photograph=(n,priority=false,card=false)=>{
@@ -117,7 +117,7 @@ posts.forEach((a,i)=>{
 });
 decisions.forEach((a,i)=>{
  const slug=guidePath(i),photo='guide-'+['saree','bridal','suit','curtains','duvet','sneakers','express','bags'][i];
- const body=hero('<a href="/services/">Services</a> / Kochi',a,photo,i)+`<div class="wrap cjbody"><article><p class="careSummary">${escape(a.description)}</p><h2>${i===6?'Express charges':'Standard prices'}</h2><dl class="cjprices">${a.rates.map(([name,cost])=>`<div><dt>${escape(name)}</dt><dd>${escape(cost)}</dd></div>`).join('')}</dl>${sections(a.sections)}<a class="textlink" href="/pricesandservices/${i===6?'':'#'+a.service.slice(1)}">View all prices</a></article><div>${booking(a.service,i===6)}</div></div>`+related([[32,16,3],[27,18,3],[3,4,10],[26,7,13],[31,9,7],[24,25,19],[10,2,6],[29,13,1]][i]);
+ const body=hero('<a href="/services/">Services</a> / Kochi',a,photo,i)+`<div class="wrap cjbody"><article><p class="careSummary">${escape(a.description)}</p><h2>${i===6?'Express and Priority charges':'Standard prices'}</h2><dl class="cjprices">${a.rates.map(([name,cost])=>`<div><dt>${escape(name)}</dt><dd>${escape(cost)}</dd></div>`).join('')}</dl>${sections(a.sections)}<a class="textlink" href="/pricesandservices/${i===6?'':'#'+a.service.slice(1)}">View all prices</a></article><div>${booking(a.service,i===6)}</div></div>`+related([[32,16,3],[27,18,3],[3,4,10],[26,7,13],[31,9,7],[24,25,19],[10,2,6],[29,13,1]][i]);
  page(slug,a.title+' | Calidry',a.description,body,photo);
  metadata[slug]={title:a.title,service:true,photo,context:a.service};
 });

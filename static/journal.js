@@ -32,7 +32,7 @@
   });
   const services=[...new Set([...items.values()].map(i=>i.service))];
   book.dataset.book=services.join(',');
-  window.calidryQuote=services.length?{lines,total:price(sum/100),services:services.join(',')}:null;
+  window.calidryQuote=services.length?{lines,paise:sum,total:price(sum/100),services:services.join(',')}:null;
   book.textContent=services.length?'Request pickup for these items':defaultLabel;
   byId('sum').textContent=price(sum/100);
  }

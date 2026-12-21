@@ -279,32 +279,32 @@
   },
   {
     "slug": "express-laundry-service-kochi",
-    "title": "24-hour and 48-hour express laundry in Kochi",
-    "description": "See sample express rates by service. Call Calidry to confirm garment eligibility, collection and the exact return time before relying on express delivery.",
+    "title": "Express and Priority laundry in Kochi",
+    "description": "Compare 48-hour Express and 24-hour Priority prices in Kochi. Call Calidry to check which items qualify and agree on a return time before pickup.",
     "service": "/washandfold",
     "rates": [
       [
-        "24-hour Wash & Fold",
-        "₹157.50 / kg"
+        "Priority · 24-hour Wash & Fold",
+        "₹210 / kg"
       ],
       [
-        "24-hour Steam Press, shirt",
+        "Priority · 24-hour Steam Press, shirt",
         "₹56"
       ],
       [
-        "24-hour Wash & Press, shirt",
+        "Priority · 24-hour Wash & Press, shirt",
         "₹120"
       ],
       [
-        "48-hour Wash & Press, shirt",
+        "Express · 48-hour Wash & Press, shirt",
         "₹90"
       ],
       [
-        "24-hour dry cleaning, saree",
+        "Priority · 24-hour dry cleaning, saree",
         "₹660"
       ],
       [
-        "48-hour dry cleaning, saree",
+        "Express · 48-hour dry cleaning, saree",
         "₹495"
       ]
     ],
@@ -312,19 +312,20 @@
       {
         "heading": "Call to confirm your deadline",
         "paragraphs": [
-          "Call +91 73018 18183 before collection. Give us the pickup address, item count, service and latest acceptable return time. Express requires phone confirmation. Sending a WhatsApp request alone won’t reserve a slot."
+          "Call +91 73018 18183 with your pickup address, item count and deadline. Express and Priority both need phone confirmation. Agree on the price and return time before ticking the box in the pickup form. A WhatsApp request alone won’t reserve a slot."
         ]
       },
       {
-        "heading": "Check which upgrade applies",
+        "heading": "When 48 hours is standard",
         "paragraphs": [
-          "Wash & Fold offers a 24-hour option at 50% extra. For Steam Press, the 24-hour rate is twice the standard price. Both services already include 48 hours within their standard windows."
+          "Wash & Fold and Steam Press take 48 hours as standard. For a 24-hour return, Priority doubles the price. Wash & Fold goes from ₹105 to ₹210 per kg. Pressing a shirt goes from ₹28 to ₹56."
         ]
       },
       {
-        "heading": "Other eligible items",
+        "heading": "When a 48-hour deadline matters",
         "paragraphs": [
-          "For eligible Wash & Press and dry cleaning items, 48-hour service adds 50% and 24-hour service doubles the standard charge. We’ll check the item and available timing with you. Darning has no express option. If only one piece is urgent, ask us to price that piece separately."
+          "Wash & Press and Home Care usually take 2–3 days. If you need your items back within 48 hours of pickup, call to agree on that deadline with Express. It costs 50% extra. For a shirt, that’s ₹90 for Wash & Press, compared with ₹60 at the standard rate.",
+          "Dry Cleaning, Shoe Laundry and Bag Care can also qualify for Express or Priority. We’ll check the condition of your items first. Stain Removal and Darning are Standard only."
         ]
       }
     ]

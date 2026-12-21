@@ -30,7 +30,7 @@ const guides=['Everyday clothes, washed and folded','Sarees, suits and delicate 
 const entries=[];
 for(const [i,s] of S.entries()){
  s.tip=guides[i];
- s.times=i===8?[]:[0,2].includes(i)?[24]:[24,48];
+ s.times=['stainremoval','darning'].includes(s.slug)?[]:s.turnaround==='48 hours'?[24]:[48,24];
  s.picks=[];
  const add=(item,group,rate,unit='',descr=item)=>{
    let key=entries.length;entries.push({key,service:i,item,group,rate,unit,descr});
@@ -76,7 +76,17 @@ const directory=`<div class="selector">
  <div class="area-list">${locations.map(a=>`<a data-book-area="${a}" href="${bookingLink}?area=${encodeURIComponent(a)}">${a}</a>`).join('')}</div>
  <div class="new-place" hidden><p>This area isn’t listed. Ask us to check your address.</p><a class="textlink" href="${C.whatsapp}?text=Hi" target="_blank" rel="noopener">Check on WhatsApp</a></div>
  </div>`;
-const compact=S.map(({slug,name,tip,turnaround})=>({slug,name,tip,turnaround}));
+// Booking cards use the same rates and return times as the public price list.
+const samples={washandfold:['Wash & Fold','Price per kg'],drycleaning:['Shirt','Example · 1 shirt'],
+ steampress:['Shirt','Example · 1 shirt'],shoecare:['Sneakers','Example · 1 pair of sneakers'],
+ washandpress:['Shirt','Example · 1 shirt'],homecare:['Bed Sheet · Double','Example · 1 double sheet (dry clean)'],
+ bagcare:['Bag','Example · 1 small bag']};
+const compact=S.map(({slug,name,tip,turnaround,times,picks})=>{
+ const [item,example]=samples[slug]||['','After inspection'];
+ const rate=item?entries[picks.find(k=>entries[k].item===item)].rate:null;
+ const range=turnaround==='48 hours'?[2]:turnaround.split(',')[0].match(/\d+/g).map(Number);
+ return {slug,name,tip,turnaround,times,example,rate,days:[range[0],range.at(-1)]};
+});
 fs.writeFileSync('dist/catalog.js',`const catalog=${JSON.stringify({services:compact,locations,contact:C,photoAlt:Object.fromEntries(Object.entries(photoAlt).filter(([key])=>/^(service|process)-/.test(key)))})};\n`);
 const footer=`<footer><div class="wrap footgrid"><div>${logo}<p>We do laundry, you do life!</p></div><div><strong>Visit Calidry</strong>${external(C.maps,address)}${phone}<a href="mailto:${C.email}">${C.email}</a></div>
 <div><strong>Explore</strong><a href="/aboutus/">About us</a><a href="/serviceareas/">Pickup areas</a><a href="/contact/">Contact us</a><a href="/blog/">Blog</a></div>
@@ -132,7 +142,7 @@ const flow=`<section class="explain" id="process"><div class="wrap pad dual"><di
 const {shop,proof,pageTop}=require('./reviews.cjs')({icon,external,C,eyebrow,intro,book});
 const help=`<section class="pale"><div class="wrap pad dual faq"><div>${eyebrow('Pickup & delivery')}<h2>Before we come by.</h2>${ask('Ask us on WhatsApp')}</div><div>
 ${faq('Is pickup free in my area?',`Pickup and delivery are free within 10 km of our Padivattom store. We’ll confirm your exact address. <button class="textlink" data-area>Check your area</button>`)}
-${faq('Can I get my clothes back tomorrow?',`24-hour Wash &amp; Fold is ₹157.50/kg. Express timing needs a call before collection. ${phone}`)}
+${faq('Can I get my clothes back tomorrow?',`Priority Wash &amp; Fold costs ₹210/kg for a 24-hour return after pickup. Call to confirm availability and price before booking. ${phone}`)}
 ${faq('When do I pay?','Pay by cash or UPI when we deliver.')}
 <a href="/help/" class="textlink">All questions</a></div></div></section>`;
 page('','Laundry, Dry Cleaning & Shoe Care in Kochi | Calidry','Compare laundry, dry cleaning and shoe cleaning prices in Kochi. Book free pickup and delivery within 10 km of Calidry in Padivattom.',hero+shortlist+flow+proof+help);
@@ -170,13 +180,13 @@ const rateSection=(i)=>{
  return `<details class="foldout price-set" name="price" data-group="${s.slug}" id="${s.slug}"><summary>${thumb(s)}<span class="keytext">${s.name}<small>${timing(s)}</small></span><span class="price-sample">${priceLabels[i]}</span>${icon('chev')}</summary><div class="ratebody">
  ${prices(s,i)}${s.slug==='shoecare'?'<p class="fine">For sports shoes or delicate materials, send a photo to confirm the right care and price.</p>':''}<div class="inline-links">${book(s.slug)}${s.groups.length?`<a class="textlink" href="/${s.slug}/">${s.slug==='shoecare'?'Shoe cleaning & pickup':'Service details'}</a>`:quote(s)}</div></div></details>`
 };
-const rush='Call us before collection to confirm express service. Wash & Fold takes 24 hours for 50% extra. Steam Press takes 24 hours at twice the standard price. Other eligible services take 24 hours at twice the price or 48 hours for 50% extra. Express is unavailable for darning.';
+const rush=faqs.find(q=>q.q==='Do you offer express service?').a;
 page('pricesandservices','Laundry Prices & Services in Kochi | Calidry','Compare Kochi laundry prices by kg, dry cleaning per garment and shoe laundry per pair. Estimate your total and check return times before pickup.',
 `<section class="wrap pad guide-layout pricing-layout"><div class="sticky-intro">${intro('Pricing','What’s in your bag?','Search by item or choose a service.')}${search('rateSearch','Search shirts, sarees, sneakers…')}<p class="sr-only" id="matchCount" role="status"></p></div>
-<div class="choice-list"><div id="rushInfo" hidden><b>Need express service?</b><p>24-hour Wash &amp; Fold costs ₹157.50/kg. Other items have different rates. Call before pickup to confirm availability.</p><div class="inline-links"><a class="btn gold" href="tel:+917301818183">Check by phone</a><a class="textlink" href="/care/express-laundry-service-kochi/">Express prices</a></div></div>${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
+<div class="choice-list"><div id="rushInfo" hidden><b>Need it sooner?</b><p>${rush}</p><div class="inline-links"><a class="btn gold" href="tel:+917301818183">Check by phone</a><a class="textlink" href="/care/express-laundry-service-kochi/">Express &amp; Priority prices</a></div></div>${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
 <section class="mint"><div class="wrap dual pad faq"><div><h2>No need to weigh it.</h2><p class="lead">We’ll check the items at collection and confirm the price. Pay by cash or UPI on delivery.</p></div><div>
 ${faq('How much is pickup?','Pickup and delivery are free within 10 km of Padivattom. We’ll confirm the distance for your address.')}
-${faq('How much is express service?',rush+' '+phone)}
+${faq('How much do Express and Priority cost?',rush+' '+phone)}
 ${faq('Can I send different items together?','Yes. Clothes, shoes and bags can all go in one pickup request. We’ll check which care each item needs.')}</div></div></section>`);
 const answers=[
  ['Do I need to know the weight?','No. We’ll weigh your laundry at pickup. For a 5–10 kg Wash & Fold load, your items are handled separately.'],
@@ -211,7 +221,8 @@ const shoeQuestions=[
 const shoeEnquiry=`<div class="shoe-enquiry"><p>Unsure about a stain or a delicate finish? Show us the pair and the mark in daylight.</p>${ask('Send a photo on WhatsApp','Hello Calidry, I’d like a shoe cleaning assessment. I’ll attach a photo of the pair and a close-up of the mark. Can you confirm the price and return time?')}</div>`;
 for(const [i,s] of S.entries()){
  const isShoe=s===shoe;
- const express=s.times.map(h=>`${h} hours at ${i===0||h===48?'50% extra':'twice the standard price'}`).join(' or ');
+ const express=s.times.map(h=>h===48?'Express (48 hours, 50% extra)':'Priority (24 hours, twice the standard price)').join(' or ');
+ const deadline=['washandpress','homecare'].includes(s.slug)?' Standard is an estimate of 2–3 days. With Express, we agree a 48-hour return time by phone.':'';
  const hasRate=s.groups.length>0;
  const showPrice=hasRate?(s.picks.length===1?prices(s,i):s.groups.map(g=>{
  const table=prices({...s,groups:[g],note:''},i);
@@ -224,7 +235,7 @@ for(const [i,s] of S.entries()){
  const careInfo=`<div class="care">${s.steps.map(t=>`<p>${icon('tick')}${t}</p>`).join('')}</div>`;
  const priced=`<div><h2>${isShoe?'Shoe cleaning prices':hasRate?'Prices':'How we quote'}</h2>${showPrice}${!hasRate?`<div class="inline-links">${quote(s)}</div>`:''}</div>`;
  const about=`<div><h2>What’s included</h2>${careInfo}</div>`;
- const questions=`<div>${isShoe?shoeQuestions:''}${faq(...answers[i])}${express?faq('Can I get it back sooner?',`For eligible items, request ${express}. Call before collection to confirm. ${phone}`):''}${faq('When do I pay?','Pay by cash or UPI when we deliver. There’s no payment to request a pickup.')}</div>`;
+ const questions=`<div>${isShoe?shoeQuestions:''}${faq(...answers[i])}${express?faq('Can I get it back sooner?',`For eligible items, request ${express}.${deadline} Call to confirm availability and price before booking. ${phone}`):faq('Can I get it back sooner?','We offer Standard only for this service. We’ll check your item before confirming a price and return date.')}${faq('When do I pay?','Pay by cash or UPI when we deliver. There’s no payment to request a pickup.')}</div>`;
  const relevant=reviews.find(r=>r.service===s.slug);
  const endorsement=relevant?`<blockquote>“${relevant.text}”<cite>${external(relevant.url,relevant.name+' · Google')}</cite></blockquote>`:'';
  const title=(serviceTitles[s.slug]||s.name+' in Kochi')+' | Calidry';
@@ -239,18 +250,17 @@ for(const [i,s] of S.entries()){
 const journey=[['collect','Collection','We confirm a pickup time and meet you at your home or office. Check your pockets and keep special-care items separate.'],['check','Inspection','We check care labels, seams and stains. Tell us about delicate embroidery, tricky marks or special requests.'],['clean','Cleaning','Fabric, colour and condition guide the treatment. We sort lights and darks and choose a suitable wash or specialist treatment.'],['return','Delivery','We fold or hang your items, pack them and bring them back at the agreed time. Pay by cash or UPI.']];
 const walk=`<section class="wrap pad dual journey"><div>${eyebrow('Inside Calidry')}<h2>From pickup<br>to delivery.</h2>${journey.map(([id,t,p],i)=>`<details name="stage"${i?'':' open'} data-stage="${id}"><summary>${t}${icon('plus')}</summary><div class="answer">${p}</div></details>`).join('')}</div>${img('process-collect',photoAlt['process-collect'],'feature',true)}</section>`;
 page('howwework','How laundry pickup works in Kochi | Calidry','See how our Padivattom team handles collection, cleaning, packing and delivery.',
- artIntro('How it works','We do laundry,<br>you do life!','Choose a service, locality and pickup date. Send your request on WhatsApp. We’ll arrange a time with you.',highlights,'pickup-folded-shirt',photoAlt['pickup-folded-shirt'])+`<div class="mint">${walk}</div>`+help);
+ artIntro('How it works','We do laundry,<br>you do life!','Choose a service, return speed, area and pickup date. Call first for Express or Priority, then request pickup on WhatsApp.',highlights,'pickup-folded-shirt',photoAlt['pickup-folded-shirt'])+`<div class="mint">${walk}</div>`+help);
 page('aboutus','About our Padivattom laundry | Calidry','Two cousins started Calidry in Kochi in 2021. Meet the laundry service behind your doorstep pickup.',
  artIntro('About Calidry','Two cousins.<br>One local laundry.','In 2021, two cousins in Kochi started Calidry to take one weekly chore off their neighbours’ hands. Today our Padivattom team handles everything from everyday cottons to silk sarees, shoes and repairs.',`<div class="actions"><a class="btn navy" href="/contact/">Visit our store</a><a href="/services/" class="textlink">Our services</a></div>`,'care-closeup',photoAlt['care-closeup'])+`<div class="mint">${walk}</div>`+proof);
 page('reviews','Customer reviews | Calidry Kochi','See ten selected five-star Google Maps reviews and customer photos from Calidry in Padivattom, Kochi.',pageTop+areaBar);
-faqs.find(q=>q.q==='Do you offer express service?').a=rush;
-faqs.find(q=>q.q==='When will my items come back?').a='Return times vary by service, from 1–2 days for Wash & Fold to 7–8 days for darning. See <a href="/pricesandservices/">prices and times</a> for each service.';
+faqs.find(q=>q.q==='When will my items come back?').a+=' See <a href="/pricesandservices/">prices and times</a> for each service.';
 faqs.push({q:'How much is shoe laundry in Kochi?',a:`Sneakers cost ₹${shoePrice('Sneakers')} per pair. See <a href="/shoecare/#options">shoe laundry prices</a> for sandals, formal shoes and high boots. Standard turnaround is ${shoe.turnaround}.`});
 page('help','Laundry pickup & care help | Calidry Kochi','Get answers about our services, turnaround, prices, care instructions and payments.',`<section class="wrap pad dual helpdesk"><div>${intro('Help centre','How can we help?','Ask the team in Padivattom or open a question below.')}<div class="actions">${wa}${phone}</div></div><div>${faqs.concat([{q:'Can I send undergarments?',a:undergarmentPolicy},{q:'What if I don’t know the weight?',a:'You can request a pickup without weighing anything. We’ll confirm the weight with you.'}]).map(({q,a})=>faq(q,a)).join('')}</div></section>`);
 page('serviceareas','Pickup areas in Kochi | Calidry','Check laundry and shoe pickup in Edappally, Kakkanad, Kaloor and nearby areas. Free pickup and delivery within 10 km of our Padivattom store in Kochi.',`<section class="wrap pad dual areas"><div>${intro('Pickup areas','Choose your pickup area','Select a locality to start your request. Pickup and delivery are free within 10 km of our Padivattom store. We’ll confirm your exact address on WhatsApp.')}${shop}</div><div id="inlineArea">${directory}<a class="textlink" href="/shoecare/">Shoe laundry prices and pickup</a></div></section>`);
 page('contact','Contact Calidry | Padivattom, Kochi','Call, visit or message Calidry for laundry pickup in Kochi.',`<section class="wrap pad dual contact"><div>${intro('Contact us','Let’s talk laundry.')}<p class="lead">${address}</p><div class="contacts">${external(C.maps,icon('pin')+'Get directions')}${phone}${ask()}<a href="mailto:${C.email}">${C.email}</a>${external(C.instagram,'Instagram')}</div>${book()}</div>${shop}</section>`);
 page('scheduleourservices','Request a laundry pickup in Kochi | Calidry','Request a pickup on WhatsApp with your service, locality and date. No upfront payment.',
- `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose your service, locality and date. We’ll confirm the pickup time on WhatsApp.')}${img('pickup-laundry-bag',photoAlt['pickup-laundry-bag'],'feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><form action="${C.whatsapp}" method="get" target="_blank" rel="noopener noreferrer"><input type="hidden" name="text" value="${new URL(C.pickupWhatsapp).searchParams.get('text').replaceAll('&','&amp;').replaceAll('"','&quot;')}"><label class="pickup-consent"><input type="checkbox" id="pickupTerms" required checked autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label><button type="submit" class="btn gold">Request a pickup on WhatsApp</button></form></div></section>`);
+ `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose a service, return speed, pickup area and date. We’ll confirm your pickup time on WhatsApp.')}${img('pickup-laundry-bag',photoAlt['pickup-laundry-bag'],'feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><form action="${C.whatsapp}" method="get" target="_blank" rel="noopener noreferrer"><input type="hidden" name="text" value="${new URL(C.pickupWhatsapp).searchParams.get('text').replaceAll('&','&amp;').replaceAll('"','&quot;')}"><label class="pickup-consent"><input type="checkbox" id="pickupTerms" required checked autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label><button type="submit" class="btn gold">Request a pickup on WhatsApp</button></form></div></section>`);
 for(const [slug,title,key] of [['termsandconditions','Terms & Conditions','terms'],['privacypolicy','Privacy Policy','privacy']]){
  page(slug,title+' | Calidry',title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro('Calidry',title)}${content[key]}</article>`);
 }

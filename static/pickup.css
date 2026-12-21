@@ -82,3 +82,155 @@
 @media(max-width:900px){.cdChoice{bottom:calc(var(--dock) + 5px);padding:14px 16px}}
 @media(max-height:480px){.cdChoice{max-height:54svh;overflow:auto}}
 .pickup .date-shortcuts{z-index:1}
+
+/* Water Rise return options on the pickup page and in the booking dialog. */
+.booking .feature{object-position:center 28%}
+#inlineBook{min-width:0}
+.pickup{gap:15px}
+.speedtop,.verifytop{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.speedtop{margin-bottom:9px;line-height:1.3}
+.speedtop small{color:var(--slate);font-size:.8rem}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.9vw,11px)}
+.tier{border-radius:16px;border:1px solid transparent;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;height:144px;isolation:isolate;overflow:hidden;color:var(--navy);background:var(--bg);transition:transform .3s,box-shadow .25s;line-height:1.28}
+.tier:nth-child(1){--bg:#eff2fc;--water:#b8ceff;--rim:#272e67;--glyph:#181946}
+.tier:nth-child(2){--bg:#d9f9ee;--water:#82eac8;--rim:#06795b;--glyph:#00664d}
+.tier:nth-child(3){--bg:#fff3cb;--water:#ffcf3a;--rim:#c57d04;--glyph:#a55003}
+.tier .glyph{display:grid;place-items:center;width:40px;height:39px;margin-bottom:3px;color:var(--glyph);position:relative}
+.tier .glyph svg{width:34px;height:34px;stroke-width:1.9}
+.tier b{font-size:1rem;letter-spacing:-.025em}
+.tier span.time{font-size:.84rem}
+.tier strong{font-size:1.12rem;margin-top:3px}
+.tier .dot{position:absolute;right:10px;top:10px;width:13px;height:13px;border-radius:50%;border:1.5px solid #80859b;display:grid;place-items:center}
+.dot svg{width:11px;height:11px;stroke-width:3;display:none}
+.tier[aria-pressed=true]{border-color:var(--rim);box-shadow:inset 0 0 0 1px var(--rim),0 5px 11px #18194612;transform:translateY(-2px)}
+.tier[aria-pressed=true] .dot{border-color:var(--rim);background:var(--rim);color:white}
+.tier[aria-pressed=true] .dot:after{content:'';width:4px;height:4px;border-radius:50%;background:white}
+.tier.confirmed .dot:after{display:none}
+.tier.confirmed .dot svg{display:block}
+.tier:disabled{background:#f1f3f6;color:#687083;cursor:not-allowed}
+.tier:disabled strong,.tier .quote{font-size:.83rem}
+.tier:disabled .glyph{color:#858ba1}
+.tier:disabled .dot{border:0;top:12px;background:#848b9f;border-radius:2px;width:10px;height:8px}
+.tier:disabled .dot:before{content:'';width:8px;height:6px;box-sizing:border-box;border:1.5px solid #848b9f;border-bottom:0;position:absolute;top:-5px;border-radius:5px 5px 0 0}
+.tier:disabled .liquid{display:none}
+.liquid{position:absolute;left:1px;right:1px;bottom:1px;height:100%;z-index:-1;transform:translateY(91%);transition:transform .72s cubic-bezier(.2,.88,.24,1)}
+.tier[aria-pressed=true] .liquid{transform:translateY(36%)}
+.liquid svg{width:205%;height:100%;stroke:none;fill:var(--water);position:absolute;top:-10px;left:0;transform:translateX(-20%)}
+.liquid svg:first-child{opacity:.53;top:-16px;transform:translateX(-38%)}
+.liquid i{position:absolute;border-radius:50%;border:1.3px solid white;opacity:0;bottom:27%;width:8px;height:8px;left:6%}
+.liquid i:nth-child(4){left:88%;width:5px;height:5px;bottom:49%}
+.liquid i:nth-child(5){left:10%;width:5px;height:5px;bottom:20%}
+.tier[aria-pressed=true] .liquid svg{animation:cd-flow .92s ease-out}
+.tier[aria-pressed=true] .liquid svg:first-child{animation:cd-flowBack .95s ease-out}
+.tier[aria-pressed=true] .liquid i{animation:cd-bubbles 1s .07s ease-out}
+.tier[aria-pressed=true] .liquid i:last-child{animation-delay:.28s}
+.tier[aria-pressed=true] strong{animation:cd-price .44s}
+.tier:nth-child(2)[aria-pressed=true] .glyph{animation:cd-dash .68s}
+.tier:nth-child(3)[aria-pressed=true] .glyph{animation:cd-charge .72s}
+.tier:first-child[aria-pressed=true] .glyph svg path{transform-origin:50% 50%;animation:cd-spin .85s ease-out}
+.tier[aria-pressed=true] .glyph:before,.tier[aria-pressed=true] .glyph:after{content:'';position:absolute;opacity:0}
+.tier:nth-child(2)[aria-pressed=true] .glyph:before{left:-15px;width:15px;height:2px;background:#20bc90;box-shadow:-5px 6px #20bc90,-1px -6px #20bc90;animation:cd-wake .7s}
+.tier:nth-child(3)[aria-pressed=true] .glyph:after{height:55px;width:55px;border-radius:50%;background:repeating-conic-gradient(#f6ac00 0deg 6deg,transparent 6deg 45deg);mask:radial-gradient(transparent 45%,black 46%);animation:cd-sparks .72s}
+@keyframes cd-flow{from{transform:translateX(-49%)}to{transform:translateX(-20%)}}
+@keyframes cd-flowBack{from{transform:translateX(0)}to{transform:translateX(-38%)}}
+@keyframes cd-bubbles{30%{opacity:.92}to{transform:translate(4px,-57px);opacity:0}}
+@keyframes cd-spin{from{transform:rotate(-330deg)}}
+@keyframes cd-dash{25%{transform:translateX(-9px)}55%{transform:translateX(10px)}}
+@keyframes cd-wake{30%{opacity:1;transform:translateX(-12px)}80%{transform:translateX(21px)}}
+@keyframes cd-charge{32%{transform:scale(1.32) rotate(-9deg);filter:drop-shadow(0 1px 6px #ffc332)}65%{transform:scale(.94) rotate(5deg)}}
+@keyframes cd-sparks{from{transform:scale(.5)}42%{opacity:1}to{transform:scale(1.46) rotate(16deg);opacity:0}}
+@keyframes cd-price{50%{transform:scale(1.1)}}
+@keyframes cd-slide{from{opacity:0;transform:translateY(-6px)}}
+#callPanel{margin-top:12px;padding:11px 14px 13px;border-radius:15px;background:#e0f8ef;animation:cd-slide .28s}
+#callPanel[data-tier="2"]{background:#fff4d1}
+#callPanel.done{background:#e3f7ee}
+.verifytop{font-size:.94rem}
+#call{display:flex;align-items:center;justify-content:center;gap:6px;background:white;font-weight:700;min-height:38px;border:1px solid #14194120;border-radius:50px;padding:5px 12px;font-size:.85rem}
+.verifytop+label{display:flex;align-items:center;gap:11px;margin-top:9px;padding-top:10px;border-top:1px solid #18194620;font-size:.91rem;font-weight:400;line-height:1.39}
+#confirmed{width:21px;height:21px;flex-shrink:0;accent-color:#08684f;margin:0}
+#policy{font-size:.84rem;line-height:1.4;color:var(--slate);margin:8px 0 0}
+#policy:empty{display:none}
+#speedgroup{min-width:0}
+.pickup :focus-visible{outline:3px solid #4f65b2;outline-offset:2px}
+@media(max-width:900px){
+ .booking .intro :is(.lead,.eyebrow){display:none}
+ .booking .intro h1{font-size:2rem;margin-bottom:17px}
+ .inner main>.booking:first-child{padding-top:19px;padding-bottom:120px}
+ .pickup{gap:12px}
+ .pickup .tier{height:128px;border-radius:14px}
+ .tier .glyph{height:32px;margin-bottom:2px}
+ .tier .glyph svg{width:29px;height:29px}
+ .tier .dot{right:7px;top:7px;width:11px;height:11px}
+ .tier b{font-size:clamp(.84rem,3.85vw,1rem)}
+ .tier .time{font-size:.8rem}
+ .tier strong{font-size:1.04rem}
+ .pickup .pickup-consent{min-height:32px;font-size:.91rem}
+ #inlineBook{scroll-margin-top:85px}
+}
+@media(max-width:365px){.tier:disabled strong,.tier .quote{font-size:.72rem}.tier .dot{right:5px}.tier .glyph svg{width:25px}#call{padding:6px;font-size:.77rem}.verifytop{font-size:.82rem}#callPanel{padding-inline:10px}.speedtop small{font-size:.71rem}}
+@media(prefers-reduced-motion:reduce){.pickup *,.pickup *::before,.pickup *::after{animation:none!important;transition:none!important}}
+.tier:disabled{opacity:1;background:#f1f2f5;color:#5f667e}
+.pickup button.btn:disabled{opacity:1}
+#callPanel #confirmCopy{font-size:.92rem}
+@media(max-width:900px){
+ .inner main#main>.booking .pickup{gap:11px}
+ .tier .time{line-height:1.25}
+ .booking .pickup .footnote{font-size:.79rem}
+}
+#speedgroup[hidden],#callPanel[hidden]{display:none!important}
+.pickup #callPanel{margin:0}
+.pickup .tier{height:128px;gap:3px}
+.tier strong{margin-top:0}
+.tier .glyph{margin-bottom:0;height:33px}
+.tier .liquid{transform:translateY(96%)}
+.tier:disabled{background:#f4f5f8;color:#656a7b}
+.tier:disabled .time{display:none}
+.tier:disabled strong{margin-top:7px}
+#policy{font-size:.83rem;margin-top:7px}
+#call{min-height:44px}
+#speedgroup{animation:cd-slide .2s}
+.pickup #localHint{margin-top:-8px}
+#callPanel.done{background:#f0f8f5}
+#callPanel.done .verifytop{display:none}
+#callPanel.done label{margin:0;border:0;padding:0;min-height:32px}
+@media(max-width:900px){
+ .pickup .tier{height:113px}
+ .pickup .tier .glyph{height:28px}
+ .pickup .tier .glyph svg{width:26px;height:26px}
+ .booking .intro h1{font-size:1.82rem;margin-bottom:14px}
+ .booking .pickup .select,.booking .pickup input[type=date]{margin-top:5px}
+ .inner main#main>.booking:first-child{padding-top:15px}
+ .booking .pickup #callPanel{padding:9px 12px}
+ .booking .pickup .verifytop+label{padding-top:8px;margin-top:5px}
+ .booking .pickup .done .verifytop+label{padding:0;margin:0}
+ .speedtop small{font-size:.77rem}
+}
+@media(max-width:375px){.speedtop b{font-size:.93rem}.speedtop small{font-size:.72rem}.tier:disabled strong{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){#speedgroup{animation:none}}
+.pickup #returnEstimate{margin:-3px 0 0;font-size:.94rem;line-height:1.4;color:var(--darkmint);font-weight:600}
+.pickup #returnEstimate:empty{display:none}
+.pickup #call{text-decoration:none;color:var(--navy)}
+.pickup #call svg{width:1.15rem;height:1.15rem}
+.pickup #example{max-width:100%;text-wrap:balance}
+.pickup .tier{min-width:0;padding:2px}
+.pickup .tier strong{max-width:100%;overflow-wrap:anywhere;line-height:1.15}
+.pickup .tier strong.long-rate{font-size:clamp(.73rem,3vw,.94rem)}
+.pickup .tier strong.very-long{font-size:.73rem}
+.pickup .tier:disabled{color:#5b6172;-webkit-text-fill-color:currentColor}
+.pickup .tier:disabled .dot{right:7px}
+.pickup .verifytop+label{cursor:pointer}
+#sheetBody .pickup :is(input,button,select){scroll-margin-block:12px}
+@media(max-width:900px){
+ .booking #inlineBook{scroll-margin-top:82px}
+ .booking #inlineBook .pickup{padding-bottom:10px}
+ #sheetBody .pickup{gap:11px}
+ .pickup #callPanel{padding:9px 12px}
+ .pickup #callPanel:not(.done) .verifytop+label{padding-top:8px;margin-top:5px}
+}
+@media(max-width:350px){
+ .pickup .tiers{gap:5px}
+ .pickup .tier b{font-size:.81rem}
+ .pickup .tier .time{font-size:.76rem}
+ .pickup .tier:disabled strong{font-size:.68rem}
+ .pickup .tier strong.very-long{font-size:.66rem}
+}
