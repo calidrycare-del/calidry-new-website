@@ -24,8 +24,8 @@ const address='41/1487A1, Civil Line Road<br>Padivattom, Kochi 682024';
 const intro = (tag,title,copy='')=>`<div class="intro">${eyebrow(tag)}<h1>${title}</h1>${copy?`<p class="lead">${copy}</p>`:''}</div>`;
 const search=(id,hint)=>`<label class="search">${icon('search')}<input type="search" id="${id}" placeholder="${hint}" aria-label="${hint}" autocomplete="off"></label>`;
 const faq=(q,a)=>`<details><summary>${q}${icon('plus')}</summary><div class="answer">${a}</div></details>`;
-const items=['Wash & Fold','Saree','Shirt','Sneakers','Shirt','Bed Sheet · Double','','Bag',''];
-const units=['kg','saree','shirt','pair','shirt','double sheet','','small bag',''];
+const displayItem=item=>({'Saree Pattu':'Pattu saree','Pyjama Pant':'Pyjama pants','Table Cloth':'Tablecloth','Dhotis':'Dhoti','Vest':'Formal vest'}[item]||item);
+const rupees=value=>'₹'+value.toLocaleString('en-IN');
 const guides=['Everyday clothes, washed and folded','Sarees, suits and delicate garments','Already clean and ready to iron','Sneakers, sandals and formal shoes','Washed, pressed and ready to wear','Bed linen, curtains and soft toys','Marks that need specialist treatment','Everyday bags, leather and luggage','Holes, snags and frayed edges'];
 const entries=[];
 for(const [i,s] of S.entries()){
@@ -38,12 +38,16 @@ for(const [i,s] of S.entries()){
  };
  s.groups.forEach(g=>g.rows.forEach(([item,...rates])=>rates.forEach((cell,j)=>{
   const [rate,unit]=cell.split(' / ');
-  let label=g.columns?`${g.columns[j]} ${item.toLowerCase()}`:i===5?`${item} · ${g.title}`:item;
+  const label=g.columns?`${g.columns[j]} ${item.toLowerCase()}`:i===5?`${displayItem(item)} · ${g.title}`:displayItem(item);
   add(item,g.title,Number(rate),unit||(i===3?'pair':''),label);
  })));
  if(!s.picks.length)add(s.name,'Individual assessment',null);
- s.main=s.picks.find(k=>entries[k].item===items[i])??s.picks[0];
- s.example=entries[s.main].rate?`₹${entries[s.main].rate} / ${units[i]}`:'By assessment';
+ const priced=s.picks.map(k=>entries[k]).filter(e=>e.rate!==null);
+ const minimum=priced.reduce((a,b)=>!a||b.rate<a.rate?b:a,null);
+ s.main=minimum?.key??s.picks[0];
+ s.from=priced.length>1;
+ s.example=minimum?(i===5?'Curtains ':'')+(s.from?'from ':'')+rupees(minimum.rate)+(minimum.unit?'/'+minimum.unit:''):'By assessment';
+ s.example=s.example[0].toUpperCase()+s.example.slice(1);
 }
 const needs=[
   ['Everyday laundry','T-shirts, towels and daily wear',[0,4]],
@@ -64,10 +68,7 @@ const descriptions=[
 'From canvas totes to leather bags, we choose a cleaning method that suits the material.',
 'We assess small holes and frayed fabric, then quote for a repair.'
 ];
-const priceLabels=S.map((s,i)=> {const e=entries[s.main]; return e.rate===null||!i?s.example:['','Saree','Shirt','Sneakers','Shirt','Double sheet','','Small bag'][i]+' ₹'+e.rate});
-priceLabels[5]='Double sheet ₹'+Math.min(...S[5].picks.map(k=>entries[k]).filter(e=>e.item===items[5]).map(e=>e.rate))+'+';
-S[5].example=priceLabels[5];
-S[3].example='Sneakers '+S[3].example;
+const priceLabels=S.map(s=>s.example);
 const descriptionsShort=['Wash, dry and fold by weight','Care for silks and tailored pieces','Press clean clothes','Clean a pair by hand','Wash and iron individual pieces','Clean bedding and curtains','Treat a mark or spill','Clean bags and luggage','Mend holes and snags'];
 // One source for the directory, the home picker and every pickup request.
 locations.sort((a,b)=>a.localeCompare(b,'en-IN'));
@@ -77,15 +78,14 @@ const directory=`<div class="selector">
  <div class="new-place" hidden><p>This area isn’t listed. Ask us to check your address.</p><a class="textlink" href="${C.whatsapp}?text=Hi" target="_blank" rel="noopener">Check on WhatsApp</a></div>
  </div>`;
 // Booking cards use the same rates and return times as the public price list.
-const samples={washandfold:['Wash & Fold','Price per kg'],drycleaning:['Shirt','Example · 1 shirt'],
- steampress:['Shirt','Example · 1 shirt'],shoecare:['Sneakers','Example · 1 pair of sneakers'],
- washandpress:['Shirt','Example · 1 shirt'],homecare:['Bed Sheet · Double','Example · 1 double sheet (dry clean)'],
- bagcare:['Bag','Example · 1 small bag']};
-const compact=S.map(({slug,name,tip,turnaround,times,picks})=>{
- const [item,example]=samples[slug]||['','After inspection'];
- const rate=item?entries[picks.find(k=>entries[k].item===item)].rate:null;
+const compact=S.map(({slug,name,tip,turnaround,times,picks,main,from,example:label})=>{
+ const {rate,unit,descr}=entries[main];
+ const rates=picks.map(k=>entries[k]).filter(e=>e.rate!==null)
+  .map(e=>({key:String(e.key),name:e.descr,group:e.group,unit:e.unit,rate:e.rate}));
+ const example=rate===null?'After inspection':slug==='washandfold'?'Price per kg':
+  slug==='homecare'?'Curtains · per sq ft':slug==='shoecare'?descr+' · per pair':descr+' · per item';
  const range=turnaround==='48 hours'?[2]:turnaround.split(',')[0].match(/\d+/g).map(Number);
- return {slug,name,tip,turnaround,times,example,rate,days:[range[0],range.at(-1)]};
+ return {slug,name,tip,turnaround,times,label,from,example,rate,unit,rates,days:[range[0],range.at(-1)]};
 });
 fs.writeFileSync('dist/catalog.js',`const catalog=${JSON.stringify({services:compact,locations,contact:C,photoAlt:Object.fromEntries(Object.entries(photoAlt).filter(([key])=>/^(service|process)-/.test(key)))})};\n`);
 const footer=`<footer><div class="wrap footgrid"><div>${logo}<p>We do laundry, you do life!</p></div><div><strong>Visit Calidry</strong>${external(C.maps,address)}${phone}<a href="mailto:${C.email}">${C.email}</a></div>
@@ -142,7 +142,7 @@ const flow=`<section class="explain" id="process"><div class="wrap pad dual"><di
 const {shop,proof,pageTop}=require('./reviews.cjs')({icon,external,C,eyebrow,intro,book});
 const help=`<section class="pale"><div class="wrap pad dual faq"><div>${eyebrow('Pickup & delivery')}<h2>Before we come by.</h2>${ask('Ask us on WhatsApp')}</div><div>
 ${faq('Is pickup free in my area?',`Pickup and delivery are free within 10 km of our Padivattom store. We’ll confirm your exact address. <button class="textlink" data-area>Check your area</button>`)}
-${faq('Can I get my clothes back tomorrow?',`Priority Wash &amp; Fold costs ₹210/kg for a 24-hour return after pickup. Call to confirm availability and price before booking. ${phone}`)}
+${faq('Can I get my clothes back tomorrow?',`Priority Wash &amp; Fold costs ${rupees(entries[S[0].main].rate*2)}/kg for a 24-hour return after pickup. Call to confirm availability and price before booking. ${phone}`)}
 ${faq('When do I pay?','Pay by cash or UPI when we deliver.')}
 <a href="/help/" class="textlink">All questions</a></div></div></section>`;
 page('','Laundry, Dry Cleaning & Shoe Care in Kochi | Calidry','Compare laundry, dry cleaning and shoe cleaning prices in Kochi. Book free pickup and delivery within 10 km of Calidry in Padivattom.',hero+shortlist+flow+proof+help);
@@ -163,18 +163,19 @@ page('services','Laundry and garment care services | Calidry Kochi','Choose what
 function prices(s,i){
  return s.groups.map(g=>`<div class="price-group">${s.groups.length>1?`<h4>${g.title}</h4>`:''}<dl>${s.picks.filter(k=>entries[k].group===g.title).map(k=>{
  const e=entries[k];
- const name=i===5?e.item:e.descr;
+ const name=i===5?displayItem(e.item):e.descr;
  const extra=[
+   name!==e.item?e.item:'',
    i===0?'laundry per kilo kg':i===2?'iron ironing':i===5?'home textiles':i===7?'cleaning':'',
    e.item==='Sneakers'?'white canvas mesh sports running gym':'',
    e.item==='Gown'?'bridal wedding dress':'',
    /Polish/.test(e.item)?'polishing':''
  ].filter(Boolean).join(' ');
- return `<div class="rate-row" data-rate="${k}" data-keywords="${s.name} ${g.title} ${name} ${extra}"><dt>${name}</dt><dd>₹${e.rate}${e.unit?' / '+e.unit:''}</dd></div>`;
+ return `<div class="rate-row" data-rate="${k}" data-keywords="${s.name} ${g.title} ${name} ${extra}"><dt>${name}</dt><dd>${rupees(e.rate)}${e.unit?' / '+e.unit:''}<button type="button" class="bookRate" data-book="${s.slug}" data-rate-key="${k}" aria-label="Book ${s.name} · ${e.descr}">Book</button></dd></div>`;
  }).join('')}</dl></div>`).join('')+noteBlock(s,i);
 }
 const quote=(s)=>ask('Send a photo',`Hello Calidry! I’d like a quote for ${s.name}. I’ll attach a photo.`);
-const none=`<div class="nothing" hidden><h3>We couldn’t find a match.</h3><p>Try another name or ask our team.</p>${ask()}</div>`;
+const none=`<div class="nothing" hidden><h3>We couldn’t find a match.</h3><p>Try another name or ask our team.</p>${ask('Ask on WhatsApp','Hi Calidry! Could you help me check a price?')}</div>`;
 const rateSection=(i)=>{
  const s=S[i];
  return `<details class="foldout price-set" name="price" data-group="${s.slug}" id="${s.slug}"><summary>${thumb(s)}<span class="keytext">${s.name}<small>${timing(s)}</small></span><span class="price-sample">${priceLabels[i]}</span>${icon('chev')}</summary><div class="ratebody">
@@ -182,8 +183,8 @@ const rateSection=(i)=>{
 };
 const rush=faqs.find(q=>q.q==='Do you offer express service?').a;
 page('pricesandservices','Laundry Prices & Services in Kochi | Calidry','Compare Kochi laundry prices by kg, dry cleaning per garment and shoe laundry per pair. Estimate your total and check return times before pickup.',
-`<section class="wrap pad guide-layout pricing-layout"><div class="sticky-intro">${intro('Pricing','What’s in your bag?','Search by item or choose a service.')}${search('rateSearch','Search shirts, sarees, sneakers…')}<p class="sr-only" id="matchCount" role="status"></p></div>
-<div class="choice-list"><div id="rushInfo" hidden><b>Need it sooner?</b><p>${rush}</p><div class="inline-links"><a class="btn gold" href="tel:+917301818183">Check by phone</a><a class="textlink" href="/care/express-laundry-service-kochi/">Express &amp; Priority prices</a></div></div>${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
+`<section class="wrap pad guide-layout pricing-layout"><div class="sticky-intro">${intro('Pricing','What’s in your bag?','Search by item or choose a service.')}${search('rateSearch','Search shirts, sarees, sneakers…')}<div id="priceIdeas" role="group" aria-label="Popular searches"></div><p id="matchCount" role="status"></p></div>
+<div class="choice-list"><div id="rushInfo" hidden><b>Need it sooner?</b><p>${rush}</p><div class="inline-links"><a class="btn gold" href="tel:+917301818183">Call Calidry</a><a class="textlink" href="/care/express-laundry-service-kochi/">View speed options</a></div></div>${order.map(rateSection).join('')}${none}<div class="unresolved"><p>Need it sooner?</p>${phone}</div></div></section>
 <section class="mint"><div class="wrap dual pad faq"><div><h2>No need to weigh it.</h2><p class="lead">We’ll check the items at collection and confirm the price. Pay by cash or UPI on delivery.</p></div><div>
 ${faq('How much is pickup?','Pickup and delivery are free within 10 km of Padivattom. We’ll confirm the distance for your address.')}
 ${faq('How much do Express and Priority cost?',rush+' '+phone)}
@@ -222,7 +223,7 @@ const shoeEnquiry=`<div class="shoe-enquiry"><p>Unsure about a stain or a delica
 for(const [i,s] of S.entries()){
  const isShoe=s===shoe;
  const express=s.times.map(h=>h===48?'Express (48 hours, 50% extra)':'Priority (24 hours, twice the standard price)').join(' or ');
- const deadline=['washandpress','homecare'].includes(s.slug)?' Standard is an estimate of 2–3 days. With Express, we agree a 48-hour return time by phone.':'';
+ const deadline=['washandpress','homecare'].includes(s.slug)?' Standard takes about 2–3 days.':'';
  const hasRate=s.groups.length>0;
  const showPrice=hasRate?(s.picks.length===1?prices(s,i):s.groups.map(g=>{
  const table=prices({...s,groups:[g],note:''},i);
@@ -230,12 +231,12 @@ for(const [i,s] of S.entries()){
  }).join('')+noteBlock(s,i)):noteBlock(s,i);
  const more=hasRate&&s.picks.length>1?'<a href="#options" class="textlink">See prices</a>':!hasRate?quote(s):'';
  const actions=hasRate?book(s.slug)+more:quote(s).replace('<a ','<a class="btn gold" ').replace('Send a photo','Ask for a photo quote')+'<button class="textlink" data-book="'+s.slug+'">Book a pickup</button>';
- const serviceFact=s.slug==='washandfold'?'A 3 kg bag is about ₹315. We confirm the weight at pickup.':s.slug==='drycleaning'?'Pattu saree ₹396. Free pickup within 10 km of Padivattom.':isShoe?'':'Free pickup and delivery within 10 km of Padivattom.';
+ const serviceFact=s.slug==='washandfold'?'A 3 kg bag costs '+rupees(entries[s.main].rate*3)+'. We confirm the weight at pickup.':s.slug==='drycleaning'?'A shirt costs '+rupees(entries.find(e=>e.service===i&&e.item==='Shirt').rate)+' and a Pattu saree costs '+rupees(entries.find(e=>e.service===i&&e.item==='Saree Pattu').rate)+'.':isShoe?'':'Free pickup and delivery within 10 km of Padivattom.';
  const buttons=`<div class="quickfacts"><b>${s.example}</b>${days(s)}</div><div class="inline-links main-actions">${actions}</div>${serviceFact?'<p class="serviceFact">'+serviceFact+'</p>':''}`;
  const careInfo=`<div class="care">${s.steps.map(t=>`<p>${icon('tick')}${t}</p>`).join('')}</div>`;
  const priced=`<div><h2>${isShoe?'Shoe cleaning prices':hasRate?'Prices':'How we quote'}</h2>${showPrice}${!hasRate?`<div class="inline-links">${quote(s)}</div>`:''}</div>`;
  const about=`<div><h2>What’s included</h2>${careInfo}</div>`;
- const questions=`<div>${isShoe?shoeQuestions:''}${faq(...answers[i])}${express?faq('Can I get it back sooner?',`For eligible items, request ${express}.${deadline} Call to confirm availability and price before booking. ${phone}`):faq('Can I get it back sooner?','We offer Standard only for this service. We’ll check your item before confirming a price and return date.')}${faq('When do I pay?','Pay by cash or UPI when we deliver. There’s no payment to request a pickup.')}</div>`;
+ const questions=`<div>${isShoe?shoeQuestions:''}${faq(...answers[i])}${express?faq('Can I get it back sooner?',`For eligible items, request ${express}.${deadline} Call to confirm availability and price before booking. ${phone}`):faq('Can I get it back sooner?','We offer Standard only for this service. We’ll check your item before confirming a price and return date.')}${faq('When do I pay?','Pay by cash or UPI when we deliver. No advance payment is needed.')}</div>`;
  const relevant=reviews.find(r=>r.service===s.slug);
  const endorsement=relevant?`<blockquote>“${relevant.text}”<cite>${external(relevant.url,relevant.name+' · Google')}</cite></blockquote>`:'';
  const title=(serviceTitles[s.slug]||s.name+' in Kochi')+' | Calidry';

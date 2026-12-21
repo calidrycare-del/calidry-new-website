@@ -47,7 +47,7 @@ for(const s of S){
  const expected=service.groups.flatMap(g=>g.rows.flatMap(row=>row.slice(1).map(cell=>parseFloat(cell))));
  if(!expected.length)assessment++;
  priced+=expected.length;
- const getRows=html=>Array.from(html.matchAll(/data-rate="(\d+)".*?<dd>₹([\d.]+)/g),m=>[m[1],Number(m[2])]);
+ const getRows=html=>Array.from(html.matchAll(/data-rate="(\d+)".*?<dd>₹([\d.,]+)/g),m=>[m[1],Number(m[2].replace(/,/g,''))]);
  const actual=getRows(source);
  assert.deepEqual(actual.map(a=>a[1]),expected,s.slug);
  const whole=new Map(getRows(table));
@@ -75,9 +75,12 @@ assert(form.includes('type="date" id="pickupDate" min="')&&form.includes('action
 assert(renderPickup('washandfold,shoecare').includes('value="washandfold,shoecare" selected'));
 assert(!/id="(?:customer|mobile|pickupTime|pickupAddress|remember)"|type="tel"|autocomplete="name"|<textarea/i.test(form));
 assert(renderPickup('unsure').includes('value="" disabled selected'));
-const search=new Function('q','item',block('function normalize(','const serviceBySlug=')+block('function priceQuery(','function currentRate')+';return priceQuery(q).every(w=>normalize(item).includes(w))');
+const search=new Function('q','item',block('function normalize(','const serviceBySlug=')+block('function priceQuery(','function currentRate')+';return priceMatches(searchRequest(q).q,item)');
 const rows=Array.from(table.matchAll(/data-keywords="([^"]+)"/g),m=>m[1]);
 for(const query of ['shirts','sarees','sneakers','wash and fold','sari','ironing','dry cleaning shirt','double bedsheet','curtains'])assert(rows.some(row=>search(query,row)),query);
+for(const [query,count] of Object.entries({'dry cleaning for saree':2,'laundry by kg':1,'curtains per sq ft':2,'ഇസ്തിരി':16,'Priority dry cleaning for shirt':1,'Express wedding gown':2,'shrit':3,'pattu sari':1,'t-shirt':3,'ഷർട്ട്':3,'saree':5})){
+ assert.equal(rows.filter(row=>search(query,row)).length,count,query);
+}
 assert(!search('sarees','Dry Cleaning Blouse Tops'));
 const visits=read('visits.js').split('let look=getVisit();')[0];
 const preview=new Function('localStorage','sessionStorage','performance','document','location','Date',visits+'return looks[getVisit()].name');
@@ -244,7 +247,7 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
   crypto:require('node:crypto').webcrypto
  });
  const send=new Function('S','C','areas','$','window','started','quoteFor','specialty','setArea','set','areaKey','area','track','page',
-  serviceFns+block('function kochiToday(','function formHtml(')+block('function buildMessage(','function priceQuery(')+'return sendToWhatsApp')
+  serviceFns+block('function kochiToday(','function formHtml(')+block('function itemFor(','function quoteFor(')+block('function buildMessage(','function priceQuery(')+'return sendToWhatsApp')
  (S,catalog.contact,eligible,key=>fields[key],mockWindow,()=>{},()=>testQuote,'',()=>{},()=>{},'area','',()=>{}, 'booking');
  let blocked=false;
  const event={target:pickup,preventDefault(){blocked=true}};
@@ -265,12 +268,23 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
  // Verify all speed combinations, phone confirmation, overrides and mixed estimates.
  const helpers=new Function('S',serviceFns+block('function kochiToday(','function formHtml(')+'return {speedOptions,returnDate}')(S);
  const expected={
-  washandfold:[105,null,210],steampress:[28,null,56],shoecare:[480,720,960],
-  drycleaning:[90,135,180],washandpress:[60,90,120],homecare:[114,171,228],
+  washandfold:[105,null,210],steampress:[22,null,44],shoecare:[350,525,700],
+  drycleaning:[40,60,80],washandpress:[48,72,96],homecare:[4,6,8],
   bagcare:[350,525,700],stainremoval:[null,null,null],darning:[null,null,null]
  };
  for(const s of S){
   const choices=helpers.speedOptions([s.slug],null);
+  assert.equal(s.rate,s.rates.length?Math.min(...s.rates.map(r=>r.rate)):null);
+  assert.equal(choices[0].starting,s.rates.length>1);
+  assert.equal(s.rates.length,data.services.find(x=>x.slug===s.slug).groups.flatMap(g=>g.rows).reduce((n,row)=>n+row.length-1,0));
+  for(const item of s.rates){
+   assert(table.includes('data-book="'+s.slug+'" data-rate-key="'+item.key+'"'));
+   const options=helpers.speedOptions([s.slug],null,item);
+   for(const [i,o] of options.entries()){
+    assert(!o.starting);
+    if(o.allowed)assert.equal(o.cost,'₹'+(item.rate*[1,1.5,2][i]).toLocaleString('en-IN'));
+   }
+  }
   assert.deepEqual(choices.map(o=>o.allowed?o.cost:null),expected[s.slug].map(n=>n?'₹'+n:null));
   assert.deepEqual(choices.map(o=>o.allowed),[true,!!expected[s.slug][1],!!expected[s.slug][2]]);
  }
@@ -301,6 +315,21 @@ console.log('Checked '+nRequests+' service/locality combinations, '+eligible.len
  fields['#pickupService'].value='drycleaning';
  pickup.dataset.speed='1';
  fields['#confirmed'].checked=true;
+ fields['#pickupItem']={value:''};
+ blocked=false;send(event);
+ assert(!blocked&&draft.value.includes('Starting rate: ₹60/item')&&!draft.value.includes('Shirt'));
+ for(const [name,standard] of [['Shirt',90],['Saree',330],['Pattu saree',396],['Gown',900],['Lehenga',1020]]){
+  const item=S.find(x=>x.slug==='drycleaning').rates.find(r=>r.name===name);
+  assert.equal(item.rate,standard);
+  fields['#pickupItem'].value=item.key;
+  for(const [i,factor] of [1,1.5,2].entries()){
+   pickup.dataset.speed=String(i);
+   blocked=false;send(event);
+   assert(!blocked&&draft.value.includes('Item: '+name)&&draft.value.includes('Rate: ₹'+(standard*factor).toLocaleString('en-IN')+'/item'));
+   assert.equal(new URL(fields.a.href).searchParams.get('text'),draft.value);
+  }
+ }
+ pickup.dataset.speed='1';
  testQuote={paise:9000,lines:['Shirt — ₹90']};
  blocked=false;send(event);
  assert(!blocked&&draft.value.includes('Express (+50%) — ₹45')&&draft.value.includes('Estimate: ₹135'));

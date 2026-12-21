@@ -2,7 +2,7 @@
   {
     "slug": "laundry-cost-kochi",
     "title": "How much does laundry cost per kilo in Kochi?",
-    "description": "Calidry charges ₹105 per kg for Wash & Fold in Kochi. See how weighing dry clothes, separating shirts and adding a saree changes a sample bill.",
+    "description": "Calidry charges ₹105 per kg for Wash & Fold in Kochi. See how weighing dry clothes, separating shirts and adding a saree change a sample bill.",
     "category": "Prices",
     "service": "/pricesandservices",
     "sections": [
@@ -16,7 +16,7 @@
       {
         "heading": "Weigh the clothes, then the empty bag",
         "paragraphs": [
-          "Put the dry clothes in a basket on a scale. If the display reads 4.2 kg and the empty basket weighs 700 g, you have about 3.5 kg of washing. At ₹105 per kg that works out to ₹367.50 before extras. Calidry confirms the billable weight and charge at collection.",
+          "Put the dry clothes in a basket on a scale. If the display reads 4.2 kg and the empty basket weighs 700 g, you have about 3.5 kg of washing. At ₹105 per kg, that works out to ₹367.50 before extras. Calidry confirms the billable weight and charge at collection.",
           "No scale? Use a previous bill for a similar load. A count of ten items is remarkably little help when it could mean either ten cotton T-shirts or ten pairs of jeans."
         ]
       },
@@ -198,7 +198,7 @@
       {
         "heading": "I selected a date. Is a pickup on the way?",
         "paragraphs": [
-          "There’s one more step after choosing your date. Calidry opens a draft in WhatsApp. Tap Send and wait for the team to agree on a time with you. If the draft is still sitting in the typing box, nobody at the shop has seen it yet.",
+          "After choosing your date, check that the Terms and Conditions box is ticked. Tap “Continue to WhatsApp” to review the draft. Tap “Send” and wait for the team to agree on a time with you. If the draft is still sitting in the typing box, nobody at the shop has seen it yet.",
           "You can request a pickup without creating an account. Choose your service, return speed, pickup area and date. Today and Tomorrow are shortcuts. For Express or Priority, agree on the price and timing by phone before ticking the box. The return estimate starts from pickup."
         ]
       },
@@ -220,7 +220,7 @@
         "heading": "If WhatsApp closes halfway through",
         "paragraphs": [
           "Check the chat first. If you can see the outgoing message, continue in that conversation. If you never sent it, return to the form and use Reopen WhatsApp when available. Keep the short reference in the draft so staff can identify the request.",
-          "A reference on its own doesn’t reserve a slot. Look for a reply agreeing the pickup arrangements."
+          "A reference on its own doesn’t reserve a slot. Look for a reply confirming the pickup arrangements."
         ]
       },
       {
@@ -771,7 +771,7 @@
       {
         "heading": "Spend the balance on placement week",
         "paragraphs": [
-          "Two clean shirts at ₹28 each and one pair of trousers at ₹26 cost ₹82 to steam press. That brings the four-week example to ₹922. Standard pressing takes 48 hours, so check the interview timetable before sending your only formal outfit.",
+          "Steam pressing for two clean shirts at ₹28 each and one pair of trousers at ₹26 comes to ₹82. That brings the four-week example to ₹922. Standard pressing takes 48 hours, so check the interview timetable before sending your only formal outfit.",
           "If those three pieces need washing too, Wash & Press is ₹180 in total. Adding that to the same four bags takes you to ₹1,020. One option is to wash the shirts at home and send them for pressing once clean."
         ]
       },
@@ -1007,7 +1007,7 @@
       ],
       [
         "Can I rush just one piece?",
-        "Ask whether the urgent item qualifies for separate handling and agree the surcharge by phone. Keep a backup garment until a return time is confirmed."
+        "Ask whether the urgent item qualifies for separate handling and agree on the surcharge by phone. Keep a backup garment until a return time is confirmed."
       ]
     ],
     "check": [
@@ -1483,7 +1483,7 @@
   },
   {
     "slug": "kerala-kasavu-saree-mundu-care",
-    "title": "Can I hand wash a kasavu saree or mundu at home?",
+    "title": "Can I hand-wash a kasavu saree or mundu at home?",
     "description": "Check the gold border before washing kasavu. What to ask the weaver, how to handle a sadya spill and how to dry washable cotton without twisting it.",
     "category": "Kerala handlooms",
     "service": "/drycleaning",
@@ -1491,14 +1491,14 @@
       {
         "heading": "The cotton is only half the question",
         "paragraphs": [
-          "If the maker says the entire piece can be hand washed, a gentle separate wash may be all your cotton kasavu needs. If all you know is that the body is cotton, find out a little more before putting it in water.",
+          "If the maker says the entire piece can be hand-washed, a gentle separate wash may be all your cotton kasavu needs. If all you know is that the body is cotton, find out a little more before putting it in water.",
           "Consider a traditional Balaramapuram saree. Kerala’s handloom department describes a fine cotton ground with a border that can include silver wire coated in gold. The thread, the way it is woven in and any work added over it all matter when you choose a wash. You cannot identify them reliably by the colour of the border."
         ]
       },
       {
         "heading": "Three questions for the seller",
         "paragraphs": [
-          "“Can I hand wash this exact piece? Is there anything I should avoid on the border? How should I press it once it dries?” Save the answers beside a photograph of the saree or mundu. If you own several nearly identical cream pieces, include one end of the border in the picture.",
+          "“Can I hand-wash this exact piece? Is there anything I should avoid on the border? How should I press it once it dries?” Save the answers beside a photograph of the saree or mundu. If you own several nearly identical cream pieces, include one end of the border in the picture.",
           "Follow a dry-clean-only label. If the fabric is silk, the piece is hand painted or the border on an inherited mundu is beginning to fray, ask for advice specific to that piece before washing."
         ]
       },
@@ -1731,7 +1731,7 @@
       }
     ],
     "seoTitle": "Bridal dry cleaning quotes in Kochi, piece by piece | Calidry",
-    "query": "How much does it cost to dry clean a bridal gown or lehenga in Kochi?",
+    "query": "How much does it cost to dry-clean a bridal gown or lehenga in Kochi?",
     "research": [
       "https://www.pronovias.com/editorial/how-to-preserve-your-wedding-dress",
       "https://www.rivervalley.k-state.edu/news-events/newsletters/newsletters/2017%20-%20July%20FCS%20Newsletter.pdf#page=5",
@@ -1899,7 +1899,7 @@
       "Check the lining",
       "Air before storage"
     ],
-    "blog": "<p>On a wet Monday, the easiest mistake is putting your shoes away. You wipe the toes, see a clean pair and slide them into the cupboard. The lining at the heel is still holding water. By Tuesday morning you can smell it.</p>\n<p>Set aside a little space by the door for shoes that are still drying. A washable tray catches drips. A second, dry pair gives the first one as much time as it needs.</p>\n<h2>What to do when you get home</h2>\n<p>Loosen the laces, lift the tongue and take out the footbed if it comes out freely. Check under it. You may find water there even when the toe looks dry. Blot loose moisture with a soft white cloth if the care instructions allow it.</p>\n<p>If there is grit on the sole, leave your shoes on the tray until the loose mud dries enough to brush away. Keep that brush away from the upper. <a href=\"https://www.nike.com/nz/a/how-to-clean-shoes\">Nike’s cleaning guide</a> explains why knit, leather and suede need different handling.</p>\n<h2>Which part of the shoe dries last?</h2>\n<p>On a running shoe, squeeze the padded tongue gently between two pieces of dry white tissue. Check the lining above the heel in the same way. Any transfer means it needs longer. With a closed leather shoe, feel along the inside edge where the lining meets the footbed.</p>\n<p>Give each pair space in moving air, in shade. For suitable canvas shoes, <a href=\"https://www.adidas.com.au/blog/342728-how-to-clean-sneakers\">adidas recommends paper towels or a dry washcloth</a> to help support the shape. Replace damp paper. A hairdryer or a hot patch of afternoon sun can damage the finish.</p>\n<h2>How a small strip of suede changes the job</h2>\n<p>Look at the edge around the toe and the strip behind the heel. Those are often the places where a fabric shoe has a different trim. A damp cloth that works on a washable panel may leave a mark on suede. Follow the maker’s instructions for the exact model and keep cleaners off neighbouring panels.</p>\n<p>After a few wet commutes, check the sole where it bends. A gap, a loose thread or a rough patch catching your sock is worth showing to a repairer before the next clean.</p>\n<h2>Before the pair goes back on the shelf</h2>\n<p>Check the shelf as well as the shoes. If the back of a closed shoe cabinet feels damp after a week of rain, find another spot for the dry pairs. Put the insoles back only when both sides and the inside of the shoe feel dry.</p>\n<p>If the smell keeps coming back, check the removable footbed and wash the socks you wore with the pair. Ask the maker whether you can clean or replace that footbed separately. A new insole may be all you need if the old one is worn through.</p>\n<h2>Getting a pair cleaned in Kochi</h2>\n<p>If you would like us to look at a pair, send a picture of both shoes and a close view of the area that worries you. Mention any cream, polish or stain treatment you have already tried.</p>\n<p>Calidry’s <a href=\"/shoecare\">shoe laundry</a> usually takes 4–5 days. Pickup and delivery are free within 10 km of our Padivattom shop, subject to an address check. Use the <a href=\"/scheduleourservices?service=shoecare\">pickup form</a> to prepare a WhatsApp message. Send it and wait for the team to confirm the time.</p>",
+    "blog": "<p>On a wet Monday, the easiest mistake is putting your shoes away. You wipe the toes, see a clean pair and slide them into the cupboard. The lining at the heel is still holding water. By Tuesday morning you can smell it.</p>\n<p>Set aside a little space by the door for shoes that are still drying. A washable tray catches drips. A second, dry pair gives the first one as much time as it needs.</p>\n<h2>What to do when you get home</h2>\n<p>Loosen the laces, lift the tongue and take out the footbed if it comes out freely. Check under it. You may find water there even when the toe looks dry. Blot loose moisture with a soft white cloth if the care instructions allow it.</p>\n<p>If there is grit on the sole, leave your shoes on the tray until the loose mud dries enough to brush away. Keep that brush away from the upper. <a href=\"https://www.nike.com/nz/a/how-to-clean-shoes\">Nike’s cleaning guide</a> explains why knit, leather and suede need different handling.</p>\n<h2>Which part of the shoe dries last?</h2>\n<p>On a running shoe, squeeze the padded tongue gently between two pieces of dry white tissue. Check the lining above the heel in the same way. Any transfer means it needs longer. With a closed leather shoe, feel along the inside edge where the lining meets the footbed.</p>\n<p>Leave space between pairs so air can circulate, and keep them in the shade. For suitable canvas shoes, <a href=\"https://www.adidas.com.au/blog/342728-how-to-clean-sneakers\">adidas recommends paper towels or a dry washcloth</a> to help support the shape. Replace damp paper. A hairdryer or a hot patch of afternoon sun can damage the finish.</p>\n<h2>How a small strip of suede changes the job</h2>\n<p>Look at the edge around the toe and the strip behind the heel. Those are often the places where a fabric shoe has a different trim. A damp cloth that works on a washable panel may leave a mark on suede. Follow the maker’s instructions for the exact model and keep cleaners off neighbouring panels.</p>\n<p>After a few wet commutes, check the sole where it bends. A gap, a loose thread or a rough patch catching your sock is worth showing to a repairer before the next clean.</p>\n<h2>Before the pair goes back on the shelf</h2>\n<p>Check the shelf as well as the shoes. If the back of a closed shoe cabinet feels damp after a week of rain, find another spot for the dry pairs. Put the insoles back only when both sides and the inside of the shoe feel dry.</p>\n<p>If the smell keeps coming back, check the removable footbed and wash the socks you wore with the pair. Ask the maker whether you can clean or replace that footbed separately. A new insole may be all you need if the old one is worn through.</p>\n<h2>Getting a pair cleaned in Kochi</h2>\n<p>If you would like us to look at a pair, send a picture of both shoes and a close view of the area that worries you. Mention any cream, polish or stain treatment you have already tried.</p>\n<p>Calidry’s <a href=\"/shoecare\">shoe laundry</a> usually takes 4–5 days. Pickup and delivery are free within 10 km of our Padivattom shop, subject to an address check. Use the <a href=\"/scheduleourservices?service=shoecare\">pickup form</a> to prepare a WhatsApp message. Send it and wait for the team to confirm the time.</p>",
     "seoTitle": "Shoe care in Kerala’s monsoon, from door to shelf | Calidry",
     "query": "How do I stop my shoes smelling damp in Kerala’s rainy season?",
     "description": "Your shoes look dry, but what about the heel lining? A simple routine for drying and storing canvas, leather and mixed-material shoes in Kerala.",
@@ -2317,7 +2317,7 @@
         "paragraphs": [
           "Suppose you have two pairs. One needs a clean and the other needs a heel patch. Two standard cleans would cost ₹960, but that leaves the hole exactly where it was. Ask the repairer whether preparation and cleaning are included in the patch quote.",
           "VEJA’s cobbler menu gives an example of how quotes can differ. One repair option includes cleaning, while a smaller stitching job has its own price. Ask your repairer in Kochi what is included. If the patch price covers cleaning, budget ₹480 for the first pair plus the repair quote for the second.",
-          "Calidry’s standard 4–5 day turnaround applies to shoe laundry. Sole work, recolouring and restoration fall outside that price. For a pair you need on a particular day, settle the repair plan before organising pickup."
+          "Standard Shoe Laundry at Calidry takes 4–5 days. Sole work, recolouring and restoration fall outside that price. For a pair you need on a particular day, settle the repair plan before organising pickup."
         ]
       }
     ],
@@ -2623,7 +2623,7 @@
         "heading": "Test a monthly quote against a quiet month",
         "paragraphs": [
           "Suppose another provider quotes ₹900 a month, including collection, to wash and press all eighteen pieces. That figure is just for comparison. Calidry lists these services per item.",
-          "At ₹60 per piece the two options cost the same at fifteen pieces. With eighteen, the monthly quote saves ₹180. Now take a week off and work from home a couple more days. Eight shirts and four pairs of trousers cost ₹720 individually. Without a rollover, the plan costs ₹180 more.",
+          "At ₹60 per piece, the two options cost the same at fifteen pieces. With eighteen, the monthly quote saves ₹180. Now take a week off and work from home a couple more days. At the per-item rate, eight shirts and four pairs of trousers cost ₹720 in total. Without a rollover, the plan costs ₹180 more.",
           "Check what counts as one piece. A provider might count trousers differently or charge extra for pressing. Add any collection fees and overages to the monthly quote before comparing."
         ]
       },
@@ -2733,7 +2733,7 @@
       {
         "heading": "What a leather bag estimate includes",
         "paragraphs": [
-          "Calidry lists ₹500 for a small leather bag, ₹800 for medium and ₹1,020 for large. A small bag in the general category starts at ₹350, so select the leather category when asking about a leather handbag. Standard Bag Care takes 4–5 days.",
+          "Calidry charges ₹500 for a small leather bag, ₹800 for a medium one and ₹1,020 for a large one. A small bag in the general category starts at ₹350, so select the leather category when asking about a leather handbag. Standard Bag Care takes 4–5 days.",
           "Send one full view, the marked panel, a close-up of the grain and any material label. Include dimensions and explain if the main concern is the lining, handle or outer finish. Ask the team to confirm the size band, suitability and any limitations before collection. Mention products already used, even if they appeared to do nothing."
         ]
       },
@@ -2944,7 +2944,7 @@
       {
         "heading": "Compare the insert with a complete bedding order",
         "paragraphs": [
-          "Check that the care label allows dry cleaning before using these rates. Calidry lists ₹195 per kg for blankets and duvets that can be dry cleaned. At that rate, the 2.4 kg blanket comes to ₹468. A lighter 1.6 kg duvet insert costs ₹312. Together they weigh 4 kg and the estimate is ₹780.",
+          "Check that the care label allows dry cleaning before using these rates. Calidry lists ₹195 per kg for blankets and duvets that can be dry-cleaned. At that rate, the 2.4 kg blanket comes to ₹468. A lighter 1.6 kg duvet insert costs ₹312. Together they weigh 4 kg and the estimate is ₹780.",
           "If you are also sending a double bedsheet and two pillow covers that can be washed and pressed, add ₹78 plus two lots of ₹35. That brings the example to ₹928. Ask separately about the removable duvet cover. Confirm the measured weight, suitable treatment and final bill with the team."
         ]
       },
@@ -3168,7 +3168,7 @@
         "heading": "One yard, many independent orders",
         "paragraphs": [
           "A photograph of row after row of white sheets can make the yard look like one large business. K. P. Rajan explained the arrangement to The New Indian Express in 2016. Workers paid a monthly fee for space and took responsibility for their own orders.",
-          "For a hotel’s order of bed linen, one worker has to agree a return time and keep the right sheets together. Rajasekharan told South First in 2024 that the tourist season brought larger orders from homestays and hotels."
+          "For a hotel’s order of bed linen, one worker has to agree on a return time and keep the right sheets together. Rajasekharan told South First in 2024 that the tourist season brought larger orders from homestays and hotels."
         ]
       },
       {

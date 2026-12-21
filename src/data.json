@@ -18,7 +18,7 @@
     {
       "category": "Pickup & delivery",
       "q": "How does pickup work?",
-      "a": "Choose a service, return speed, pickup area and date. For Express or Priority, call to agree on the timing and price, then tick the confirmation box. Tap Continue to WhatsApp, review the request and press Send. We’ll confirm your pickup time in the chat."
+      "a": "Choose a service, return speed, pickup area and date. Select an item if you know it. For Express or Priority, call to agree on the timing and price, then tick the confirmation box. Make sure the Terms and Conditions box is ticked. Tap “Continue to WhatsApp”, review the request and press “Send”. We’ll confirm your pickup time in the chat."
     },
     {
       "category": "Pickup & delivery",
@@ -33,7 +33,7 @@
     {
       "category": "Pickup & delivery",
       "q": "Do you offer express service?",
-      "a": "Express takes 48 hours and costs 50% extra. Priority takes 24 hours and costs twice the standard price. Call before pickup to confirm the items, price and return time. Wash & Fold and Steam Press take 48 hours as standard, so only Priority is available as an upgrade. Stain Removal and Darning offer Standard only."
+      "a": "Express takes 48 hours and costs 50% extra. Priority takes 24 hours and costs twice the standard price. Call before pickup to confirm the items, price and return time. Wash & Fold and Steam Press take 48 hours as standard, so only Priority is available as an upgrade. Only Standard is available for Stain Removal and Darning."
     },
     {
       "category": "Our care",
@@ -246,7 +246,7 @@
           ]
         }
       ],
-      "note": "Suitable for casual wear, sportswear, towels, socks and home wear. We do not accept undergarments in a regular Wash & Fold load. If urgent, ask before collection: separate washing may be available at an additional ₹30 per piece.",
+      "note": "Suitable for casual wear, sportswear, towels, socks and home wear. We do not accept undergarments in a regular Wash & Fold load. For urgent requests, ask us before collection whether we can wash them separately for an extra ₹30 per piece.",
       "steps": [
         "We check pockets and inspect your laundry before washing.",
         "Lights and darks are separated and washed in cold water to help preserve colour.",
@@ -500,7 +500,7 @@
         }
       ],
       "steps": [
-        "Send your already-clean garments.",
+        "Send garments that are already clean.",
         "We give each item a careful steam finish.",
         "Your pieces are neatly packed and returned to your door."
       ]
@@ -541,7 +541,7 @@
         "We inspect the shoes and identify leather, suede, canvas, mesh or synthetic material.",
         "Sneakers are hand-cleaned with treatments matched to their material.",
         "Leather receives gentle specialist care using a cleaning solution imported from Germany.",
-        "Shoes are air-dried in shade and packed for delivery."
+        "Shoes are air-dried in the shade and packed for delivery."
       ]
     },
     {
@@ -576,6 +576,10 @@
             [
               "Pullover",
               "108"
+            ],
+            [
+              "Kurta",
+              "78"
             ]
           ]
         },
@@ -599,10 +603,6 @@
               "78"
             ],
             [
-              "Kurta",
-              "78"
-            ],
-            [
               "Bottom",
               "66"
             ]
@@ -612,7 +612,7 @@
       "steps": [
         "A careful garment and pocket check comes first.",
         "We separate lights and darks, then wash in cold water with your preferences in mind.",
-        "Steam pressing, folding or hanging gives every item its final finish."
+        "We steam-press each item, then fold it or put it on a hanger."
       ]
     },
     {
@@ -620,8 +620,8 @@
       "name": "Home Care",
       "short": "Fresh comfort, in every corner.",
       "description": "Bring a little freshness home. We care for curtains, blankets, cushions, duvets, towels, bathrobes, tablecloths and floor mats, with cleaning suited to each piece.",
-      "price": "35",
-      "unit": "per item, from",
+      "price": "4",
+      "unit": "per sq ft for curtains, from",
       "turnaround": "2–3 days",
       "icon": "bed",
       "groups": [

@@ -32,15 +32,31 @@ const photoAlt=require('./image-alt.json');
 const pic=(name,load='lazy',alt='')=>`<img loading="${load}" width="760" height="600" src="/media/${name}.webp" alt="${escape(alt)}">`;
 const label=service=>service==='/shoecare'?'Shoe laundry prices':S.find(x=>'/'+x.slug===service)?.name||({'/pricesandservices':'Prices and services','/help':'Help centre','/howwework':'How pickup works'}[service]||'Services');
 const photoUrl=C.whatsapp+'?text='+encodeURIComponent('Hi Calidry, could you check my sneakers before pickup? I’ll send a photo of the pair and the area that needs cleaning.');
-const booking=(service,urgent=false)=>`<aside class="cjbook"><h2>${urgent?'Need it sooner?':'Arrange a pickup'}</h2><p>${urgent?'Call before pickup to confirm which items qualify and when they can be returned.':'Pickup and delivery are free within 10 km of Padivattom. We’ll check your exact address.'}</p>${urgent?'<a class="btn gold" href="tel:+917301818183">Call Calidry</a>':book(S.find(x=>'/'+x.slug===service)?.slug||'')}<div>${service==='/shoecare'?anchor(photoUrl,'Send a photo on WhatsApp')+'<br>':''}${anchor(service+'/',service==='/serviceareas'?'Check coverage':label(service))}${service==='/serviceareas'?'':' · <a href="/serviceareas/">Pickup areas</a>'}</div></aside>`;
+const booking=(service,urgent=false)=>`<aside class="cjbook"><h2>${urgent?'Need it sooner?':'Arrange a pickup'}</h2><p>${urgent?'Call before booking to confirm availability, price and return time.':'Pickup and delivery are free within 10 km of Padivattom. We’ll check your exact address.'}</p>${urgent?'<a class="btn gold" href="tel:+917301818183">Call Calidry</a>':book(S.find(x=>'/'+x.slug===service)?.slug||'')}<div>${service==='/shoecare'?anchor(photoUrl,'Send a photo on WhatsApp')+'<br>':''}${anchor(service+'/',service==='/serviceareas'?'Check coverage':label(service))}${service==='/serviceareas'?'':' · <a href="/serviceareas/">Pickup areas</a>'}</div></aside>`;
+const inr=n=>'₹'+n.toLocaleString('en-IN',{maximumFractionDigits:2});
+const rateFor=(slug,item,group,size)=>{
+ const matches=entries.filter(e=>S[e.service].slug===slug&&e.item===item&&(!group||e.group===group));
+ const index=size?S.find(s=>s.slug===slug).groups.find(g=>g.title===group).columns.indexOf(size):0;
+ const value=matches[index]?.rate;
+ if(!Number.isFinite(value))throw Error('Missing rate for '+slug+' / '+item);
+ return value;
+};
+const sneakers=rateFor('shoecare','Sneakers'),washFold=rateFor('washandfold','Wash & Fold');
+const dryPrice=item=>inr(rateFor('drycleaning',item));
+const blanket=rateFor('homecare','Blanket'),duvet=rateFor('homecare','Duvet');
+const prices=[
+ `Saree ${dryPrice('Saree')} · Pattu saree ${dryPrice('Saree Pattu')}`,
+ `Gown ${dryPrice('Gown')} · Lehenga ${dryPrice('Lehenga')}`,
+ `Two-piece suit ${dryPrice('Suit · 2 pieces')}`,
+ `Wash &amp; Press ${inr(rateFor('homecare','Curtain','Wash & Press'))}/sq ft · Dry cleaning ${inr(rateFor('homecare','Curtain','Dry cleaning'))}/sq ft`,
+ blanket===duvet?`Blankets and duvets ${inr(blanket)}/kg`:`Blankets ${inr(blanket)}/kg · Duvets ${inr(duvet)}/kg`,
+ `Sneakers ${inr(sneakers)} per pair`,
+ `Priority Wash &amp; Fold · 24 hours · ${inr(2*washFold)}/kg`,
+ `Small bag ${inr(rateFor('bagcare','Bag','Bags','Small'))} · Small leather bag ${inr(rateFor('bagcare','Leather Bag','Bags','Small'))}`
+];
 const hero=(tag,a,photo,i)=>{
  const item=S.find(s=>'/'+s.slug===a.service);
  const labels=['saree','wedding wear','suit','curtain','bedding','sneaker','express','bag'];
- const prices=[
-  'Saree ₹330 · Pattu ₹396', 'Gown ₹900 · Lehenga ₹1,020', 'Two-piece suit ₹450',
-  'Wash &amp; Press ₹4/sq ft · Dry clean ₹5/sq ft', 'Blankets and duvets ₹195/kg', 'Sneakers ₹480 per pair',
-  'Priority Wash &amp; Fold · 24 hours · ₹210/kg', 'Small bag ₹350 · Small leather bag ₹500'
- ];
  const main=i===6?'<a class="btn gold" href="tel:+917301818183">Call to check availability</a>':book(item.slug,'Request '+labels[i]+' pickup');
  const extra=i===5?'<a class="textlink" href="'+photoUrl+'" target="_blank" rel="noopener">Send a photo</a>':'';
  const info=i===6?'Call to confirm the price and return time before booking.':item.turnaround+' · Free pickup within 10 km of Padivattom';
@@ -48,7 +64,7 @@ const hero=(tag,a,photo,i)=>{
  <div class="carePrice">${prices[i]}</div><div class="careTime">${info}</div><div class="careActions">${main}${extra}</div>
  </div>${pic(photo,'eager',photoAlt[photo])}</header>`;
 };
-const calc=`<section class="cjestimate" id="estimate"><div><p class="cjcap">Standard rates</p><h2>Estimate your laundry bill</h2><p>Add items by service. We’ll confirm the weight, care method and final price at pickup. You can check Express and Priority prices when you book. Items that need a quote are excluded.</p></div><div><form id="cjcalc"><label>Service and item<select id="cjitem">${S.map((s,i)=>s.groups.length?`<optgroup label="${escape(s.name)}">${entries.filter(e=>e.service===i&&e.rate).map(e=>`<option value="${e.key}" data-rate="${e.rate}" data-unit="${e.unit}" data-service="${s.slug}" data-name="${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)}">${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)} · ₹${e.rate}${e.unit?' / '+e.unit:''}</option>`).join('')}</optgroup>`:'').join('')}</select></label><div class="cjqty"><label><span id="cjunit">Weight in kg</span><input id="cjnum" type="number" value="1" min="0.01" step="0.01" max="99999" required></label><button class="btn gold" type="submit">Add item</button></div></form><ul id="cjlines"></ul><p class="cjtotal" aria-live="polite">Estimate <output id="cjsum">₹0</output></p><div class="cjcta">${book('')}</div><noscript>Use the price list above to add up your items.</noscript></div></section>`;
+const calc=`<section class="cjestimate" id="estimate"><div><p class="cjcap">Standard rates</p><h2>Estimate your laundry bill</h2><p>Choose a service and item, enter the quantity and select Add item. We’ll confirm the weight, care method and final price at pickup. You can check Express and Priority prices when you book. Items that need a quote are excluded.</p></div><div><form id="cjcalc"><label>Service and item<select id="cjitem">${S.map((s,i)=>s.groups.length?`<optgroup label="${escape(s.name)}">${entries.filter(e=>e.service===i&&e.rate).map(e=>`<option value="${e.key}" data-rate="${e.rate}" data-unit="${e.unit}" data-service="${s.slug}" data-name="${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)}">${escape(s.name===e.descr?s.name:s.name+' · '+e.descr)} · ${inr(e.rate)}${e.unit?' / '+e.unit:''}</option>`).join('')}</optgroup>`:'').join('')}</select></label><div class="cjqty"><label><span id="cjunit">Weight in kg</span><input id="cjnum" type="number" value="1" min="0.01" step="0.01" max="99999" required></label><button class="btn gold" type="submit">Add item</button></div></form><ul id="cjlines"></ul><p class="cjtotal" aria-live="polite">Estimate <output id="cjsum">₹0</output></p><div class="cjcta">${book('')}</div><noscript>Use the price list above to add up your items.</noscript></div></section>`;
 const {locations}=require('./data.json');
 const esc=escape;
 const photograph=(n,priority=false,card=false)=>{
@@ -95,8 +111,8 @@ page('blog','Laundry & Fabric Care Blog in Kochi | Calidry','Find laundry rates,
 const estimate=i=>{
  const pair=[19,20,22].includes(i);
  if(!pair&&![0,5,8,9].includes(i))return '';
- const qty=pair?1:3,rate=pair?480:105;
- return `<section class="quickQuote"><h2>${pair?'Estimate sneaker cleaning':'Estimate a Wash &amp; Fold load'}</h2><label>${pair?'Pairs of sneakers':'Dry weight in kg'}<input type="range" min="${pair?1:0.5}" max="${pair?6:12}" step="${pair?1:0.5}" value="${qty}" data-rate="${rate}" data-unit="${pair?'pair':'kg'}"></label><output aria-live="polite">${qty} ${pair?'pair':'kg'} × ₹${rate} = ₹${rate*qty}</output><small>Standard estimate before extras. Calidry confirms the final price at pickup.</small><a class="textlink" href="/pricesandservices/#estimate">Estimate a mixed order</a></section>`;
+ const qty=pair?1:3,rate=pair?sneakers:washFold;
+ return `<section class="quickQuote"><h2>${pair?'Estimate sneaker cleaning':'Estimate a Wash &amp; Fold load'}</h2><label>${pair?'Pairs of sneakers':'Dry weight in kg'}<input type="range" min="${pair?1:0.5}" max="${pair?6:12}" step="${pair?1:0.5}" value="${qty}" data-rate="${rate}" data-unit="${pair?'pair':'kg'}"></label><output aria-live="polite">${qty} ${pair?'pair':'kg'} × ${inr(rate)} = ${inr(rate*qty)}</output><small>Standard estimate before extras. Calidry confirms the final price at pickup.</small><a class="textlink" href="/pricesandservices/#estimate">Estimate a mixed order</a></section>`;
 };
 
 const metadata={};
@@ -133,6 +149,11 @@ const coverage=`<section class="wrap cjarea"><p class="cjcap">Kochi and Ernakula
 
 const store={'@type':'DryCleaningOrLaundry','@id':domain+'/#shop',name:'Calidry',url:domain+'/',telephone:C.phone,email:C.email,image:domain+'/media/calidry-padivattom-storefront.jpg',hasMap:C.maps,sameAs:[C.instagram],address:{'@type':'PostalAddress',streetAddress:'41/1487A1, Civil Line Road, Padivattom',addressLocality:'Kochi',addressRegion:'Kerala',postalCode:'682024',addressCountry:'IN'},areaServed:{'@type':'City',name:'Kochi'}};
 
+// Keep the booking code and its catalogue in sync for returning visitors.
+const versioned=['catalog.js','app.js','journal.js','pickup.css'];
+const buildId=require('node:crypto').createHash('sha256');
+for(const file of versioned)buildId.update(fs.readFileSync('dist/'+file));
+const revision=buildId.digest('hex').slice(0,12);
 const sitemap=[];
 for(const slug of new Set(paths)){
  const file='dist/'+(slug?slug+'/':'')+'index.html',m=metadata[slug]||{},url=domain+'/'+slug;
@@ -200,6 +221,7 @@ for(const slug of new Set(paths)){
  html=html.replace('</main>',()=>additions.join('')+'</main>');
  if(production)html=html.replace('noindex,nofollow','index,follow,max-image-preview:large');
  html=html.replace(/href="(\/[^"?#]*)\/([?#][^"]*)?"/g,'href="$1$2"');
+ for(const asset of versioned)html=html.replaceAll('"/'+asset+'"','"/'+asset+'?v='+revision+'"');
  fs.writeFileSync(file,html);
  sitemap.push(`<url><loc>${url}</loc></url>`);
 }
