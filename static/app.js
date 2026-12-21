@@ -242,8 +242,15 @@ function formHtml(slug,locality=area){
  <p id="returnEstimate" role="status"></p>
  <details class="quote-review" hidden><summary></summary><ul></ul><p>We’ll confirm weight and final charges at pickup.</p></details>
  <div id="callPanel" hidden>
- <div class="verifytop"><b id="callTitle"></b><a id="call" href="tel:${C.phone.replace(/\s/g,'')}" aria-label="Call Calidry at ${C.phone}">${icon('phone')}Call Calidry</a></div>
- <label class="phone-confirm"><input type="checkbox" id="confirmed" autocomplete="off"><span id="confirmCopy"></span></label></div>
+ <div class="verifytop"><div>
+ <b id="callTitle">Call before booking</b>
+ <p id="callInstructions"></p>
+ <a id="call" href="tel:${C.phone.replace(/\s/g,'')}" aria-label="Call Calidry at ${C.phone}">${icon('phone')}Call Calidry<span class="call-number">${esc(C.phone)}</span></a>
+ </div></div>
+ <label class="phone-confirm"><input type="checkbox" id="confirmed" autocomplete="off">
+ <span id="confirmCopy">I have called Calidry and confirmed the delivery time and price.</span>
+ <span class="call-success"><b>Delivery confirmed by phone</b><span id="confirmedSpeed"></span></span></label>
+ </div>
  <label class="pickup-consent"><input type="checkbox" id="pickupTerms" required${pickupTermsChecked?' checked':''} autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label>
  <p class="error" id="pickup-error" role="alert" hidden></p>
  <button type="submit" class="btn gold"${pickupTermsChecked?'':' disabled'}>${icon('wa')} Continue to WhatsApp</button>
@@ -282,11 +289,14 @@ function refreshPickup(form){
  confirm.required=paid;
  if(!paid)confirm.checked=false;
  panel.classList.toggle('done',confirm.checked);
+ $('.verifytop',panel).inert=confirm.checked;
  if(paid){
-  field('callTitle').textContent='Confirm '+choice.name;
-  field('confirmCopy').textContent='I confirmed the '+choice.hours+'‑hour return and price by phone.';
+  field('callInstructions').textContent='Please call us to confirm availability and pricing for '+choice.hours+'‑hour delivery.';
+  field('confirmedSpeed').textContent=choice.name+' · '+choice.time;
  }
- $('button[type="submit"]',form).disabled=!field('pickupTerms').checked||(paid&&!confirm.checked);
+ const submit=$('button[type="submit"]',form);
+ submit.disabled=!field('pickupTerms').checked||(paid&&!confirm.checked);
+ submit.classList.toggle('call-ready',paid&&confirm.checked&&!submit.disabled);
  const review=$('.quote-review',form);
  review.hidden=!quote;
  if(!quote)return;
@@ -303,7 +313,7 @@ function pickupChanged(form,field){
  }
  if(field.id==='pickupTerms')pickupTermsChecked=field.checked;
  if(field.id==='pickupDate'||field.id==='locality'){
-  if(field.dataset.previous&&field.dataset.previous!==field.value)confirmed.checked=false;
+  if((field.dataset.previous??'')!==field.value)confirmed.checked=false;
   field.dataset.previous=field.value;
   if(field.id==='pickupDate')reflectDate(form);
  }
