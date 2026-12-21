@@ -8,7 +8,7 @@ module.exports=function customerViews({icon,external,C,eyebrow,intro,book}){
  const shop=`<figure class="shop shop-photo">
   <a class="shop-exterior" href="${photo.url}" target="_blank" rel="noopener" aria-label="Open the original photograph on Google Maps">
   <img loading="lazy" width="645" height="860" src="/media/${photo.file}" alt="The white Calidry storefront on Civil Line Road in Padivattom, Kochi">
-  </a><figcaption>${external(C.maps,icon('pin')+'Padivattom, Kochi')} ${external(photo.url,'Original photo by '+safe(photo.credit)+' · Retouched')}</figcaption>
+  </a><figcaption>${external(C.maps,icon('pin')+'Padivattom, Kochi')}</figcaption>
  </figure>`;
  const starRow=r=>`<span class="stars" role="img" aria-label="${r.stars} out of 5 stars">${'★'.repeat(r.stars)}</span>`;
  const customer=r=>`<a class="review-credit" href="${r.url}" target="_blank" rel="noopener" aria-label="Read ${safe(r.name)}’s original review on Google Maps">

@@ -6,9 +6,15 @@ The full website contains 64 pages, including 34 blog articles, a pickup directo
 
 Upload the extracted project with the media-packs folder intact. The existing npm run build command restores the original images and videos in dist/media. To replace a photo, add its file under static/media at the same relative path.
 
+## Photography and pickup
+
+The nine services, eight care guides, four steps, About page, booking page and How it works page have new imagery. The sources and usage notes are in [PHOTOGRAPHS.md](PHOTOGRAPHS.md). When changing photos, update the descriptions in `src/image-alt.json`, the corresponding card and thumbnail files, and their focal points at the end of `static/home.css`.
+
+The required Terms and Conditions checkbox starts checked. Clearing it disables the WhatsApp button and removes the current draft link. An unticked choice is kept when the pickup dialog reopens on the same page. The optional advertising preference is separate.
+
 ## This edition
 
-This is the full Vercel source package. It preserves the 34 original article addresses and includes 136 distinct, credited photographs. The site has not been deployed by preparing this ZIP. In the full preview, all 34 articles are available. On Vercel production, the 24 existing articles remain visible without invented dates. The next ten open at 8 am IST every three days, beginning 22 December 2026 or the next available 8 am slot for a later first build. See [the calendar](PUBLICATION.md) before redeploying. Uploading only a local static export would display every article together.
+This is the full Vercel source package. It preserves the 34 original article addresses and includes 136 distinct, credited blog photographs. The site has not been deployed by preparing this ZIP. In the full preview, all 34 articles are available. On Vercel production, the 24 existing articles remain visible without invented dates. The next ten open at 8 am IST every three days, beginning 22 December 2026 or the next available 8 am slot for a later first build. See [the calendar](PUBLICATION.md) before redeploying. Uploading only a local static export would display every article together.
 
 The layout checks covered phone, tablet and desktop sizes. Search, article checklists, interactive guides and calculators were exercised in preview. A second full browser sweep after fixing the navigation margin and reserving space for images was blocked by the browser's frame restrictions. The revised Fort Kochi article was checked directly. The build tests validate the photo files and their dimensions on all articles. The publication schedule was tested locally. Live hosting and Google indexing have not been verified for this package.
 

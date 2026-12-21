@@ -1,3 +1,36 @@
+# Service and care photography
+
+The new service, guide and process photos illustrate the items and steps. They do not show Calidry staff, premises or results. The storefront and customer photographs remain separate. All photos in this list are stored locally in WebP format. Service thumbnails and homepage cards use smaller versions of the same images.
+
+The stain removal example is a generated illustration of blotting tea on cotton. It does not document a customer order.
+
+| Website image | Subject | Source | Licence |
+| --- | --- | --- | --- |
+| service-washandfold.webp | A hand holding a stack of freshly folded cotton clothes | [Amanda Selby](https://unsplash.com/photos/stack-of-folded-clothes-held-by-a-hand-eM1t2kX2Dz4) | [Unsplash](https://unsplash.com/license) |
+| service-drycleaning.webp | Checked and solid suit jackets hanging side by side | [Aliaksei Smalenski](https://www.pexels.com/photo/close-up-of-elegant-men-s-suits-on-hangers-31492553/) | [Pexels](https://www.pexels.com/license/) |
+| service-washandpress.webp | A light blue button-down shirt being placed on a rail | [MART PRODUCTION](https://www.pexels.com/photo/blue-button-up-shirt-hanging-on-white-metal-bar-9558723/) | [Pexels](https://www.pexels.com/license/) |
+| service-steampress.webp | A steam iron pressing fabric on a padded board | [Anton Savinov](https://unsplash.com/photos/a-close-up-of-a-person-ironing-a-shirt-gemRf7XA7hs) | [Unsplash](https://unsplash.com/license) |
+| service-shoecare.webp | A cream canvas high-top sneaker being treated with a spray | [byMATTER MADE BETTER](https://unsplash.com/photos/a-person-holding-a-white-bottle-and-a-white-sneaker-vvzllGGRX6A) | [Unsplash](https://unsplash.com/license) |
+| service-bagcare.webp | A hand holding a brown leather bag with stitched straps and buckles | [Chrys Stam](https://www.pexels.com/photo/close-up-shot-of-a-person-touching-the-leather-bag-10913669/) | [Pexels](https://www.pexels.com/license/) |
+| service-homecare.webp | Fresh white pillows and bed linen by a sunlit window | [Taylor Friehl](https://unsplash.com/photos/a-bright-bedroom-with-white-bedding-wooden-headboard-and-nightstand--_GU-VDIHnk) | [Unsplash](https://unsplash.com/license) |
+| service-stainremoval.webp | A folded white cloth blotting a tea stain on a cotton shirt | Generated for Calidry | Original illustration |
+| service-darning.webp | Hands stitching a seam with a needle and thread | [Amari Shutters](https://unsplash.com/photos/hands-sewing-light-fabric-with-a-needle-and-thread-_8u5_5zKRrM) | [Unsplash](https://unsplash.com/license) |
+| process-collect.webp | A basket of light laundry being gathered for pickup | [Kaboompics.com](https://www.pexels.com/photo/close-up-of-woman-holding-basket-with-fresh-laundry-4959880/) | [Pexels](https://www.pexels.com/license/) |
+| process-check.webp | Hands checking the care symbols on a cotton garment label | [Dmitriy Steinke](https://www.pexels.com/photo/female-hands-holding-100-cotton-clothing-label-31438256/) | [Pexels](https://www.pexels.com/license/) |
+| process-clean.webp | Laundry turning behind the glass of a front-loading washer | [engin akyurt](https://unsplash.com/photos/washing-machine-drum-with-clothes-and-water-MzMSkxiUZgY) | [Unsplash](https://unsplash.com/license) |
+| process-return.webp | Light blue towels folded and stacked for return | [Antonio Araujo](https://unsplash.com/photos/a-stack-of-folded-towels-sitting-on-top-of-a-table-d0RbiJeEMQI) | [Unsplash](https://unsplash.com/license) |
+| pickup-folded-shirt.webp | A row of pressed white shirts on wooden hangers | [Pew Nguyen](https://www.pexels.com/photo/white-shirts-on-hangers-17293343/) | [Pexels](https://www.pexels.com/license/) |
+| care-closeup.webp | Close view of the stitching and fold on a white shirt collar | [Liana S](https://unsplash.com/photos/close-up-of-a-crisp-white-collared-shirt-58FjYPfwmpo) | [Unsplash](https://unsplash.com/license) |
+| pickup-laundry-bag.webp | An open fabric laundry bag filled with rolled clothes | [Sarah Chai](https://www.pexels.com/photo/crop-faceless-woman-with-laundry-bag-in-hands-7282809/) | [Pexels](https://www.pexels.com/license/) |
+| guide-saree.webp | Folded silk sarees with gold borders and purple woven motifs | [Sharath G.](https://www.pexels.com/photo/close-up-of-silk-saree-with-traditional-pattern-10317106/) | [Pexels](https://www.pexels.com/license/) |
+| guide-bridal.webp | Gold embroidery and beadwork on a red bridal lehenga | [Rahul kumar](https://www.pexels.com/photo/elegant-red-bridal-lehenga-with-embroidery-35533303/) | [Pexels](https://www.pexels.com/license/) |
+| guide-suit.webp | Cuffs and sleeve buttons on a row of dark suit jackets | [Nate Johnston](https://unsplash.com/photos/a-bunch-of-suits-hanging-on-a-rack-NQt7oV6bP9M) | [Unsplash](https://unsplash.com/license) |
+| guide-curtains.webp | Daylight filtering through sheer white curtains | [景瑞 高](https://unsplash.com/photos/white-sheer-curtains-billowing-in-breeze-gKF4jDn07K0) | [Unsplash](https://unsplash.com/license) |
+| guide-duvet.webp | A white duvet and pillows beside a bright window | [Eugenia Pan'kiv](https://unsplash.com/photos/white-bed-linen-near-white-window-curtain-fhbcVMPdTts) | [Unsplash](https://unsplash.com/license) |
+| guide-sneakers.webp | A sneaker being wiped by hand with a blue cloth | [Deybson Mallony](https://www.pexels.com/photo/a-tattooed-person-cleaning-a-shoe-4914582/) | [Pexels](https://www.pexels.com/license/) |
+| guide-express.webp | Clean laundry folded on top of a washing machine | [Nellie Adamyan](https://unsplash.com/photos/freshly-folded-laundry-on-top-of-a-washing-machine-ctYucb0fFNM) | [Unsplash](https://unsplash.com/license) |
+| guide-bags.webp | Structured brown leather handbags with flap closures | [Mathias Reding](https://www.pexels.com/photo/close-up-of-a-brown-leather-hand-bag-14806252/) | [Pexels](https://www.pexels.com/license/) |
+
 # Calidry Blog photography
 
 Every article has a separate cover and three original-source photographs inside. The photos illustrate the subjects discussed. The people and businesses pictured are independent of Calidry. The linked file pages give the original credits, dates and licences. Each photo has been exported as WebP at web resolution. Responsive layouts may crop its display. The licence listed for each photograph applies to its web versions as well. The article text and site code are separate from the images.

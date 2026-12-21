@@ -640,7 +640,6 @@ input[type=checkbox]{margin:0;width:20px;height:20px;border-radius:4px}
 .shop-photo figcaption{position:static;margin-top:11px;display:flex;gap:8px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .shop-photo figcaption a{border-radius:0;box-shadow:none;padding:0;background:none}
 .shop-photo figcaption a:first-child{font-weight:600;letter-spacing:-.018em}
-.shop-photo figcaption a:last-child{color:var(--slate);font-size:.84rem;text-underline-offset:3px}
 .shop-photo figcaption a:hover{text-decoration:underline}
 .rating .star,.stars{color:#c97a07}
 .rating .star{font-size:1.1rem}
@@ -691,7 +690,6 @@ input[type=checkbox]{margin:0;width:20px;height:20px;border-radius:4px}
  .testimonial .review-credit{gap:10px}
  .shop-photo figcaption{gap:6px 13px}
  .shop-photo figcaption a{font-size:.875rem}
- .shop-photo figcaption a:last-child{font-size:.81rem}
 }
 @media(max-width:470px){
  .testimonial .review-credit{gap:8px}
@@ -751,3 +749,27 @@ input[type=checkbox]{margin:0;width:20px;height:20px;border-radius:4px}
   .chat .waMotion>path:first-child{fill:LinkText;stroke:Canvas}
   .chat .waMotion>path:last-child{fill:Canvas}
 }
+
+/* Keep the subject in view in short banners, tiles and square thumbnails. */
+img[src$="service-washandfold.webp"]{object-position:50% 62%}
+img[src$="service-washandpress.webp"]{object-position:50% 40%}
+img[src$="service-steampress.webp"]{object-position:50% 54%}
+img[src$="service-shoecare.webp"]{object-position:50% 73%}
+img[src$="service-bagcare.webp"]{object-position:50% 43%}
+img[src$="service-homecare.webp"]{object-position:50% 71%}
+img[src$="service-stainremoval.webp"]{object-position:50% 67%}
+img[src$="service-darning.webp"]{object-position:50% 53%}
+img[src$="process-collect.webp"]{object-position:50% 53%}
+img[src$="process-check.webp"]{object-position:50% 54%}
+img[src$="process-clean.webp"]{object-position:50% 57%}
+img[src$="process-return.webp"]{object-position:50% 57%}
+img[src$="pickup-folded-shirt.webp"]{object-position:50% 41%}
+.booking img[src$="pickup-laundry-bag.webp"]{object-position:50% 28%}
+img[src$="guide-saree.webp"]{object-position:50% 56%}
+img[src$="guide-bridal.webp"]{object-position:50% 46%}
+img[src$="guide-suit.webp"]{object-position:50% 52%}
+img[src$="guide-curtains.webp"]{object-position:50% 44%}
+img[src$="guide-duvet.webp"]{object-position:50% 69%}
+img[src$="guide-sneakers.webp"]{object-position:50% 49%}
+img[src$="guide-express.webp"]{object-position:50% 55%}
+img[src$="guide-bags.webp"]{object-position:50% 55%}

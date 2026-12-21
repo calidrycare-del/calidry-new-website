@@ -74,7 +74,7 @@ function expandPhoto(button){
 }
 $$('details[data-stage]').forEach(d=>d.addEventListener('toggle',()=>{
  if(!d.open)return;
- const image=$('.journey img');image.src='/media/process-'+d.dataset.stage+'.webp';image.alt=d.querySelector('summary').textContent;
+ const image=$('.journey img');image.src='/media/process-'+d.dataset.stage+'.webp';image.alt=catalog.photoAlt['process-'+d.dataset.stage];
 }));
 function normalize(t){return t.trim().toLowerCase().replace(/[^a-z0-9\u0d00-\u0d7f]+/g,'').replace(/കാക്കനാട്/g,'kakkanad').replace(/എടപ്പള്ളി/g,'edappally').replace(/കലൂർ/g,'kaloor').replace(/വൈറ്റില/g,'vyttila').replace(/പാടിവട്ടം/g,'padivattom').replace(/പാലാരിവട്ടം/g,'palarivattom').replace(/edapally/g,'edappally').replace(/vytilla/g,'vyttila').replace(/kakkanadu/g,'kakkanad').replace(/cochin/g,'kochi')}
 const serviceBySlug=slug=>S.find(s=>s.slug===slug);
@@ -170,6 +170,8 @@ function kochiToday(){
  const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'});
  return date.format(new Date());
 }
+// Keep an explicit opt-out when the pickup dialog is reopened on this page.
+let pickupTermsChecked=true;
 function formHtml(slug,locality=area){
  const picked=pickedServices(slug);
  // Keep a multi-service estimate together, while allowing a single replacement.
@@ -187,8 +189,9 @@ function formHtml(slug,locality=area){
  <p id="localHint" class="fine">Free within 10 km of Padivattom. <a href="${C.whatsapp}?text=${encodeURIComponent('Hi Calidry! My locality isn’t listed. Could you check if pickup is available at my address?')}" target="_blank" rel="noopener noreferrer" aria-label="Not listed? Check your area on WhatsApp">Not listed?</a></p>
  <div class="date-pick"><div class="date-shortcuts"><button type="button" data-day="0" aria-pressed="false">Today</button><button type="button" data-day="1" aria-pressed="false">Tomorrow</button></div><label>Pickup date<input type="date" id="pickupDate" min="${kochiToday()}" max="9999-12-31" autocomplete="off" required></label></div>
  <details class="quote-review" hidden><summary></summary><ul></ul><p>We’ll confirm weight and final charges at pickup.</p></details>
+ <label class="pickup-consent"><input type="checkbox" id="pickupTerms" required${pickupTermsChecked?' checked':''} autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label>
  <p class="error" id="pickup-error" role="alert" hidden></p>
- <button type="submit" class="btn gold">${icon('wa')} Continue to WhatsApp</button>
+ <button type="submit" class="btn gold"${pickupTermsChecked?'':' disabled'}>${icon('wa')} Continue to WhatsApp</button>
  <p class="footnote">Tap <b>Send</b> in WhatsApp. We’ll confirm the time.</p>
  <div data-handoff hidden><a target="_blank" rel="noopener noreferrer" class="textlink">Reopen WhatsApp</a></div></form>`;
 }
@@ -270,6 +273,7 @@ function sendToWhatsApp(e){
  date.min=kochiToday();
  if(!date.value)return invalid('Choose a pickup date.','pickupDate');
  if(!date.validity.valid)return invalid('Choose today or a later date in Kochi.','pickupDate');
+ if(!field('pickupTerms').checked)return invalid('Please agree to the Terms and Conditions to continue.','pickupTerms');
  error.hidden=true;
  const place=locality;
  started(form);
@@ -375,7 +379,7 @@ for(const d of $$('.foldout')){
   if(d.dataset.image){
    const picture=$('.focus-photo');
    picture.src='/media/service-'+d.dataset.image+'.webp';
-   picture.alt=serviceBySlug(d.dataset.image).tip;
+   picture.alt=catalog.photoAlt['service-'+d.dataset.image];
   }
   if(!$('#rateSearch')?.value&&d.getBoundingClientRect().top<72)d.scrollIntoView({block:'start'});
  });
@@ -389,9 +393,21 @@ document.addEventListener('input',e=>{
   started(el.form);
   if(el.id==='pickupService'){showQuote(el.form);updateChat()}
   if(el.id==='pickupDate')reflectDate(el.form);
+  if(el.id==='pickupTerms'){
+   pickupTermsChecked=el.checked;
+   $('button[type="submit"]',el.form).disabled=!el.checked;
+  }
   clearDraft(el.form);
   $('.error',el.form).hidden=true;
   $$('[aria-invalid]',el.form).forEach(f=>{f.removeAttribute('aria-invalid');f.removeAttribute('aria-errormessage')});
+ }
+});
+window.addEventListener('pageshow',()=>{
+ const consent=$('form.pickup #pickupTerms');
+ if(consent){
+  pickupTermsChecked=consent.checked;
+  $('button[type="submit"]',consent.form).disabled=!consent.checked;
+  if(!consent.checked)clearDraft(consent.form);
  }
 });
 document.addEventListener('submit',e=>{if(e.target.matches('.pickup'))sendToWhatsApp(e)});

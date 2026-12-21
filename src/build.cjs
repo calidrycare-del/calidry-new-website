@@ -1,6 +1,7 @@
 const fs=require('node:fs');
 const {services:S,faqs,locations,contact:C,reviews,googleSnapshot,blogSlug,blogTitle,undergarmentPolicy}=require('./data.json');
 const content=require('./content.json');
+const photoAlt=require('./image-alt.json');
 const icons=fs.readFileSync('src/icons.svg','utf8').replace('</defs>',`<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
 <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
 <symbol id="back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -76,7 +77,7 @@ const directory=`<div class="selector">
  <div class="new-place" hidden><p>This area isn’t listed. Ask us to check your address.</p><a class="textlink" href="${C.whatsapp}?text=Hi" target="_blank" rel="noopener">Check on WhatsApp</a></div>
  </div>`;
 const compact=S.map(({slug,name,tip,turnaround})=>({slug,name,tip,turnaround}));
-fs.writeFileSync('dist/catalog.js',`const catalog=${JSON.stringify({services:compact,locations,contact:C})};\n`);
+fs.writeFileSync('dist/catalog.js',`const catalog=${JSON.stringify({services:compact,locations,contact:C,photoAlt:Object.fromEntries(Object.entries(photoAlt).filter(([key])=>/^(service|process)-/.test(key)))})};\n`);
 const footer=`<footer><div class="wrap footgrid"><div>${logo}<p>We do laundry, you do life!</p></div><div><strong>Visit Calidry</strong>${external(C.maps,address)}${phone}<a href="mailto:${C.email}">${C.email}</a></div>
 <div><strong>Explore</strong><a href="/aboutus/">About us</a><a href="/serviceareas/">Pickup areas</a><a href="/contact/">Contact us</a><a href="/blog/">Blog</a></div>
 <div><strong>Help</strong><a href="/help/">Questions</a><a href="/reviews/">Reviews</a><a href="${howLink}">How it works</a><a href="${priceLink}">Prices &amp; services</a></div><a class="btn gold" data-book="" href="${bookingLink}">Book a pickup</a></div>
@@ -120,7 +121,7 @@ const hero=`<section id="home" aria-label="Doorstep laundry in Kochi">
 <p class="limits">Free pickup &amp; delivery within 10 km of Padivattom</p>
 <a class="trust" href="${C.maps}" target="_blank" rel="noopener">${icon('google')}<span title="Google Maps, ${googleSnapshot.label}">${googleSnapshot.rating} <span aria-hidden="true" class="trust-star">★</span> · ${googleSnapshot.count} Google reviews</span></a>
 </div></div><script>showOpening()</script></section>`;
-const tile=s=>`<article class="tile"><a href="/${s.slug}/"><div class="tile-photo">${img('service-'+s.slug,'')}</div><h3>${s.name}</h3><div class="tileprice"><b>${s.example}</b><span>${s.turnaround.split(',')[0]}</span></div></a></article>`;
+const tile=s=>`<article class="tile"><a href="/${s.slug}/"><div class="tile-photo">${img('card-service-'+s.slug,photoAlt['service-'+s.slug])}</div><h3>${s.name}</h3><div class="tileprice"><b>${s.example}</b><span>${s.turnaround.split(',')[0]}</span></div></a></article>`;
 const shortlist=`<section class="wrap pad" id="services"><div class="section-title"><div>${eyebrow('Services & pricing')}<h2>What’s in your bag?</h2></div><a href="/services/" class="textlink">All 9 services</a></div>
 <div class="tileGrid">${S.slice(0,4).map(tile).join('')}</div>
 <div class="quicklinks"><a class="mobile-all textlink" href="/services/">All 9 services</a><a class="textlink" href="${priceLink}#estimate">Estimate your bill</a><button class="textlink" data-book="unsure">Help me choose</button></div></section>`;
@@ -143,12 +144,12 @@ const artIntro=(tag,title,copy,buttons,src,alt)=>`<section class="wrap pad dual 
 const order=[0,4,2,1,3,5,7,6,8];
 const timing=s=>s.turnaround.split(',')[0];
 const days=s=>`<span class="timing">${icon('clock')} ${timing(s)}</span>`;
-const thumb=s=>img('service-'+s.slug,'','thumbnail');
+const thumb=s=>img('thumb-service-'+s.slug,'','thumbnail');
 const noteBlock=(s,i)=>s.note?`<p class="fine care-note">${i===6?'Results depend on the fabric and the stain. Complete removal isn’t guaranteed. Treatment is at your risk and is chargeable regardless of the result.':s.note}</p>`:'';
 const needsList=needs.map(([name,desc,which])=>`<details class="foldout need" name="need" data-image="${S[which[0]].slug}"><summary>${thumb(S[which[0]])}<span class="keytext">${name}<small>${desc}</small></span>${icon('chev')}</summary>
 <div class="solutions">${which.map(i=>`<section><div class="solution"><a href="/${S[i].slug}/">${S[i].name}</a><span>${priceLabels[i]}</span></div><p>${descriptionsShort[i]} · ${timing(S[i])}</p><div class="inline-links">${book(S[i].slug)}<a class="textlink" href="/${S[i].slug}/">Details &amp; ${S[i].groups.length?'prices':'care'}</a></div></section>`).join('')}</div></details>`).join('');
 page('services','Laundry and garment care services | Calidry Kochi','Choose what you need cleaned. See the right service, price and return time for your items.',
-`<section class="wrap pad guide-layout"><div class="sticky-intro">${intro('Services','What needs a little care?','Choose an item to find the right service.')}${img('service-washandfold','Everyday laundry','focus-photo',true)}</div><div class="choice-list">${needsList}<div class="unresolved"><p>Still unsure?</p><button class="textlink" data-book="unsure">Help me choose</button></div></div></section>`);
+`<section class="wrap pad guide-layout"><div class="sticky-intro">${intro('Services','What needs a little care?','Choose an item to find the right service.')}${img('service-washandfold',photoAlt['service-washandfold'],'focus-photo',true)}</div><div class="choice-list">${needsList}<div class="unresolved"><p>Still unsure?</p><button class="textlink" data-book="unsure">Help me choose</button></div></div></section>`);
 function prices(s,i){
  return s.groups.map(g=>`<div class="price-group">${s.groups.length>1?`<h4>${g.title}</h4>`:''}<dl>${s.picks.filter(k=>entries[k].group===g.title).map(k=>{
  const e=entries[k];
@@ -231,16 +232,16 @@ for(const [i,s] of S.entries()){
  page(s.slug,title,meta,
  artIntro('<a href="/services/">Services</a> / Kochi',isShoe?'Shoe laundry in Kochi':s.name,
  isShoe?'We hand-clean each pair to suit the material. Pickup and delivery are free within 10 km of our Padivattom store.':descriptions[i],
- buttons,'service-'+s.slug,isShoe?'White low-top sneaker beside a wooden cleaning brush':s.tip)
+ buttons,'service-'+s.slug,photoAlt['service-'+s.slug])
  +`<section id="options" class="mint"><div class="wrap pad dual specifics">${priced}${about}</div></section>
  <section class="wrap pad dual faq care-faq"><div><h2>Before pickup</h2>${isShoe?shoeEnquiry:''}${endorsement}</div>${questions}</section>`, 'service-'+s.slug);
 }
 const journey=[['collect','Collection','We confirm a pickup time and meet you at your home or office. Check your pockets and keep special-care items separate.'],['check','Inspection','We check care labels, seams and stains. Tell us about delicate embroidery, tricky marks or special requests.'],['clean','Cleaning','Fabric, colour and condition guide the treatment. We sort lights and darks and choose a suitable wash or specialist treatment.'],['return','Delivery','We fold or hang your items, pack them and bring them back at the agreed time. Pay by cash or UPI.']];
-const walk=`<section class="wrap pad dual journey"><div>${eyebrow('Inside Calidry')}<h2>From pickup<br>to delivery.</h2>${journey.map(([id,t,p],i)=>`<details name="stage"${i?'':' open'} data-stage="${id}"><summary>${t}${icon('plus')}</summary><div class="answer">${p}</div></details>`).join('')}</div>${img('process-collect','Laundry ready for pickup','feature',true)}</section>`;
+const walk=`<section class="wrap pad dual journey"><div>${eyebrow('Inside Calidry')}<h2>From pickup<br>to delivery.</h2>${journey.map(([id,t,p],i)=>`<details name="stage"${i?'':' open'} data-stage="${id}"><summary>${t}${icon('plus')}</summary><div class="answer">${p}</div></details>`).join('')}</div>${img('process-collect',photoAlt['process-collect'],'feature',true)}</section>`;
 page('howwework','How laundry pickup works in Kochi | Calidry','See how our Padivattom team handles collection, cleaning, packing and delivery.',
- artIntro('How it works','We do laundry,<br>you do life!','Choose a service, locality and pickup date. Send your request on WhatsApp. We’ll arrange a time with you.',highlights,'pickup-folded-shirt','White cotton shirt ready for delivery')+`<div class="mint">${walk}</div>`+help);
+ artIntro('How it works','We do laundry,<br>you do life!','Choose a service, locality and pickup date. Send your request on WhatsApp. We’ll arrange a time with you.',highlights,'pickup-folded-shirt',photoAlt['pickup-folded-shirt'])+`<div class="mint">${walk}</div>`+help);
 page('aboutus','About our Padivattom laundry | Calidry','Two cousins started Calidry in Kochi in 2021. Meet the laundry service behind your doorstep pickup.',
- artIntro('About Calidry','Two cousins.<br>One local laundry.','In 2021, two cousins in Kochi started Calidry to take one weekly chore off their neighbours’ hands. Today our Padivattom team handles everything from everyday cottons to silk sarees, shoes and repairs.',`<div class="actions"><a class="btn navy" href="/contact/">Visit our store</a><a href="/services/" class="textlink">Our services</a></div>`,'care-closeup','Detail of a cotton cuff')+`<div class="mint">${walk}</div>`+proof);
+ artIntro('About Calidry','Two cousins.<br>One local laundry.','In 2021, two cousins in Kochi started Calidry to take one weekly chore off their neighbours’ hands. Today our Padivattom team handles everything from everyday cottons to silk sarees, shoes and repairs.',`<div class="actions"><a class="btn navy" href="/contact/">Visit our store</a><a href="/services/" class="textlink">Our services</a></div>`,'care-closeup',photoAlt['care-closeup'])+`<div class="mint">${walk}</div>`+proof);
 page('reviews','Customer reviews | Calidry Kochi','See ten selected five-star Google Maps reviews and customer photos from Calidry in Padivattom, Kochi.',pageTop+areaBar);
 faqs.find(q=>q.q==='Do you offer express service?').a=rush;
 faqs.find(q=>q.q==='When will my items come back?').a='Return times vary by service, from 1–2 days for Wash & Fold to 7–8 days for darning. See <a href="/pricesandservices/">prices and times</a> for each service.';
@@ -249,7 +250,7 @@ page('help','Laundry pickup & care help | Calidry Kochi','Get answers about our 
 page('serviceareas','Pickup areas in Kochi | Calidry','Check laundry and shoe pickup in Edappally, Kakkanad, Kaloor and nearby areas. Free pickup and delivery within 10 km of our Padivattom store in Kochi.',`<section class="wrap pad dual areas"><div>${intro('Pickup areas','Choose your pickup area','Select a locality to start your request. Pickup and delivery are free within 10 km of our Padivattom store. We’ll confirm your exact address on WhatsApp.')}${shop}</div><div id="inlineArea">${directory}<a class="textlink" href="/shoecare/">Shoe laundry prices and pickup</a></div></section>`);
 page('contact','Contact Calidry | Padivattom, Kochi','Call, visit or message Calidry for laundry pickup in Kochi.',`<section class="wrap pad dual contact"><div>${intro('Contact us','Let’s talk laundry.')}<p class="lead">${address}</p><div class="contacts">${external(C.maps,icon('pin')+'Get directions')}${phone}${ask()}<a href="mailto:${C.email}">${C.email}</a>${external(C.instagram,'Instagram')}</div>${book()}</div>${shop}</section>`);
 page('scheduleourservices','Request a laundry pickup in Kochi | Calidry','Request a pickup on WhatsApp with your service, locality and date. No upfront payment.',
- `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose your service, locality and date. We’ll confirm the pickup time on WhatsApp.')}${img('process-collect','Laundry ready for pickup','feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><a class="btn gold" target="_blank" rel="noopener" href="${C.pickupWhatsapp}">Request a pickup on WhatsApp</a></div></section>`);
+ `<section class="wrap pad dual booking"><div>${intro('Doorstep collection','Book a pickup','Choose your service, locality and date. We’ll confirm the pickup time on WhatsApp.')}${img('pickup-laundry-bag',photoAlt['pickup-laundry-bag'],'feature')}</div><div id="inlineBook"><p class="lead">Send your service, locality and preferred date on WhatsApp.</p><form action="${C.whatsapp}" method="get" target="_blank" rel="noopener noreferrer"><input type="hidden" name="text" value="${new URL(C.pickupWhatsapp).searchParams.get('text').replaceAll('&','&amp;').replaceAll('"','&quot;')}"><label class="pickup-consent"><input type="checkbox" id="pickupTerms" required checked autocomplete="off"><span>I agree to the <a href="/termsandconditions" target="_blank" rel="noopener noreferrer">Terms and Conditions</a>.</span></label><button type="submit" class="btn gold">Request a pickup on WhatsApp</button></form></div></section>`);
 for(const [slug,title,key] of [['termsandconditions','Terms & Conditions','terms'],['privacypolicy','Privacy Policy','privacy']]){
  page(slug,title+' | Calidry',title+' for Calidry, Padivattom, Kochi.',`<article class="wrap pad prose">${intro('Calidry',title)}${content[key]}</article>`);
 }

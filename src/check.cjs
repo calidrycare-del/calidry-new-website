@@ -65,7 +65,11 @@ assert.deepEqual(sample.split('\n').slice(1),['Services: Wash & Fold, Shoe Laund
 const renderPickup=new Function('S','C','areas','area','esc','icon',serviceFns+block('function kochiToday(','function showForm(')+'return formHtml')(S,catalog.contact,catalog.locations,'Kaloor',s=>s,()=>'' );
 const form=renderPickup('shoecare');
 assert.equal((form.match(/<label>/g)||[]).length,3);
-assert.equal((form.match(/ required>/g)||[]).length+(form.match(/ required /g)||[]).length,3);
+assert.equal((form.match(/ required>/g)||[]).length+(form.match(/ required /g)||[]).length,4);
+assert(form.includes('id="pickupTerms" required checked')&&form.includes('href="/termsandconditions" target="_blank"'));
+assert(form.includes('type="submit" class="btn gold">'));
+assert(read('scheduleourservices/index.html').includes('id="pickupTerms" required checked'));
+assert(form.indexOf('id="pickupTerms"')<form.indexOf('Continue to WhatsApp'));
 assert(form.includes('id="pickupService"')&&form.includes('value="shoecare" selected')&&form.includes('value="Kaloor"'));
 assert(form.includes('type="date" id="pickupDate" min="')&&form.includes('action="'+catalog.contact.whatsapp+'"'));
 assert(renderPickup('washandfold,shoecare').includes('value="washandfold,shoecare" selected'));
@@ -155,6 +159,33 @@ for(const r of data.reviews){
   for(const p of r.photos)assert(html.includes(p.file),p.file);
  }
 }
+// Verify the visible shop caption and the service and care photography.
+const alt=require('./image-alt.json');
+for(const [stem,label] of Object.entries(alt)){
+ checkPath('/media/'+stem+'.webp','image-alt.json');
+ assert(label&&label.trim(),stem);
+}
+for(const file of pages){
+ const page=read(file);
+ if(page.includes('class="shop shop-photo"')){
+  assert(!page.includes(data.storefront.credit)&&!page.includes('Retouched'),file);
+  assert(page.includes('Padivattom, Kochi</a></figcaption>'),file);
+ }
+ for(const [,stem,desc] of page.matchAll(/<img[^>]+src="\/media\/([^"]+)\.webp"[^>]* alt="([^"]*)"/g)){
+  if(alt[stem])assert.equal(desc,alt[stem],file);
+ }
+}
+for(const {slug} of S){
+ const key='service-'+slug;
+ assert.equal(catalog.photoAlt[key],alt[key]);
+ assert(read(slug+'/index.html').includes('alt="'+alt[key]+'"'));
+}
+for(const {slug} of require('./decisions.json')){
+ const page=read('care/'+slug+'/index.html');
+ const cover=page.match(/<img[^>]+src="\/media\/(guide-[a-z-]+)\.webp"/)?.[1];
+ assert(cover&&alt[cover]&&page.includes('alt="'+alt[cover]+'"'),slug);
+ assert(page.includes('property="og:image" content="https://www.calidry.care/media/'+cover+'.webp"'),slug);
+}
 const slides=data.reviews.map((r,i)=>({hidden:i>0}));
 const cycle=new Function('$$',block('const reviewSlides=','const swipe=')+'return showReview')(()=>slides);
 for(let i=0;i<=10;i++){
@@ -193,8 +224,42 @@ for(const place of eligible)for(const service of S){
  assert.deepEqual(Array.from(select.matchAll(/<option value="([^"]+)"/g),m=>m[1]),eligible);
  assert.equal(select.match(/ selected/g).length,1);
  assert(select.includes('value="'+place+'" selected>'));
- assert.equal((markup.match(/ required\b/g)||[]).length,3);
+ assert.equal((markup.match(/ required\b/g)||[]).length,4);
  assert.deepEqual(msg([service.slug],place,'2027-02-10').split('\n').slice(1),['Service: '+service.name,'Locality: '+place,'Pickup date: 10 Feb 2027']);
  nRequests++;
 }
 console.log('Checked '+nRequests+' service/locality combinations, '+eligible.length+' areas and the directory links.');
+
+// Exercise both consent states without a network or messaging handoff.
+{
+ const fields={'#pickupService':{value:'washandfold'},'#locality':{value:eligible[0]},
+  '#pickupDate':{value:'2099-01-01',validity:{valid:true}},
+  '#pickupTerms':{checked:false,closest:()=>({after(){}}),focus(){},scrollIntoView(){},setAttribute(){}},
+  '.error':{hidden:true},'[data-handoff]':{hidden:true},a:{removeAttribute(){delete this.href}}};
+ const draft={value:''},pickup={elements:{namedItem:()=>draft}};
+ const mockWindow={};
+ require('node:vm').runInNewContext(read('refs.js'),{
+  window:mockWindow,document:{},location:{search:''},URLSearchParams,URL,
+  crypto:require('node:crypto').webcrypto
+ });
+ const send=new Function('S','C','areas','$','window','started','quoteFor','specialty','setArea','set','areaKey','area','track','page',
+  serviceFns+block('function kochiToday(','function formHtml(')+block('function buildMessage(','function priceQuery(')+'return sendToWhatsApp')
+ (S,catalog.contact,eligible,key=>fields[key],mockWindow,()=>{},()=>null,'',()=>{},()=>{},'area','',()=>{}, 'booking');
+ let blocked=false;
+ const event={target:pickup,preventDefault(){blocked=true}};
+ send(event);
+ assert(blocked&&!draft.value&&fields['.error'].textContent.includes('Terms and Conditions'));
+ fields['#pickupTerms'].checked=true;
+ blocked=false;
+ send(event);
+ assert(!blocked&&draft.value.includes('request a pickup')&&fields.a.href.startsWith(catalog.contact.whatsapp));
+ const accepted=draft.value;
+ assert.match(accepted,/\nRef: CD-[A-HJ-NP-Z2-9]{8}$/);
+ assert.equal(new URL(fields.a.href).searchParams.get('text'),accepted);
+ send(event);
+ assert.equal(draft.value,accepted);
+ fields['#pickupTerms'].checked=false;
+ send(event);
+ assert(blocked&&!draft.value&&fields['[data-handoff]'].hidden&&!fields.a.href);
+ console.log('Pickup terms, draft references, repeat requests and withdrawal verified.');
+}

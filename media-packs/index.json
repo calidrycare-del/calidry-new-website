@@ -409,6 +409,10 @@
    30278
   ],
   [
+   "blog/small-leather-bags-in-a-range-of-dyed-colours.webp",
+   124932
+  ],
+  [
    "blog/small/1975-foundation-stone-at-dhobi-khana-in-fort-kochi.webp",
    51122
   ],
@@ -747,7 +751,9 @@
   [
    "blog/small/shelves-and-rails-of-folded-and-hanging-clothes.webp",
    23826
-  ],
+  ]
+ ],
+ "part-04.bin": [
   [
    "blog/small/shelves-of-folded-white-mundus-in-a-shop.webp",
    44346
@@ -759,9 +765,7 @@
   [
    "blog/small/shirts-and-jackets-hanging-above-an-open-shelf.webp",
    39272
-  ]
- ],
- "part-04.bin": [
+  ],
   [
    "blog/small/shoe-cleaner-working-on-a-customer-s-footwear.webp",
    52880
@@ -925,10 +929,6 @@
   [
    "blog/small/yellow-perspiration-mark-on-a-white-cotton-t-shirt.webp",
    6710
-  ],
-  [
-   "blog/small-leather-bags-in-a-range-of-dyed-colours.webp",
-   124932
   ],
   [
    "blog/socks-pegged-along-a-washing-line.webp",
@@ -1109,8 +1109,24 @@
    30246
   ],
   [
+   "card-service-drycleaning.webp",
+   62672
+  ],
+  [
+   "card-service-shoecare.webp",
+   36864
+  ],
+  [
+   "card-service-steampress.webp",
+   26490
+  ],
+  [
+   "card-service-washandfold.webp",
+   43858
+  ],
+  [
    "care-closeup.webp",
-   177638
+   17360
   ],
   [
    "favicon.png",
@@ -1121,9 +1137,43 @@
    106296
   ],
   [
+   "guide-bags.webp",
+   43880
+  ],
+  [
+   "guide-bridal.webp",
+   225268
+  ],
+  [
+   "guide-curtains.webp",
+   141542
+  ],
+  [
+   "guide-duvet.webp",
+   40426
+  ],
+  [
+   "guide-express.webp",
+   156588
+  ],
+  [
+   "guide-saree.webp",
+   157774
+  ],
+  [
+   "guide-sneakers.webp",
+   90730
+  ],
+  [
+   "guide-suit.webp",
+   126334
+  ],
+  [
    "icon-48.png",
    3948
-  ],
+  ]
+ ],
+ "part-06.bin": [
   [
    "navy-tall.mp4",
    863528
@@ -1131,9 +1181,7 @@
   [
    "navy-tall.webp",
    64282
-  ]
- ],
- "part-06.bin": [
+  ],
   [
    "navy-wide.mp4",
    966642
@@ -1160,61 +1208,101 @@
   ],
   [
    "pickup-folded-shirt.webp",
-   114548
-  ],
-  [
-   "process-check.webp",
-   107252
-  ],
-  [
-   "process-clean.webp",
-   101590
-  ],
-  [
-   "process-collect.webp",
-   69470
-  ],
-  [
-   "process-return.webp",
-   61882
-  ],
-  [
-   "service-bagcare.webp",
-   95218
-  ],
-  [
-   "service-darning.webp",
-   190986
-  ],
-  [
-   "service-drycleaning.webp",
-   84976
-  ],
-  [
-   "service-homecare.webp",
-   93770
-  ],
-  [
-   "service-shoecare.webp",
-   95366
+   68618
   ]
  ],
  "part-07.bin": [
   [
+   "pickup-laundry-bag.webp",
+   202520
+  ],
+  [
+   "process-check.webp",
+   88644
+  ],
+  [
+   "process-clean.webp",
+   81882
+  ],
+  [
+   "process-collect.webp",
+   85304
+  ],
+  [
+   "process-return.webp",
+   103408
+  ],
+  [
+   "service-bagcare.webp",
+   179824
+  ],
+  [
+   "service-darning.webp",
+   51672
+  ],
+  [
+   "service-drycleaning.webp",
+   229016
+  ],
+  [
+   "service-homecare.webp",
+   55854
+  ],
+  [
+   "service-shoecare.webp",
+   137470
+  ],
+  [
    "service-stainremoval.webp",
-   138232
+   142270
   ],
   [
    "service-steampress.webp",
-   69760
+   85348
   ],
   [
    "service-washandfold.webp",
-   96154
+   162844
   ],
   [
    "service-washandpress.webp",
-   54590
+   30662
+  ],
+  [
+   "thumb-service-bagcare.webp",
+   6494
+  ],
+  [
+   "thumb-service-darning.webp",
+   2378
+  ],
+  [
+   "thumb-service-drycleaning.webp",
+   4826
+  ],
+  [
+   "thumb-service-homecare.webp",
+   2946
+  ],
+  [
+   "thumb-service-shoecare.webp",
+   3196
+  ],
+  [
+   "thumb-service-stainremoval.webp",
+   3060
+  ],
+  [
+   "thumb-service-steampress.webp",
+   4010
+  ],
+  [
+   "thumb-service-washandfold.webp",
+   4344
+  ],
+  [
+   "thumb-service-washandpress.webp",
+   2078
   ],
   [
    "truffle-tall.mp4",
