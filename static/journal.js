@@ -8,6 +8,7 @@
  const book=document.querySelector('.cjcta [data-book]');
  const defaultLabel=book.textContent;
  const price=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',minimumFractionDigits:0,maximumFractionDigits:2}).format(n);
+ const unitSuffix=(unit,quantity)=>unit?' '+(unit==='pair'&&quantity!==1?'pairs':unit):'';
  function change(){
   const unit=sel.selectedOptions[0].dataset.unit;
   byId('unit').textContent=({kg:'Weight in kg','sq ft':'Area in sq ft',pair:'Pairs'})[unit]||'Pieces';
@@ -23,11 +24,11 @@
    const li=document.createElement('li'),remove=document.createElement('button');
    remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+name);
    remove.onclick=()=>{items.delete(id);render();sel.focus()};
-   li.append(name+' × '+quantity+(unit?' '+unit:'')+' · '+price(cents/100),remove);list.appendChild(li);
+   li.append(name+' × '+quantity+unitSuffix(unit,quantity)+' · '+price(cents/100),remove);list.appendChild(li);
   }
   // Keep the quote in memory and only reuse it for the matching services.
   const lines=Array.from(items.values(),entry=>{
-   const suffix=entry.unit?' '+entry.unit:'';
+   const suffix=unitSuffix(entry.unit,entry.quantity);
    return entry.name+' × '+entry.quantity+suffix+' — '+price(Math.round(entry.quantity*entry.rate*100)/100);
   });
   const services=[...new Set([...items.values()].map(i=>i.service))];

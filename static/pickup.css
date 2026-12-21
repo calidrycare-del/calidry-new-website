@@ -247,3 +247,46 @@
 @keyframes cd-ring{0%,60%,100%{transform:rotate(0)}12%,36%{transform:rotate(-12deg)}24%,48%{transform:rotate(12deg)}}
 @keyframes cd-ring-priority{0%,60%,100%{transform:rotate(0)}12%,36%{transform:rotate(12deg)}24%,48%{transform:rotate(-12deg)}}
 @keyframes cd-ready{from{transform:scale(.985);opacity:.76}to{transform:scale(1);opacity:1}}
+
+/* Item-level booking and instant price results */
+.pickup .item-field small{font-weight:400;color:var(--slate)}
+.pickup .item-field select{white-space:nowrap;text-overflow:ellipsis;max-width:100%}
+.pickup .item-field,.pickup .item-field .select,.pickup .item-field select{min-width:0;width:100%}
+.pickup .item-field[hidden],#priceIdeas:empty,#matchCount:empty{display:none}
+#priceIdeas{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+#priceIdeas button{border-radius:22px;padding:7px 13px;min-height:38px;color:var(--navy);background:#eef7f4;font-size:.91rem;font-weight:600}
+#priceIdeas button:is(:hover,:focus-visible){background:var(--mint)}
+#matchCount{margin-top:14px;font-size:.91rem;color:var(--slate)}
+.pricing-layout .price-sample{text-align:right;max-width:39%;text-wrap:balance}
+.price-group .bookRate{background:var(--mint);color:var(--navy);font-size:.86rem;font-weight:600;padding:0 13px;margin:2px 0 2px 12px;min-height:39px;border-radius:11px}
+.price-group .bookRate:is(:hover,:focus-visible){background:var(--navy);color:white}
+.price-group .useRate{margin-left:6px;min-height:39px}
+.price-group .speed-price{display:block;font-size:.84rem;font-weight:600;line-height:1.3;color:var(--darkmint);margin-top:3px}
+.price-group .rate-row{scroll-margin-top:100px}
+.price-group .rate-row:focus-within{background:#f4faf8}
+#rushInfo .inline-links{margin-top:4px;gap:8px 16px}
+#rushInfo p{margin:5px 0}
+#rushInfo .inline-links a{font-size:.95rem}
+@media(max-width:540px){
+ #rushInfo{padding:13px 14px}
+ #rushInfo p,#rushInfo .inline-links a{font-size:.88rem}
+ #rushInfo .inline-links .btn{min-height:39px;padding:6px 13px}
+ #rushInfo .inline-links{gap:4px 12px}
+ .pricing-layout .sticky-intro:has(#matchCount:not(:empty)){margin-bottom:13px}
+ .booking .pickup :is(button,input,select){scroll-margin-block:95px 135px}
+}
+@media(max-width:540px){
+ #priceIdeas{gap:6px;margin-top:10px}
+ #priceIdeas button{font-size:.84rem;padding:6px 10px}
+ .price-group .bookRate{padding:0 9px;margin-left:7px;font-size:.82rem}
+ .price-set .rate-row{gap:6px}
+ .price-set .rate-row dt{font-size:.95rem;line-height:1.32}
+ .pricing-layout .price-sample{max-width:34%;font-size:.88rem}
+}
+@media(max-width:370px){
+ .price-set .rate-row{flex-wrap:wrap;padding:9px 0}
+ .price-set .rate-row dt{flex-basis:auto;max-width:100%;overflow-wrap:normal}
+ .price-set .rate-row dd{margin-left:auto}
+ .price-group .bookRate,.price-group .useRate{padding:0 7px}
+ #priceIdeas button{font-size:.8rem;padding:5px 8px}
+}

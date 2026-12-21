@@ -189,12 +189,13 @@ function speedMarkup(){
  <b>${name}</b><span class="time"></span><strong></strong></button>`).join('')}</div>
  <p id="policy" aria-live="polite"></p></div>`;
 }
-function speedOptions(selected,quote){
+function speedOptions(selected,quote,item=null){
  const services=selected.map(serviceBySlug);
  // A joint return needs enough time for the slowest service. Apply upgrades only to eligible groups.
  const range=[0,1].map(i=>Math.max(...services.map(s=>s.days[i])));
  const standard=range[0]===range[1]?range[1]*24+' hours':range.join('–')+' days';
- const base=quote?quote.paise:services.length===1&&services[0].rate?services[0].rate*100:null;
+ const base=quote?quote.paise:item?item.rate*100:services.length===1&&services[0].rate?services[0].rate*100:null;
+ const starting=!quote&&!item&&services.length===1&&services[0].from;
  const price=paise=>'₹'+(paise/100).toLocaleString('en-IN',{maximumFractionDigits:2});
  return speeds.map(({name,hours,factor,charge})=>{
   const allowed=!hours||services.every(s=>s.times.includes(hours));
@@ -202,7 +203,7 @@ function speedOptions(selected,quote){
   const cost=total===null?null:price(total);
   const fee=hours&&quote?name+' (+'+Math.round((factor-1)*100)+'%) — '+price(total-base):'';
   const days=hours?[hours/24,hours/24]:range;
-  return {name,hours,charge,allowed,cost,fee,days,time:hours?hours+' hours':standard};
+  return {name,hours,charge,allowed,cost,starting,fee,days,time:hours?hours+' hours':standard};
  });
 }
 function returnDate(date,days){
@@ -219,7 +220,7 @@ function policyText(selected,options,mode){
  if(!options[2].allowed)return mixed?'This combination is available at Standard speed only.':'We’ll quote a price after checking your item.';
  if(mode===2)return 'Priority costs twice the standard price.';
  if(!options[1].allowed)return mixed?'For these items together, choose Standard or Priority.':'48 hours is the standard return time.';
- if(options[0].days[0]===2)return mode===1?'50% extra for a 48-hour return agreed by phone.':'Standard takes about 2–3 days. Call to agree a 48-hour Express return.';
+ if(options[0].days[0]===2)return mode===1?'50% extra for a 48-hour return agreed by phone.':'Standard takes about 2–3 days. Call to confirm a 48-hour Express return.';
  return mode===1?'Express costs 50% extra.':'Faster returns require a call.';
 }
 function formHtml(slug,locality=area){
@@ -232,6 +233,7 @@ function formHtml(slug,locality=area){
  <option value="" disabled ${picked.length?'':'selected'}>Choose a service</option>${group}
  ${S.map(s=>`<option value="${s.slug}" ${picked.length===1&&picked[0]===s.slug?'selected':''}>${esc(s.name)}</option>`).join('')}
  </select>${icon('chev')}</span></label>
+ <label class="item-field" hidden>Item <small>(optional)</small><span class="select"><select id="pickupItem" autocomplete="off"></select>${icon('chev')}</span></label>
  ${speedMarkup()}
  <label>Pickup area<span class="select"><select id="locality" required autocomplete="off" aria-describedby="localHint">
  <option value="" disabled ${locality?'':'selected'}>Choose your locality</option>
@@ -257,19 +259,52 @@ function formHtml(slug,locality=area){
  <p class="footnote">Tap <b>Send</b> in WhatsApp. We’ll confirm the time.</p>
  <div data-handoff hidden><a target="_blank" rel="noopener noreferrer" class="textlink">Reopen WhatsApp</a></div></form>`;
 }
+// Use only catalogue keys for explicitly chosen items. A service change clears the old item.
+function itemFor(form){
+ const service=serviceBySlug($('#pickupService',form).value);
+ return service?.rates.find(r=>r.key===$('#pickupItem',form)?.value)||null;
+}
 function quoteFor(form){
+ if(form.dataset.single==='1')return null;
  const q=window.calidryQuote;
  return q&&q.services===$('#pickupService',form).value?q:null;
+}
+function itemChoices(form,key,guide=false){
+ const service=serviceBySlug($('#pickupService',form).value),field=$('#pickupItem',form);
+ const group=$('.item-field',form);
+ field.replaceChildren();
+ group.hidden=!service?.from||!!quoteFor(form);
+ field.disabled=group.hidden;
+ if(group.hidden)return;
+ const related=guide&&service.slug===serviceContext?({
+  'care/saree-dry-cleaning-kochi':['Saree','Pattu saree'],
+  'care/wedding-dress-dry-cleaning-kochi':['Gown','Lehenga','Sherwani'],
+  'care/suit-blazer-cleaning-kochi':['Suit · 2 pieces','Coat','Waistcoat'],
+  'care/curtain-cleaning-kochi':['Curtain · Wash & Press','Curtain · Dry cleaning'],
+  'care/blanket-duvet-cleaning-kochi':['Blanket · Dry cleaning','Duvet · Dry cleaning'],
+  'care/sneaker-cleaning-kochi':['Sneakers'],
+  'care/handbag-luggage-cleaning-kochi':['Small bag','Small leather bag','Small trolley']
+ })[page]:null;
+ const priority=related?.map(name=>service.rates.find(r=>r.name===name)).filter(Boolean)||[];
+ const sorted=[...priority,...service.rates.filter(r=>!priority.includes(r))];
+ field.add(new Option('I’m not sure yet',''));
+ for(const r of sorted){
+  const text=r.name+' · ₹'+r.rate.toLocaleString('en-IN')+(r.unit?'/'+r.unit:'');
+  field.add(new Option(text,r.key));
+ }
+ field.value=key??priority[0]?.key??'';
+ if(field.selectedIndex<0)field.selectedIndex=0;
 }
 function refreshPickup(form){
  const field=id=>$('#'+id,form);
  const selected=pickedServices(field('pickupService').value);
  const quote=quoteFor(form);
- const options=selected.length?speedOptions(selected,quote):[];
+ const item=quote?null:itemFor(form);
+ const options=selected.length?speedOptions(selected,quote,item):[];
  const mode=Number(form.dataset.speed||0),choice=options[mode];
  const date=field('pickupDate'),confirm=field('confirmed'),panel=field('callPanel');
  const paid=!!choice?.hours;
- field('example').textContent=quote?'Your estimate':selected.length===1?serviceBySlug(selected[0]).example:'';
+ field('example').textContent=quote?'Your estimate':item?'Price per '+(item.unit||'item'):selected.length===1?serviceBySlug(selected[0]).example:'';
  field('policy').textContent=choice?policyText(selected,options,mode):'Choose a service to see prices and return times.';
  $$('.tier',form).forEach((card,i)=>{
   const o=options[i],active=!!o&&mode===i;
@@ -278,7 +313,7 @@ function refreshPickup(form){
   card.classList.toggle('confirmed',active&&(!paid||confirm.checked));
   $('.time',card).textContent=o?.allowed?o.time:'';
   const cost=$('strong',card);
-  cost.textContent=!o?['Regular','48 hours','24 hours'][i]:!o.allowed?'Unavailable':o.cost||(selected.length>1?'Varies':'By quote');
+  cost.textContent=!o?['Regular','48 hours','24 hours'][i]:!o.allowed?'Unavailable':o.cost?(o.starting?'From ':'')+o.cost:(selected.length>1?'Varies':'By quote');
   cost.classList.toggle('quote',!o?.cost);
   cost.classList.toggle('long-rate',!!o?.allowed&&cost.textContent.length>7);
   cost.classList.toggle('very-long',!!o?.allowed&&cost.textContent.length>10);
@@ -306,7 +341,9 @@ function refreshPickup(form){
 }
 function pickupChanged(form,field){
  const confirmed=$('#confirmed',form);
+ if(field.id==='pickupItem')confirmed.checked=false;
  if(field.id==='pickupService'){
+  itemChoices(form);
   form.dataset.speed='0';
   confirmed.checked=false;
   updateChat();
@@ -338,25 +375,38 @@ function started(form){
  const services=pickedServices($('#pickupService',form).value);
  track('pickup_started',{page,service:services.length>1?'multiple':services[0]||'unspecified',services:services.join(',')});
 }
-function showForm(slug=''){
+function showForm(slug='',rateKey){
  if(inline){closePanel();inline.innerHTML=formHtml(slug)}
  else openPanel('Book a pickup',formHtml(slug));
- const form=$('form.pickup');reflectDate(form);
+ const form=$('form.pickup');
+ if(rateKey!==undefined)form.dataset.single='1';
+ itemChoices(form,rateKey,true);
+ reflectDate(form);
  $('#locality',form).dataset.previous=$('#locality',form).value;
  refreshPickup(form);
 }
-function startBook(key){
+function startBook(key,rateKey){
  // Row buttons are explicit. Generic Book buttons also carry the active estimate.
  const estimate=$('.cjcta [data-book]')?.dataset.book;
  const chosen=key||(estimate!=='unsure'&&estimate)||currentRate()||serviceBySlug(serviceContext)?.slug||'';
  if(inline){
   closePanel();inline.scrollIntoView({block:'start'});
- }else showForm(chosen);
+ }else{
+  if(rateKey===undefined&&(key||!estimate)&&chosen&&$('#rateSearch')?.value){
+   const section=document.getElementById(chosen);
+   const visible=section&&!section.hidden?$$('.rate-row:not([hidden])',section):[];
+   if(visible.length===1)rateKey=visible[0].dataset.rate;
+  }
+  showForm(chosen,rateKey);
+ }
  started($('form.pickup'));
 }
 function showChoices(){
- const options=[['washandfold','Everyday clothes','Wash & fold · ₹105/kg'],['washandpress','Wash and iron','Wash & press · ₹60/shirt'],['steampress','Iron clean clothes','Steam press · ₹28/shirt'],['drycleaning','Sarees, suits or gowns','Dry cleaning · priced by garment'],['shoecare','Shoes and sneakers','Shoe care · ₹480 for sneakers']];
- openPanel('What do you need?', '<div class="chooseService">'+options.map(([slug,title,description])=>'<button type="button" data-book="'+slug+'"><strong>'+esc(title)+'</strong><small>'+esc(description)+'</small></button>').join('')+chat(question('services'),'Ask the team on WhatsApp')+'</div>');
+ const options=[['washandfold','Everyday clothes'],['washandpress','Wash and iron'],['steampress','Iron clean clothes'],['drycleaning','Sarees, suits or gowns'],['shoecare','Shoes and sneakers'],['homecare','Bedding and curtains'],['bagcare','Bags and luggage'],['stainremoval','Stains'],['darning','Small tears and holes']];
+ openPanel('What do you need?', '<div class="chooseService">'+options.map(([slug,title])=>{
+  const service=serviceBySlug(slug);
+  return '<button type="button" data-book="'+slug+'"><strong>'+esc(title)+'</strong><small>'+esc(service.name+' · '+service.label)+'</small></button>';
+ }).join('')+chat(question('services'),'Ask the team on WhatsApp')+'</div>');
 }
 function buildMessage(selected,place,date){
  const service=selected.map(k=>serviceBySlug(k).name).join(', ');
@@ -393,7 +443,8 @@ function sendToWhatsApp(e){
  if(!date.validity.valid)return invalid('Choose today or a later date in Kochi.','pickupDate');
  const mode=Number(form.dataset.speed||0);
  const quote=quoteFor(form);
- const choice=speedOptions(selected,quote)[mode];
+ const item=quote?null:itemFor(form);
+ const choice=speedOptions(selected,quote,item)[mode];
  if(!choice?.allowed)return invalid('Choose an available return option.','pickupService');
  if(choice.hours&&!field('confirmed').checked)return invalid('Call to confirm the price and return time, then tick the box.','confirmed');
  if(!field('pickupTerms').checked)return invalid('Please agree to the Terms and Conditions to continue.','pickupTerms');
@@ -403,16 +454,23 @@ function sendToWhatsApp(e){
  let message=buildMessage(selected,place,date.value);
  message+='\nReturn: '+choice.name+' · '+choice.time+' after pickup';
  message+='\nEstimated return: '+returnDate(date.value,choice.days);
- if(selected.length===1&&selected[0]==='washandfold')message+='\nRate: ₹'+serviceBySlug(selected[0]).rate*speeds[mode].factor+'/kg';
- else if(!quote)message+='\nPrice: '+(selected.some(k=>serviceBySlug(k).rate===null)?'After inspection':choice.charge);
+ if(item)message+='\nItem: '+item.name;
+ if(selected.length===1&&!quote){
+  const service=serviceBySlug(selected[0]);
+  const unit=(item||service).unit||'item';
+  if(!choice.cost)message+='\nPrice: After inspection';
+  else if(choice.starting)message+='\nStarting rate: '+choice.cost+'/'+unit+(service.slug==='homecare'?' for curtains':'')+' (item to confirm)';
+  else message+='\nRate: '+choice.cost+'/'+unit;
+ }else if(!quote)message+='\nPrice: '+(selected.some(k=>serviceBySlug(k).rate===null)?'After inspection':choice.charge);
+ if(selected[0]==='washandfold'&&selected.length===1&&quote)message+='\nRate: ₹'+serviceBySlug(selected[0]).rate*speeds[mode].factor+'/kg';
  if(choice.hours)message+='\nPrice and return time confirmed by phone.';
- if(specialty&&selected.includes(serviceContext)&&!quote)message+='\nItem: '+specialty;
  if(quote){
   const suffix=(choice.fee?'\n'+choice.fee:'')+'\nEstimate: '+choice.cost+' (subject to weight and inspection)';
   let detail=quote.lines.map(line=>'• '+line).join('\n');
   if(encodeURIComponent(message+detail+suffix).length>1600){
    const shown=[];for(const line of quote.lines){if(encodeURIComponent([...shown,line].join('\n')).length>900)break;shown.push(line)}
-   detail=shown.join('\n')+'\nPlus '+(quote.lines.length-shown.length)+' additional item types. Please check the full list with me.';
+   const more=quote.lines.length-shown.length;
+   detail=shown.join('\n')+'\nPlus '+more+' additional item type'+(more===1?'':'s')+'. Please check the full list with me.';
   }
   message+='\n'+detail+suffix;
  }
@@ -430,49 +488,182 @@ function sendToWhatsApp(e){
  }
 }
 function priceQuery(t){
- // Translate service search variants only when the user is searching for footwear.
- const query=t.toLowerCase().normalize('NFC')
-  .replace(/പട്ടുസാരി|പട്ട് സാരി/gu,' pattu saree ').replace(/സാരി/gu,' saree ')
-  .replace(/ഷർട്ട്/gu,' shirt ').replace(/വില|നിരക്ക്/gu,' ')
-  .replace(/\b(near me|kochi|cochin|ernakulam|prices?|rates?|costs?|charges?|fees?)\b/g,' ')
-  .replace(/സ്നീക്ക(?:ർ|ര്|േഴ്സ്|റുകൾ)/gu,' sneaker ')
-  .replace(/ഷൂ(?:സ്|സുകൾ)?/gu,' shoe ')
-  .replace(/ലോൺഡ്രി|ലോണ്ട്രി|ലോൻഡ്രി|ലോണ്‍ഡ്രി|ക്ലീനിംഗ്|ക്ലീനിങ്|വാഷ്|വൃത്തിയാക്കൽ/gu,' cleaning ')
-  .replace(/\b(shoes?|sneakers?)(laundry|washing|wash|cleaning)\b/g,'$1 $2')
-  .replace(/\bdress[\s-]+shoes?\b/g,'formal shoes');
- const footwear=/\b(shoes?|sneakers?|footwear|trainers?|sandals?|boots?)\b/.test(query);
- const cleaned=footwear?query.replace(/\b(near me|kochi|cochin|ernakulam|in|prices?|costs?|charges?|service|per|pair|laundry|wash|washing|clean|cleaning)\b/g,' '):query;
- const words=cleaned.replace(/\bsoft\s+toys?\b/g,'stuffed toy').replace(/\bpillow\s+cases?\b/g,'pillow cover').split(/\s+/).map(normalize).filter(Boolean);
- const alias={
-  sari:'saree',silk:'pattu',trouser:'pant',tee:'tshirt',mundu:'dhoti',pajama:'pyjama',dresses:'dress',
-  iron:'press',ironing:'press',pressing:'press',washing:'wash',folding:'fold',washandfold:'washfold',washandpress:'washpress',
-  footwear:'shoe',trainer:'sneaker',handbag:'bag',luggage:'trolley',suitcase:'trolley',
-  pillowcase:'pillowcover',softtoy:'stuffedtoy',mending:'darning',repairs:'repair'
- };
- return words.filter(w=>w!=='and').map(word=>{
-  const item=word.replace(/(shirt|tee|pant|trouser|sari|saree|curtain|sheet|bag|coat|suit|cover|case|towel|blouse|jean|sweater|boot|shoe|sandal|pillow|jacket|blanket|kurta|duvet|blazer|sneaker|trainer|toy|gown|skirt|dhoti|mundu|pajama|pyjama|shawl|lehenga|sherwani|pullover|vest|tie|cloth|trolley|stain)s$/,'$1');
-  return Object.hasOwn(alias,item)?alias[item]:item;
- });
+ const text=String(t||'').toLowerCase().normalize('NFC').replace(/[\u200c\u200d]/g,'')
+  .replace(/&amp;/g,' ').replace(priceHeadings,'$1 ')
+  .replace(/\bk[.\s]+g(?:s)?\b/g,' kg ')
+  .replace(/\b\d+(?:\.\d+)?\s*(?=kgs?\b|kilos?\b|sq|sft|ft²|കിലോ)/g,' ')
+  .replace(/\b(?:sq(?:uare)?\.?[\s-]*(?:ft|feet|foot)|sft|ft²)(?!\w)/g,' sqft ')
+  .replace(/\bt[\s.-]+shirts?\b/g,' tshirt ')
+  .replace(/\b(?:wash|washing)(?:and|n)?(fold|press|iron)(ing)?\b/g,' wash $1 ')
+  .replace(/\b(shoes?|sneakers?|bag|steam|roll|dry|stain|home)(laundry|washing|wash|clean(?:ing|ers?)?|press|iron(?:ing)?|care|removal)\b/g,' $1 $2 ')
+  .replace(/\b(?:waist|over)\s+coats?\b/g,m=>m.replace(/\s/g,''))
+  .replace(/\b(?:2|two)[\s-]*(?:pieces?|pcs?)\b/g,' ')
+  .replace(/\b(?:men|women|ladies|gentlemen)(?:['’]?s)?\b/g,' ')
+  .replace(/\b(?:per|by|for|in|of|on|the|a|an|and|n|with|only|my|i|need|to|is|it|what|how|much|does|do|you|near|me|at|please|show|list|prices?|pricing|rates?|costs?|charges?|fees?|services?|calidry|kochi|cochin|ernakulam|kerala|pairs?|pieces?|pcs?|clothes|clothing|garments?|items?)\b/g,' ')
+  .replace(/പട്ടു?\s*സാരി/gu,' pattu saree ').replace(/ടി[\s-]*ഷ(?:ർ|ര്)ട്ട്/gu,' tshirt ')
+  .replace(/ആൻഡ്|ആൻറ്|ആന്റ്|വില|നിരക്ക്|എത്ര|കൊച്ചി|എറണാകുളം|വീതം|വേണം|ചെയ്യാൻ|ചെയ്യാന്|ചെയ്യുന്ന|കൂലി|ചാർജ്|റേറ്റ്|ഒരു|എനിക്ക്/gu,' ');
+ const words=(text.match(/[a-z0-9\u0d00-\u0d7f]+/g)||[]).flatMap(word=>priceWord(normalize(word)).split(' '));
+ const has=(...names)=>names.some(name=>words.includes(name));
+ const pair=has('shoe','sneaker','boot','sandal');
+ const luggage=has('bag','trolley');
+ const terms=new Set(words);
+ if(pair||luggage){
+  for(const term of ['laundry','wash','cleaning','dry','care'])terms.delete(term);
+  if(pair&&terms.delete('dress'))terms.add('formal');
+ }else{
+  if(has('blouse'))terms.delete('saree');
+  if(has('shirt','tshirt','blouse','pant','skirt')){
+   for(const term of ['white','black','formal','cotton','normal'])terms.delete(term);
+  }
+  if(has('laundry')&&terms.size>1){
+   terms.delete('laundry');
+   if(has('kg','press','iron')&&!has('dry'))terms.add('wash');
+  }
+  if(has('dry'))terms.delete('wash');
+  if(has('cleaning')&&terms.size>1)terms.delete('cleaning');
+  if(has('iron','press','steam')){
+   terms.delete('iron');
+   terms.delete('steam');
+   terms.delete('press');
+   terms.add(terms.has('wash')?'press':'steam');
+  }
+ }
+ if(terms.delete('sqft'))terms.add('curtain');
+ if(has('kg')&&terms.has('wash')&&!has('press','steam','iron'))terms.add('fold');
+ if(!pair&&!luggage&&has('stain'))return ['stain'];
+ if(!pair&&!luggage&&has('darning','repair'))return ['darning'];
+ return [...terms];
 }
 
+// Keep each alias next to the catalogue word it represents.
+const priceHeadings=/\b(press|cleaning)\s+(?:tops|bottoms)\s+(?!(?:iron|ironing)\b)(?=\w)/g;
+const priceVocabulary={
+ wash:'washing washed washes അലക്ക് അലക്കൽ അലക്കുക അലക്കാൻ വാഷ് വാഷിംഗ് വാഷിങ് alakku alakkal',
+ fold:'folding folded ഫോൾഡ് ഫോള്‍ഡ്',dry:'dri drai dryclean drycleaning drycleaners ഡ്രൈ ഡ്രൈക്ലീനിംഗ് ഡ്രൈക്ലീനിങ് ഡ്രൈക്ലീൻ',
+ cleaning:'clean cleaner cleaners cleanning cleening clening cleaningg ക്ലീനിംഗ് ക്ലീനിങ് ക്ലീൻ വൃത്തിയാക്കൽ',
+ laundry:'laundary laundery laundy lontry ലോൺഡ്രി ലോണ്ട്രി ലോൻഡ്രി ലോണ്‌ഡ്രി',
+ steam:'സ്റ്റീം സ്റ്റീമ്',press:'pressing pressed പ്രസ്സ് പ്രസ് പ്രസ്സിംഗ് പ്രസ്സിങ്',
+ iron:'ironing ironed irnoning ironingg istri istiri isthri isthiri isthiry isthiriiduka theppu thepp thepu തേപ്പ് തേച്ച് ഇസ്തിരി ഇസ്തിരിയിടാൻ ഇസ്ത്രി ഇസ്തിരിയിടൽ ഇസ്തിരിയിടുക തേക്കാൻ',
+ kg:'kgs kilo kilos kilogram kilograms കിലോ കിലോഗ്രാം കെജി',sqft:'ചതുരശ്രയടി ചതുരശ്രയടിക്ക്',
+ shirt:'shirts shrit shrt ഷർട്ട് ഷര്‍ട്ട് ഷർട്ടുകൾ ഷർട്ടിന്റെ',tshirt:'tshirts tee tees ടീ',
+ top:'tops ടോപ്പ്',blouse:'blouses blous ബ്ലൗസ് ബ്ലൗസ്സ് ബ്ലൗസുകൾ',short:'shorts ഷോർട്സ് ഷോർട്ട്സ്',
+ pant:'pants trousers trouser പാന്റ് പാന്റ്സ്',skirt:'skirts സ്കർട്ട്',jean:'jeans ജീൻസ്',
+ pyjama:'pyjamas pajama pajamas പൈജാമ',pullover:'pullovers പുൾഓവർ',sweater:'sweaters സ്വെറ്റർ',
+ jacket:'jackets ജാക്കറ്റ്',winter:'വിന്റർ',overcoat:'overcoats ഓവർകോട്ട്',coat:'coats കോട്ട്',
+ suit:'suits സ്യൂട്ട്',waistcoat:'waistcoats വെയ്സ്റ്റ്കോട്ട്',tie:'ties ടൈ',vest:'vests ബനിയൻ',
+ kurta:'kurtas kurtha kurthas കുർത്ത കുർത്താ',dhoti:'dhotis mundu mund mundus veshti മുണ്ട് മുണ്ടു ധോതി',
+ saree:'sarees sari saris sare saari sarrie saaree saarees സാരി സാരീ സാരികൾ സാരിയുടെ സാരിക്ക് സാരിയും',
+ pattu:'patu silk പട്ടു പട്ട് സിൽക്ക്', 'pattu saree':'pattusaree pattusari silksaree silksari',
+ sherwani:'sherwanis ഷെർവാണി',loha:'lohas ളോഹ',gown:'gowns ഗൗൺ',lehenga:'lehengas lehanga lengha lehengha ലെഹങ്ക ലഹങ്ക',
+ shawl:'shawls ഷാൾ',blazer:'blazers ബ്ലേസർ',bottom:'bottoms',dress:'dresses ഡ്രസ്സ് ഡ്രസ്',bridal:'bride',wedding:'കല്യാണ വിവാഹ',
+ roll:'rolling rolled റോൾ റോളിംഗ് റോളിങ്',polish:'polishing polished പോളിഷ് പോളിഷിംഗ് പോളിഷിങ്',
+ shoe:'shoes footwear shoo ഷൂ ഷൂസ് ഷൂസുകൾ ചെരിപ്പ് ചെരുപ്പ്',boot:'boots ബൂട്ട് ബൂട്ട്സ്',
+ sneaker:'sneakers trainer trainers സ്നീക്കർ സ്നീക്കര് സ്നീക്കേഴ്സ് സ്നീക്കറുകൾ',sport:'sports സ്പോർട്സ്',
+ sandal:'sandals സാൻഡൽ സാൻഡൽസ്',formal:'formals ഫോർമൽ',running:'റണ്ണിംഗ്',white:'വെള്ള വൈറ്റ്',
+ home:'homecare household ഹോം',care:'കെയർ',bed:'ബെഡ്','bed sheet':'bedsheet bedsheets ബെഡ്ഷീറ്റ്',sheet:'sheets ഷീറ്റ്',
+ pillow:'pillows പില്ലോ തലയണ','pillow cover':'pillowcase pillowcases pillowcover pillowcovers തലയണകവർ',
+ cover:'covers case cases കവർ',double:'ഡബിൾ',towel:'towels ടവൽ തോർത്ത്',duvet:'duvets comforter comforters quilt quilts ഡ്യൂവെറ്റ്',
+ blanket:'blankets ബ്ലാങ്കറ്റ് പുതപ്പ് പുതപ്പുകൾ',table:'ടേബിൾ',cloth:'cloths ക്ലോത്ത്','table cloth':'tablecloth tablecloths ടേബിൾക്ലോത്ത്',
+ stuffed:'soft plush',toy:'toys teddy teddies കളിപ്പാട്ടം ടോയ്','stuffed toy':'softtoy softtoys stuffedtoy stuffedtoys',
+ curtain:'curtains curtan curtian drape drapes കർട്ടൻ കർട്ടൺ കർട്ടനുകൾ കർട്ടനിന്റെ തിരശ്ശീല',
+ bag:'bags handbag handbags backpack backpacks bagcare ബാഗ് ബാഗുകൾ',trolley:'trolleys trolly suitcase suitcases luggage ട്രോളി',
+ leather:'ലെതർ തുകൽ',suede:'സ്വീഡ്',small:'ചെറിയ സ്മാൾ',medium:'മീഡിയം',large:'big വലിയ ലാർജ്',
+ stain:'stains stainremoval stainremoving spot spots marks കറ സ്റ്റെയിൻ',removal:'removing remove',darning:'darn darnning mending mend rafu raffu hole holes snags tears repairing repairs repair റഫൂ ഡാർണിംഗ് ഡാർണിങ് തുന്നൽ'
+};
+const priceLookup=new Map();
+for(const [key,aliases] of Object.entries(priceVocabulary)){
+ for(const spelling of [key,...aliases.split(' ')])priceLookup.set(normalize(spelling.replace(/[\u200c\u200d]/g,'')),key);
+}
+const priceSpellings=[...priceLookup.keys()].filter(word=>/^[a-z]{4,}$/.test(word));
+function priceWord(word){
+ if(priceLookup.has(word))return priceLookup.get(word);
+ // Preserve partial input. Correct a single edit only when the result is unambiguous.
+ if(!/^[a-z]{4,16}$/.test(word))return word;
+ const prefixes=new Set(priceSpellings.filter(x=>x.startsWith(word)).map(x=>priceLookup.get(x)));
+ if(prefixes.size)return prefixes.size===1?[...prefixes][0]:word;
+ let guess;
+ for(const option of priceSpellings){
+  if(Math.abs(word.length-option.length)>1)continue;
+  let i=0;
+  while(i<word.length&&word[i]===option[i])i++;
+  const single=word.length===option.length?word.slice(i+1)===option.slice(i+1)||
+   (word[i]===option[i+1]&&word[i+1]===option[i]&&word.slice(i+2)===option.slice(i+2)):
+   word.slice(i+(word.length>option.length?1:0))===option.slice(i+(option.length>word.length?1:0));
+  if(!single)continue;
+  const key=priceLookup.get(option);
+  if(guess&&guess!==key)return word;
+  guess=key;
+ }
+ return guess||word;
+}
+function priceMatches(raw,keywords){
+ const q=Array.isArray(raw)?raw:priceQuery(raw);
+ if(!q.length)return true;
+ // Ignore category headings when matching an item, e.g. a blouse under Tops.
+ const text=String(keywords||'').toLowerCase().replace(/&amp;/g,' ')
+  .replace(/\bt[\s.-]+shirt\b/g,'tshirt').replace(priceHeadings,'$1 ');
+ const terms=(text.match(/[a-z0-9\u0d00-\u0d7f]+/g)||[]).map(normalize);
+ if(terms.some(t=>['duvet','blanket','stuffed'].includes(t)))terms.push('kg');
+ if(terms.includes('steam'))terms.push('iron');
+ return q.every(word=>terms.some(t=>t.startsWith(word)));
+}
+
+
+function searchRequest(text){
+ const speedWords=/\b(?:express|priority|urgent|same[- ]?day|tomorrow|(?:24|48)\s*[- ]?\s*(?:hours?|hrs?|h))\b|എക്സ്പ്രസ്|പ്രയോറിറ്റി/gi;
+ const words=text.match(speedWords)||[];
+ const speed=words.some(w=>/priority|24|പ്രയോറിറ്റി/i.test(w))?2:words.some(w=>/express|48|എക്സ്പ്രസ്/i.test(w))?1:0;
+ return {q:priceQuery(text.replace(speedWords,' ')),rush:!!words.length,speed};
+}
 function currentRate(){
  const opened=$$('.price-set[open]:not([hidden])');
  return opened.length===1?opened[0].dataset.group:'';
 }
+const rateIndex=new Map(S.flatMap(s=>s.rates.map(r=>[r.key,r])));
+let noMatchTimer;
+function priceIdeas(choices,popular=false){
+ const bar=$('#priceIdeas');
+ bar.setAttribute('aria-label',popular?'Popular searches':'Matching items');
+ bar.replaceChildren(...choices.map(({label,key})=>{
+  const btn=document.createElement('button');
+  btn.type='button';
+  btn.textContent=label;
+  if(key!==undefined)btn.dataset.jumpRate=key;
+  else btn.dataset.searchPrice=label;
+  return btn;
+ }));
+}
 function filterRates(){
- const raw=$('#rateSearch').value;
- const rush=/\b(express|priority|urgent|same[- ]?day|tomorrow|(24|48)\s*[- ]?\s*(hours?|hrs?|h))\b/i.test(raw);
- $('#rushInfo').hidden=!rush;
- const q=rush?[]:priceQuery(raw);
+ const raw=$('#rateSearch').value.trim();
+ const {q,rush,speed}=searchRequest(raw);
+ const panel=$('#rushInfo');
+ let eligible=0,standardOnly=0;
+ const suggestions=new Map();
  const materialCheck=q.some(word=>['suede','leather'].includes(word))&&q.some(word=>['shoe','boot','sneaker','sandal'].includes(word));
- const matches=terms=>q.every(w=>normalize(terms).includes(w));
+ const matches=terms=>priceMatches(q,terms);
  let count=0;
  const books=$$('.price-set');
  if(q.length)books.forEach(d=>d.removeAttribute('name'));
  books.forEach(d=>{
   const rows=$$('.rate-row',d);
   const service=serviceBySlug(d.dataset.group);
-  rows.forEach(row=>row.hidden=!matches(row.dataset.keywords));
+  d.dataset.timing??=$('.keytext small',d).textContent;
+  const choice=speed?speedOptions([service.slug],null)[speed]:null;
+  rows.forEach(row=>{
+   row.hidden=!matches(row.dataset.keywords);
+   const item=rateIndex.get(row.dataset.rate);
+   const term=$('dt',row);
+   $('.speed-price',term)?.remove();
+   if(row.hidden||!item)return;
+   const label=item.name.split(' · ')[0];
+   if(q.length&&!suggestions.has(label))suggestions.set(label,row.dataset.rate);
+   if(choice){
+    const extra=document.createElement('small');
+    extra.className='speed-price';
+    extra.textContent=choice.allowed?choice.name+' '+speedOptions([service.slug],null,item)[speed].cost+(item.unit?'/'+item.unit:''):'48 hours as standard';
+    term.append(extra);
+   }
+  });
   $$('.price-group',d).forEach(g=>g.hidden=!$('.rate-row:not([hidden])',g));
   const assess=service.slug==='shoecare'&&materialCheck;
   if(service.slug==='shoecare'){
@@ -489,15 +680,46 @@ function filterRates(){
    if(advice)advice.hidden=!assess;
   }
   d.hidden=!assess&&(rows.length?!$('.rate-row:not([hidden])',d):!matches(service.name+' '+service.tip+(service.slug==='darning'?' repair':'')));
-  if(rush)d.hidden=true;
-  if(!d.hidden)count++;
-  $('.price-sample',d).hidden=q.length>0;
+  if(!d.hidden&&rush&&!q.length&&!(speed?choice.allowed:service.times.length))d.hidden=true;
+  if(rush&&!q.length&&choice?.allowed) $('.keytext small',d).textContent=choice.name+' · '+choice.time;
+  else if(d.dataset.timing)$('.keytext small',d).textContent=d.dataset.timing;
+  const sample=$('.price-sample',d);
+  sample.textContent=choice?.allowed&&choice.cost?(service.slug==='homecare'?'Curtains from ':choice.starting?'From ':'')+choice.cost+(service.unit?'/'+service.unit:''):service.label;
+  if(!d.hidden){
+   count++;
+   if(choice?choice.allowed:service.times.length)eligible++;
+   else if(!service.times.length)standardOnly++;
+  }
+  sample.hidden=q.length>0;
   d.open=!!q.length&&!d.hidden;
   if(!q.length)d.setAttribute('name','price');
  });
- $('.nothing').hidden=!!count||rush;
- $('#matchCount').textContent=rush?'Call to check Express or Priority.':q.length?`${count} matching service${count===1?'':'s'}`:'';
+ panel.hidden=!rush||!count;
+ if(rush&&count){
+  const charges=speed===1?'Express · 48 hours · 50% extra':speed===2?'Priority · 24 hours · 2× standard rate':'Express or Priority';
+  $('b',panel).textContent=eligible?charges:standardOnly===count?'Standard return only':'48 hours is the standard return time';
+  $('p',panel).textContent=eligible?'Call to confirm the price and return time.':standardOnly===count?'We’ll assess your item and confirm the price.':'Call for 24-hour Priority at twice the standard price.';
+ }
+ const nothing=$('.nothing');
+ nothing.hidden=!!count;
+ clearTimeout(noMatchTimer);
+ if(count)$('a',nothing).href=C.whatsapp+'?text='+encodeURIComponent(question('pricesandservices'));
+ if(!count){
+  $('a',nothing).href=C.whatsapp+'?text='+encodeURIComponent('Hi Calidry! Could you check the price for “'+raw.slice(0,100)+'”?');
+  // Count unanswered searches without collecting what the visitor typed.
+  noMatchTimer=setTimeout(()=>track('price_search_no_match',{page}),1000);
+ }
+ $('#matchCount').textContent=(q.length||rush)&&count?count+' matching service'+(count===1?'':'s')+(rush&&speed&&eligible&&q.length?' · Standard rates on the right':''):'';
+ if(q.length&&suggestions.size>1){
+  priceIdeas([...suggestions].slice(0,4).map(([label,key])=>({label,key})));
+ }else if(raw){
+  priceIdeas([]);
+ }else priceIdeas(['Shirts','Sarees','Sneakers','Curtains'].map(label=>({label})),true);
  updateChat();
+}
+if($('#rateSearch')){
+ $('#rateSearch').maxLength=100;
+ filterRates();
 }
 for(const d of $$('.foldout')){
  d.addEventListener('toggle',()=>{
@@ -531,6 +753,19 @@ document.addEventListener('submit',e=>{if(e.target.matches('.pickup'))sendToWhat
 document.addEventListener('click',e=>{
  const el=e.target.closest('a,button');if(!el)return;
  const d=el.dataset;
+ if('searchPrice' in d){
+  $('#rateSearch').value=d.searchPrice;
+  filterRates();
+  if(!e.detail)$('#rateSearch').focus({preventScroll:true});
+  return;
+ }
+ if('jumpRate' in d){
+  const row=$('.price-set .rate-row[data-rate="'+d.jumpRate+'"]');
+  row.closest('details').open=true;
+  $('button',row).focus({preventScroll:true});
+  row.scrollIntoView({block:'center'});
+  return;
+ }
  if('speed' in d&&el.form){
   if(!el.disabled&&d.speed!==(el.form.dataset.speed||'0')){
    el.form.dataset.speed=d.speed;
@@ -579,7 +814,7 @@ document.addEventListener('click',e=>{
   if(el.tagName==='A'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return;
   e.preventDefault();
   if(d.book==='unsure')showChoices();
-  else startBook(d.book);
+  else startBook(d.book,d.rateKey);
  }
 });
 const areaInput=$('#inlineArea [data-asearch]');
